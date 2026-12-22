@@ -33,7 +33,7 @@ const About = () => {
     >
       <div className="flex flex-col justify-between gap-4 border-b border-line pb-6 sm:flex-row sm:items-center">
         <p className="eyebrow text-muted">(About · Engineer Profile)</p>
-        <p className="eyebrow text-muted">Jakarta, Indonesia · Full-Stack</p>
+        <p className="eyebrow text-muted">Indonesia · Full-Stack</p>
       </div>
 
       <div className="mt-12 grid grid-cols-1 gap-12 lg:grid-cols-[1.25fr_0.75fr]">

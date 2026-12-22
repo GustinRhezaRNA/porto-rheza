@@ -533,7 +533,7 @@ const HeroShowcaseZone = () => {
               {leftMode === "stats" && (
                 <>
                   <span className={`text-[0.68rem] uppercase tracking-[0.2em] ${textMuted}`}>
-                    (Production Track · Jakarta, ID)
+                    (Indonesia)
                   </span>
                   <div className="flex flex-wrap gap-10">
                     {HERO_STATS.map((s) => (

@@ -83,7 +83,7 @@ const Footer = () => {
           <span className="font-semibold text-white">
             Available for freelance &amp; full-time work
           </span>
-          <span className="tabular-nums">Jakarta, Indonesia · {wibTime} WIB</span>
+          <span className="tabular-nums">Indonesia · {wibTime} WIB</span>
         </div>
 
         {/* Center CTA */}
@@ -158,61 +158,16 @@ const Footer = () => {
           </div>
         </div>
 
-        {/* Crafted Swiss Architectural Brand Signature Lockup */}
-        <div className="mt-4 grid grid-cols-1 items-end gap-10 border-t border-white/12 pt-10 lg:grid-cols-[1fr_auto]">
-          {/* Left: Architectural dual-weight wordmark + editorial coordinates + handwritten SVG signature */}
-          <div className="flex flex-col gap-5">
-            <div className="flex flex-wrap items-center gap-4 text-xs uppercase tracking-[0.2em] text-white/45">
-              <span>Index 00 · Personal Monogram</span>
-              <span className="hidden h-px w-10 bg-white/20 sm:inline-block" />
-              <span className="tabular-nums">-6.2088° S · 106.8456° E</span>
-            </div>
+        {/* Bottom Brand Lockup: Bold original `.display` wordmark left + stacked bar-mark emblem right */}
+        <div className="mt-4 grid grid-cols-1 items-end gap-8 border-t border-white/12 pt-10 lg:grid-cols-[1fr_auto]">
+          <p
+            aria-hidden="true"
+            className="display select-none text-[clamp(2.8rem,8.5vw,7.5rem)] leading-[0.9] text-white"
+          >
+            Gustin Rheza
+          </p>
 
-            <div className="flex flex-wrap items-baseline gap-x-5 gap-y-1">
-              <span
-                aria-hidden="true"
-                className="select-none text-[clamp(2.4rem,6vw,5.4rem)] font-light uppercase leading-[0.9] tracking-[0.14em] text-white/40"
-              >
-                Gustin
-              </span>
-              <span
-                aria-hidden="true"
-                className="display select-none text-[clamp(2.8rem,7vw,6.2rem)] uppercase leading-[0.88] tracking-[-0.04em] text-white"
-              >
-                Rheza
-              </span>
-            </div>
-
-            {/* Minimal calligraphic SVG signature stroke */}
-            <div className="flex items-center gap-5 pt-1">
-              <svg
-                aria-hidden="true"
-                viewBox="0 0 210 42"
-                className="h-9 w-auto text-white/75"
-                fill="none"
-              >
-                <path
-                  d="M8 29C14 14 27 7 34 11C39 14 23 30 16 32C11 33 25 25 41 21C49 19 46 31 53 30C61 29 66 15 73 16C78 17 72 29 79 29C87 29 94 18 102 18C108 18 104 29 113 28C123 27 132 10 138 11C143 12 132 30 143 29C154 28 164 21 178 21C188 21 196 22 203 20"
-                  stroke="currentColor"
-                  strokeWidth="1.6"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-                <path
-                  d="M22 36C66 33 126 31 196 34"
-                  stroke="currentColor"
-                  strokeOpacity="0.35"
-                  strokeWidth="1"
-                  strokeLinecap="round"
-                />
-              </svg>
-              <span className="text-xs uppercase tracking-[0.18em] text-white/45">
-                Software Engineer
-              </span>
-            </div>
-          </div>
-
-          {/* Right: Signature Stacked Architectural Bar-Mark Emblem (echoes TopBar & Baseline craft) */}
+          {/* Right: Signature Stacked Architectural Bar-Mark Emblem */}
           <div
             data-cursor="hover"
             className="group flex flex-col items-start gap-3 self-end lg:items-end"

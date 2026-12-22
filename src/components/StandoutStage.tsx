@@ -556,7 +556,7 @@ const StandoutStage = () => {
           >
             <p className="max-w-sm leading-relaxed">
               Available for full-stack product engineering, frontend architecture,
-              and end-to-end delivery from Jakarta, Indonesia.
+              and end-to-end delivery from Indonesia.
             </p>
             <p className="text-[0.68rem] uppercase tracking-[0.2em] text-white/50">
               React · Next.js · NestJS · TypeScript · PostgreSQL · Docker
