@@ -152,7 +152,7 @@ const Footer = () => {
             >
               Back to top ↑
             </button>
-            <span className="text-white/60">
+            <span suppressHydrationWarning className="text-white/60">
               © {new Date().getFullYear()} Gustin Rheza. All rights reserved.
             </span>
           </div>

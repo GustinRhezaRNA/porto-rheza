@@ -74,7 +74,7 @@ export const meta: MetaFunction = ({ params }) => {
           { name: "twitter:image", content: image },
           { name: "twitter:card", content: "summary_large_image" },
         ]
-      : []),
+      : [{ name: "twitter:card", content: "summary" }]),
     { tagName: "link", rel: "canonical", href: url },
     {
       "script:ld+json": {

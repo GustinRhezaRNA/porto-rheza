@@ -72,7 +72,7 @@ const preloaderBootScript = `(function(){try{
 
 export function Layout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <head>
         <meta charSet="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -81,10 +81,6 @@ export function Layout({ children }: { children: React.ReactNode }) {
         <meta name="theme-color" content="#e7e6e1" />
         <meta property="og:locale" content="en_US" />
         <meta property="og:site_name" content="Gustin Rheza | Software Engineer" />
-        {/* `summary` (not summary_large_image): the site ships no OG image by
-            default, and summary_large_image without one renders a broken card.
-            Project pages that do have a screenshot override this to large. */}
-        <meta name="twitter:card" content="summary" />
         <Meta />
         <Links />
         <script dangerouslySetInnerHTML={{ __html: preloaderBootScript }} />
@@ -93,7 +89,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personSchema) }}
         />
       </head>
-      <body>
+      <body suppressHydrationWarning>
         {children}
         <ScrollRestoration />
         <Scripts />
