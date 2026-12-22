@@ -1,14 +1,14 @@
 import { useRef } from "react";
 import { gsap, useGSAP } from "@/lib/gsap";
 
-// Sticky full-bleed aperture zoom reveal (zero GSAP DOM-reparenting `pin: true`)
-// inspired by baseline.agency's "We rebuild the baseline" studio transition band.
+// Sticky full-bleed aperture zoom reveal.
+// Headline starts hidden while the aperture is small, revealing only once the
+// image opens up — and no bottom ticker strip for clean editorial restraint.
 const EditorialScrollBand = () => {
   const wrapperRef = useRef<HTMLDivElement>(null);
   const frameRef = useRef<HTMLDivElement>(null);
   const imgRef = useRef<HTMLImageElement>(null);
   const textRef = useRef<HTMLDivElement>(null);
-  const tickerRef = useRef<HTMLDivElement>(null);
 
   useGSAP(
     () => {
@@ -17,6 +17,10 @@ const EditorialScrollBand = () => {
       mm.add(
         "(min-width: 1024px) and (prefers-reduced-motion: no-preference)",
         () => {
+          // Ensure text is genuinely hidden (autoAlpha: 0 sets opacity:0 + visibility:hidden)
+          // while the aperture is small at the beginning of the scroll.
+          gsap.set(textRef.current, { autoAlpha: 0, y: 40 });
+
           const tl = gsap.timeline({
             scrollTrigger: {
               trigger: wrapperRef.current,
@@ -28,27 +32,21 @@ const EditorialScrollBand = () => {
 
           tl.fromTo(
             frameRef.current,
-            { clipPath: "inset(14% 18% 14% 18% round 6px)" },
-            { clipPath: "inset(0% 0% 0% 0% round 0px)", ease: "none" },
+            { clipPath: "inset(16% 22% 16% 22% round 6px)" },
+            { clipPath: "inset(0% 0% 0% 0% round 0px)", ease: "none", duration: 0.65 },
             0,
           )
             .fromTo(
               imgRef.current,
-              { scale: 1.32 },
-              { scale: 1.0, ease: "none" },
+              { scale: 1.3 },
+              { scale: 1.0, ease: "none", duration: 1 },
               0,
             )
-            .fromTo(
+            // Text stays completely hidden until aperture is nearly full-bleed
+            .to(
               textRef.current,
-              { y: 64, opacity: 0.18 },
-              { y: 0, opacity: 1, ease: "power2.out" },
-              0.1,
-            )
-            .fromTo(
-              tickerRef.current,
-              { xPercent: 8 },
-              { xPercent: -26, ease: "none" },
-              0,
+              { autoAlpha: 1, y: 0, ease: "power2.out", duration: 0.32 },
+              0.52,
             );
         },
       );
@@ -56,9 +54,10 @@ const EditorialScrollBand = () => {
       mm.add(
         "(max-width: 1023px) and (prefers-reduced-motion: no-preference)",
         () => {
+          gsap.set(textRef.current, { autoAlpha: 0, y: 28 });
           gsap.fromTo(
             imgRef.current,
-            { scale: 1.18 },
+            { scale: 1.15 },
             {
               scale: 1.0,
               ease: "none",
@@ -70,6 +69,17 @@ const EditorialScrollBand = () => {
               },
             },
           );
+          gsap.to(textRef.current, {
+            autoAlpha: 1,
+            y: 0,
+            duration: 0.6,
+            ease: "power2.out",
+            scrollTrigger: {
+              trigger: wrapperRef.current,
+              start: "top 40%",
+              once: true,
+            },
+          });
         },
       );
 
@@ -81,11 +91,11 @@ const EditorialScrollBand = () => {
   return (
     <div
       ref={wrapperRef}
-      className="relative z-[20] h-[110vh] w-full bg-[#dcdbd5] lg:h-[210vh]"
+      className="relative z-[20] h-[110vh] w-full bg-[#e7e6e1] lg:h-[220vh]"
     >
       <section
         aria-label="Engineering Philosophy Transition"
-        className="sticky top-0 flex h-screen w-full items-center justify-center overflow-hidden bg-[#dcdbd5]"
+        className="sticky top-0 flex h-screen w-full items-center justify-center overflow-hidden bg-[#e7e6e1]"
       >
         <div
           ref={frameRef}
@@ -101,13 +111,13 @@ const EditorialScrollBand = () => {
           />
           <div
             aria-hidden="true"
-            className="absolute inset-0 bg-gradient-to-r from-[#e7e6e1]/88 via-[#e7e6e1]/40 to-transparent"
+            className="absolute inset-0 bg-gradient-to-r from-[#e7e6e1]/90 via-[#e7e6e1]/45 to-transparent"
           />
         </div>
 
         <div
           ref={textRef}
-          className="relative z-10 w-full px-6 py-24 text-ink will-change-transform sm:px-12"
+          className="invisible relative z-10 w-full px-6 py-24 text-ink opacity-0 will-change-transform sm:px-12"
         >
           <p className="eyebrow flex items-center gap-2 text-ink/60">
             <span className="h-1.5 w-1.5 rounded-full bg-[#2451e6]" />
@@ -122,36 +132,6 @@ const EditorialScrollBand = () => {
             Frontend polish, backend invariants, database schemas, and
             production infrastructure — engineered as a single cohesive stack.
           </p>
-        </div>
-
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 bottom-8 z-10 overflow-hidden border-y border-ink/15 bg-[#e7e6e1]/70 py-3 backdrop-blur-sm"
-        >
-          <div
-            ref={tickerRef}
-            className="flex w-max gap-12 whitespace-nowrap text-[0.72rem] font-semibold uppercase tracking-[0.28em] text-ink/80 will-change-transform"
-          >
-            <span>01 · Idea</span>
-            <span>—</span>
-            <span>02 · Architecture</span>
-            <span>—</span>
-            <span>03 · Data &amp; APIs</span>
-            <span>—</span>
-            <span>04 · Interface</span>
-            <span>—</span>
-            <span>05 · Production</span>
-            <span>—</span>
-            <span>01 · Idea</span>
-            <span>—</span>
-            <span>02 · Architecture</span>
-            <span>—</span>
-            <span>03 · Data &amp; APIs</span>
-            <span>—</span>
-            <span>04 · Interface</span>
-            <span>—</span>
-            <span>05 · Production</span>
-          </div>
         </div>
       </section>
     </div>
