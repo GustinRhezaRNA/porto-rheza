@@ -19,7 +19,7 @@
   to = "/__spa-fallback.html"
   status = 200
 
-# Global security headers (Best Practices)
+# Global security & agentic discovery headers
 [[headers]]
   for = "/*"
   [headers.values]
@@ -27,6 +27,20 @@
     X-Frame-Options = "DENY"
     Referrer-Policy = "strict-origin-when-cross-origin"
     Permissions-Policy = "camera=(), microphone=(), geolocation=()"
+    Link = "</.well-known/ard.json>; rel=\"ard\""
+
+# Agentic Browsing discovery manifests
+[[headers]]
+  for = "/llms.txt"
+  [headers.values]
+    Content-Type = "text/markdown; charset=utf-8"
+    Cache-Control = "public, max-age=3600, stale-while-revalidate=86400"
+
+[[headers]]
+  for = "/.well-known/ard.json"
+  [headers.values]
+    Content-Type = "application/json; charset=utf-8"
+    Cache-Control = "public, max-age=3600, stale-while-revalidate=86400"
 
 # Hashed build assets are immutable — cache them hard.
 [[headers]]

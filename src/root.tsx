@@ -52,6 +52,7 @@ const personSchema = {
 
 export const links: LinksFunction = () => [
   { rel: "icon", type: "image/svg+xml", href: "/favicon.svg" },
+  { rel: "ard", type: "application/json", href: "/.well-known/ard.json" },
 ];
 
 // Runs before first paint (it's a plain, render-blocking <script> in <head>,
