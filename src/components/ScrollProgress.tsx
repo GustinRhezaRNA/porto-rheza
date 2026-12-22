@@ -34,7 +34,7 @@ const ScrollProgress = () => {
     return (
         <div
             aria-hidden="true"
-            className="pointer-events-none fixed inset-x-0 top-0 z-[9998] h-[2px] origin-left bg-ink"
+            className="pointer-events-none fixed inset-x-0 top-0 z-[9998] h-[2px] origin-left bg-white mix-blend-difference"
             ref={barRef}
         />
     )

@@ -22,6 +22,7 @@ const Scene3DCanvas = ({ onContextLost }: Scene3DCanvasProps) => {
         pointerEvents: "none",
         zIndex: 12,
         clipPath: "var(--webgl-clip, none)",
+        opacity: "var(--webgl-opacity, 1)",
       }}
       eventSource={eventSource}
       eventPrefix="client"

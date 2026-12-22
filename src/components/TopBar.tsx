@@ -98,8 +98,8 @@ const TopBar = () => {
       <header
         className={`fixed inset-x-0 top-0 z-[9995] flex h-14 items-center justify-between border-b px-6 text-xs tracking-[0.04em] backdrop-blur-md transition-colors duration-300 sm:px-10 ${
           overDark
-            ? "border-white/12 bg-[#131313]/92 text-[#e7e6e1]"
-            : "border-line bg-[#e7e6e1]/92 text-ink"
+            ? "border-white/15 bg-[#131313]/95 text-[#e7e6e1]"
+            : "border-line bg-[#e7e6e1]/95 text-ink"
         }`}
       >
         {/* Left: Minimal architectural bar-mark */}

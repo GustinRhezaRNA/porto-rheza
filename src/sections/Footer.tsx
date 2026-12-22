@@ -78,7 +78,7 @@ const Footer = () => {
     >
       <div ref={innerRef} className="px-6 py-14 will-change-transform sm:px-12">
         {/* Top meta row */}
-        <div className="flex flex-col items-center gap-3 border-b border-white/12 pb-8 text-xs uppercase tracking-[0.18em] text-white/55 sm:flex-row sm:justify-between">
+        <div className="flex flex-col items-center gap-3 border-b border-white/15 pb-8 text-xs uppercase tracking-[0.18em] text-white/55 sm:flex-row sm:justify-between">
           <span>Portfolio 2024 - 2026</span>
           <span className="font-semibold text-white">
             Available for freelance &amp; full-time work
@@ -109,7 +109,7 @@ const Footer = () => {
         </div>
 
         {/* Directory strip */}
-        <div className="grid grid-cols-1 gap-8 border-t border-white/12 py-10 text-xs uppercase tracking-[0.16em] text-white/55 sm:grid-cols-3">
+        <div className="grid grid-cols-1 gap-8 border-t border-white/15 py-10 text-xs uppercase tracking-[0.16em] text-white/55 sm:grid-cols-3">
           <div>
             <p className="text-white/40">Philosophy</p>
             <p className="mt-3 max-w-xs normal-case tracking-normal text-sm leading-relaxed text-white/75">
@@ -159,7 +159,7 @@ const Footer = () => {
         </div>
 
         {/* Bottom Brand Lockup: Bold original `.display` wordmark left + stacked bar-mark emblem right */}
-        <div className="mt-4 grid grid-cols-1 items-end gap-8 border-t border-white/12 pt-10 lg:grid-cols-[1fr_auto]">
+        <div className="mt-4 grid grid-cols-1 items-end gap-8 border-t border-white/15 pt-10 lg:grid-cols-[1fr_auto]">
           <p
             aria-hidden="true"
             className="display select-none text-[clamp(2.8rem,8.5vw,7.5rem)] leading-[0.9] text-white"

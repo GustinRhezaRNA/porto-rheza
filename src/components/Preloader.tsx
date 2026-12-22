@@ -326,7 +326,7 @@ const Preloader = () => {
         </div>
 
         {/* Monochrome RK65-Inspired Tactile Keycap Chassis */}
-        <div className="relative rounded-lg border border-white/12 bg-[#1a1a18] p-3 shadow-[0_28px_70px_rgba(0,0,0,0.65)] sm:p-5">
+        <div className="relative rounded-lg border border-white/15 bg-[#1a1a18] p-3 shadow-[0_28px_70px_rgba(0,0,0,0.65)] sm:p-5">
           {/* Top chassis hardware detail + 3 signature RK65 indicator bars */}
           <div className="mb-3 flex items-center justify-between px-0.5 sm:mb-4">
             <span className="text-[10px] uppercase tracking-[0.22em] text-white/35">
@@ -357,7 +357,7 @@ const Preloader = () => {
               >
                 <div
                   data-keycap
-                  className="flex h-full w-full items-start justify-between rounded-[6px] border border-white/12 bg-[#262623] p-1.5 shadow-[0_5px_0_#090908] will-change-transform sm:rounded-[7px] sm:p-2"
+                  className="flex h-full w-full items-start justify-between rounded-[6px] border border-white/15 bg-[#262623] p-1.5 shadow-[0_5px_0_#090908] will-change-transform sm:rounded-[7px] sm:p-2"
                 >
                   <span
                     data-legend
@@ -394,7 +394,7 @@ const Preloader = () => {
                 >
                   <div
                     data-keycap
-                    className="flex h-full w-full items-start justify-between rounded-[6px] border border-white/12 bg-[#262623] p-1.5 shadow-[0_5px_0_#090908] will-change-transform sm:rounded-[7px] sm:p-2"
+                    className="flex h-full w-full items-start justify-between rounded-[6px] border border-white/15 bg-[#262623] p-1.5 shadow-[0_5px_0_#090908] will-change-transform sm:rounded-[7px] sm:p-2"
                   >
                     <span
                       data-legend

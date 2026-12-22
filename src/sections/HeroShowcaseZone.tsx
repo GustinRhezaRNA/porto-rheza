@@ -83,7 +83,7 @@ const CaseStudyCard = ({ project }: { project: Project }) => {
       onMouseLeave={() => {
         hoveredRef.current = false;
       }}
-      className="group block overflow-hidden rounded-sm border border-white/12 bg-[#1a1a17] transition-colors duration-300 hover:border-white/30"
+      className="group block overflow-hidden rounded-sm border border-white/15 bg-[#1a1a17] transition-colors duration-300 hover:border-white/30"
     >
       {/* Exact 21:10 aspect ratio matching all 4 screenshots (2.04 - 2.12) with zero edge cropping */}
       <div
@@ -145,7 +145,7 @@ const CaseStudyCard = ({ project }: { project: Project }) => {
           </p>
 
           {PROJECT_METRICS[project.id] && (
-            <div className="mt-4 flex flex-wrap gap-6 border-t border-white/12 pt-4">
+            <div className="mt-4 flex flex-wrap gap-6 border-t border-white/15 pt-4">
               {PROJECT_METRICS[project.id].map((m) => (
                 <div key={m.l}>
                   <p className="text-lg font-semibold tabular-nums leading-none text-white">
@@ -243,9 +243,11 @@ const HeroShowcaseZone = () => {
                 invalidateOnRefresh: true,
                 onLeave: () => {
                   document.documentElement.style.setProperty("--webgl-clip", "none");
+                  document.documentElement.style.setProperty("--webgl-opacity", "1");
                 },
                 onLeaveBack: () => {
                   document.documentElement.style.setProperty("--webgl-clip", "none");
+                  document.documentElement.style.setProperty("--webgl-opacity", "1");
                 },
                 onUpdate: (self) => {
                   const p = self.progress;
@@ -306,26 +308,37 @@ const HeroShowcaseZone = () => {
                   const translateY = -trackScrollNorm * maxShift;
                   brTrack.style.transform = `translate3d(0, ${translateY.toFixed(1)}px, 0)`;
 
-                  // Gently dim right pane as the rising white `s5` sheet slides over it (84% -> 94%)
-                  const trackExitAlpha = 1 - clamp01((p - 0.84) / 0.1);
+                  // Smoothly fade BOTH HTML card and WebGL Canvas together as the last
+                  // project expands (85% -> 96%), preventing any sudden WebGL pop-out.
+                  const exitT = clamp01((p - 0.85) / 0.11);
+                  const smoothExit = exitT * exitT * (3 - 2 * exitT);
+                  const trackExitAlpha = 1 - smoothExit;
                   brPane.style.opacity = trackExitAlpha.toFixed(3);
 
-                  // Pixel-perfect WebGL Canvas clip locked strictly inside brPane
-                  if (p > 0.002 && p < 0.91) {
+                  // Pixel-perfect WebGL Canvas clip locked strictly INSIDE brPane (+2px
+                  // safety margin below Top-Right's horizontal white border and right of
+                  // Bottom-Left's vertical border so WebGL never eats the grid hairlines).
+                  if (p < 0.965) {
                     const rect = brPane.getBoundingClientRect();
-                    const topClip = Math.max(56, Math.round(rect.top));
-                    const leftClip = Math.max(0, Math.round(rect.left));
+                    const topClip = Math.max(56, Math.ceil(rect.top) + 2);
+                    const leftClip = Math.max(0, Math.ceil(rect.left) + 2);
                     document.documentElement.style.setProperty(
                       "--webgl-clip",
                       `inset(${topClip}px 0px 0px ${leftClip}px)`,
                     );
-                  } else if (p >= 0.91 && p < 0.985) {
+                    document.documentElement.style.setProperty(
+                      "--webgl-opacity",
+                      trackExitAlpha.toFixed(3),
+                    );
+                  } else {
+                    document.documentElement.style.setProperty(
+                      "--webgl-opacity",
+                      "0",
+                    );
                     document.documentElement.style.setProperty(
                       "--webgl-clip",
                       "inset(100% 0px 0px 0px)",
                     );
-                  } else {
-                    document.documentElement.style.setProperty("--webgl-clip", "none");
                   }
 
                   // 6. Word-by-word manifesto scrub (12% -> 24%)
@@ -365,6 +378,7 @@ const HeroShowcaseZone = () => {
       return () => {
         heroScrollState.progress = 0;
         document.documentElement.style.setProperty("--webgl-clip", "none");
+        document.documentElement.style.setProperty("--webgl-opacity", "1");
         mm.revert();
       };
     },
@@ -395,7 +409,7 @@ const HeroShowcaseZone = () => {
   const surfaceBg = isDarkPhase ? "bg-[#131313]" : "bg-[#e7e6e1]";
   const textPrimary = isDarkPhase ? "text-[#e7e6e1]" : "text-[#16170f]";
   const textMuted = isDarkPhase ? "text-white/50" : "text-[#7a7a72]";
-  const borderCol = isDarkPhase ? "border-white/12" : "border-[#16170f]/16";
+  const borderCol = isDarkPhase ? "border-white/25" : "border-[#16170f]/15";
 
   return (
     <div id="home" className="relative">
@@ -583,7 +597,7 @@ const HeroShowcaseZone = () => {
                       {activeProject.description}
                     </p>
 
-                    <ul className="mt-4 space-y-1.5 border-t border-white/12 pt-3.5">
+                    <ul className="mt-4 space-y-1.5 border-t border-white/15 pt-3.5">
                       {projects.map((p, idx) => {
                         const act = idx === activeProjectIdx;
                         return (
