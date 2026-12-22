@@ -115,6 +115,8 @@ const CaseStudyCard = ({ project }: { project: Project }) => {
               <img
                 src={project.image}
                 alt={project.title}
+                width={1920}
+                height={914}
                 loading="lazy"
                 decoding="async"
                 style={{
@@ -408,7 +410,7 @@ const HeroShowcaseZone = () => {
   const activeProject = projects[activeProjectIdx] ?? projects[0];
   const surfaceBg = isDarkPhase ? "bg-[#131313]" : "bg-[#e7e6e1]";
   const textPrimary = isDarkPhase ? "text-[#e7e6e1]" : "text-[#16170f]";
-  const textMuted = isDarkPhase ? "text-white/50" : "text-[#7a7a72]";
+  const textMuted = isDarkPhase ? "text-white/65" : "text-[#595952]";
   const borderCol = isDarkPhase ? "border-white/25" : "border-[#16170f]/15";
 
   return (
@@ -494,7 +496,7 @@ const HeroShowcaseZone = () => {
               {!isDarkPhase && (
                 <p
                   ref={introRef}
-                  className="max-w-md text-[0.92rem] leading-relaxed text-[#7a7a72] will-change-[opacity]"
+                  className="max-w-md text-[0.92rem] leading-relaxed text-[#595952] will-change-[opacity]"
                 >
                   <strong className="font-medium text-[#16170f]">
                     I&apos;m Gustin Rheza, a software engineer
@@ -532,7 +534,7 @@ const HeroShowcaseZone = () => {
                   ref={h1Ref}
                   className="display max-w-[14ch] text-[clamp(2.4rem,4.5vw,4.5rem)] leading-[0.95] will-change-[opacity]"
                 >
-                  <span className="text-[#7a7a72]">Build products</span>
+                  <span className="text-[#595952]">Build products</span>
                   <br />
                   <span className="text-[#16170f]">from idea to</span>
                   <br />
@@ -570,14 +572,14 @@ const HeroShowcaseZone = () => {
 
               {leftMode === "manifesto" && (
                 <>
-                  <span className="text-[0.68rem] uppercase tracking-[0.2em] text-white/45">
+                  <span className="text-[0.68rem] uppercase tracking-[0.2em] text-white/60">
                     (01 · Engineering Principle)
                   </span>
-                  <p className="max-w-xs text-lg leading-snug text-white/75">
+                  <p className="max-w-xs text-lg leading-snug text-white/80">
                     One codebase rhythm from architecture and backend invariants
                     to the surface people interact with every day.
                   </p>
-                  <span className="text-[0.65rem] uppercase tracking-[0.2em] text-white/40">
+                  <span className="text-[0.65rem] uppercase tracking-[0.2em] text-white/60">
                     Keep scrolling to Selected Work ↓
                   </span>
                 </>
@@ -668,9 +670,12 @@ const HeroShowcaseZone = () => {
                   <Hero3DSlot pointerRef={pointerRef} />
                   {!scene3DEnabled && (
                     <img
-                      src="/engineer-desk.jpg"
+                      src="/engineer-desk.webp"
                       alt="Minimalist software engineer workspace"
+                      width={1344}
+                      height={756}
                       fetchPriority="high"
+                      decoding="async"
                       className="h-full w-full object-cover"
                     />
                   )}
@@ -682,7 +687,7 @@ const HeroShowcaseZone = () => {
 
               {/* 2. Word-by-Word Scrubbed Engineering Manifesto */}
               <div className="px-10 py-20 xl:px-14">
-                <p className="text-[0.68rem] uppercase tracking-[0.22em] text-white/45">
+                <p className="text-[0.68rem] uppercase tracking-[0.22em] text-white/60">
                   We build the baseline
                 </p>
                 <p className="display mt-8 max-w-3xl text-[clamp(1.75rem,3vw,2.75rem)] leading-[1.18] tracking-[-0.025em] text-white">
@@ -702,6 +707,7 @@ const HeroShowcaseZone = () => {
 
               {/* 3. All 6 Selected Work Case Studies */}
               <div className="space-y-12 px-8 pb-24 xl:px-12">
+                <h2 className="sr-only">Selected Work</h2>
                 {projects.map((project) => (
                   <CaseStudyCard key={project.id} project={project} />
                 ))}
@@ -751,7 +757,7 @@ const HeroShowcaseZone = () => {
         </div>
 
         <div id="work-mobile" className="bg-[#131313] px-6 py-16 text-[#e7e6e1]">
-          <p className="eyebrow text-white/50">Selected Work</p>
+          <h2 className="eyebrow text-white/65">Selected Work</h2>
           <div className="mt-8 space-y-10">
             {projects.map((project) => (
               <CaseStudyCard key={project.id} project={project} />

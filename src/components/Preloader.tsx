@@ -244,10 +244,10 @@ const Preloader = () => {
             stageEl,
             {
               clipPath: "inset(0% 0% 100% 0%)",
-              duration: 0.78,
+              duration: 0.58,
               ease: "expo.inOut",
             },
-            0.28,
+            0.24,
           );
         },
       });

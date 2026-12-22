@@ -15,7 +15,7 @@ html {
   /* Editorial monochrome palette (all-light) + surgical standout tokens */
   --bg: #e7e6e1;       /* warm light gray page */
   --ink: #16170f;      /* near-black text + small accents */
-  --muted: #8b8b83;    /* muted gray text */
+  --muted: #595952;    /* WCAG AA compliant warm muted charcoal (5.7:1 on --bg) */
   --card: #dcdbd5;     /* light card surface */
   --card-hover: #d0cfc8;
   --line: rgba(20, 23, 15, 0.16);

@@ -106,6 +106,12 @@ const TopBar = () => {
 
   return (
     <>
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[10005] focus:rounded-sm focus:bg-ink focus:px-4 focus:py-2 focus:text-xs focus:font-semibold focus:text-bg"
+      >
+        Skip to main content
+      </a>
       <header
         className={`fixed inset-x-0 top-0 z-[9995] flex h-14 items-center justify-between border-b px-6 text-xs tracking-[0.04em] backdrop-blur-md transition-colors duration-300 sm:px-10 ${
           overDark
@@ -179,7 +185,7 @@ const TopBar = () => {
             aria-label={sfxOn ? "Mute sound effects" : "Enable sound effects"}
             title={sfxOn ? "Mute sound effects" : "Enable sound effects"}
             data-cursor="link"
-            className={`inline-flex h-8 w-8 items-center justify-center rounded-sm border transition-colors ${
+            className={`inline-flex h-10 w-10 items-center justify-center rounded-sm border transition-colors sm:h-8 sm:w-8 ${
               overDark
                 ? "border-white/20 text-white hover:border-white/55"
                 : "border-line text-ink hover:border-ink/45"

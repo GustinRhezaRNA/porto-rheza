@@ -164,7 +164,7 @@ const ProjectDetailBody = ({ project }: { project: (typeof projects)[number] }) 
 
   return (
     <>
-      <main className="relative bg-bg pt-14 text-ink">
+      <main id="main-content" className="relative bg-bg pt-14 text-ink">
         {/* TOP SWISS NAVIGATION & META BAR */}
         <div className="flex flex-wrap items-center justify-between gap-4 border-b border-line px-6 py-5 sm:px-12">
           <Link
@@ -310,6 +310,8 @@ const ProjectDetailBody = ({ project }: { project: (typeof projects)[number] }) 
                 <img
                   src={project.image}
                   alt={project.title}
+                  width={1920}
+                  height={914}
                   fetchPriority="high"
                   decoding="async"
                   style={{ viewTransitionName: "project-hero" }}
@@ -553,7 +555,15 @@ const ProjectDetailBody = ({ project }: { project: (typeof projects)[number] }) 
                   <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2">
                     {detail.gallery.map((src) => (
                       <div key={src} className="overflow-hidden rounded-sm border border-line bg-card">
-                        <img src={src} alt={project.title} className="h-full w-full object-cover" />
+                        <img
+                          src={src}
+                          alt={project.title}
+                          width={1920}
+                          height={914}
+                          loading="lazy"
+                          decoding="async"
+                          className="h-full w-full object-cover"
+                        />
                       </div>
                     ))}
                   </div>

@@ -78,7 +78,7 @@ const Footer = () => {
     >
       <div ref={innerRef} className="px-6 py-14 will-change-transform sm:px-12">
         {/* Top meta row */}
-        <div className="flex flex-col items-center gap-3 border-b border-white/15 pb-8 text-xs uppercase tracking-[0.18em] text-white/55 sm:flex-row sm:justify-between">
+        <div className="flex flex-col items-center gap-3 border-b border-white/15 pb-8 text-xs uppercase tracking-[0.18em] text-white/65 sm:flex-row sm:justify-between">
           <span>Portfolio 2024 - 2026</span>
           <span className="font-semibold text-white">
             Available for freelance &amp; full-time work
@@ -109,7 +109,7 @@ const Footer = () => {
         </div>
 
         {/* Directory strip */}
-        <div className="grid grid-cols-1 gap-8 border-t border-white/15 py-10 text-xs uppercase tracking-[0.16em] text-white/55 sm:grid-cols-3">
+        <div className="grid grid-cols-1 gap-8 border-t border-white/15 py-10 text-xs uppercase tracking-[0.16em] text-white/65 sm:grid-cols-3">
           <div>
             <p className="text-white/40">Philosophy</p>
             <p className="mt-3 max-w-xs normal-case tracking-normal text-sm leading-relaxed text-white/75">
@@ -152,7 +152,7 @@ const Footer = () => {
             >
               Back to top ↑
             </button>
-            <span className="text-white/45">
+            <span className="text-white/60">
               © {new Date().getFullYear()} Gustin Rheza. All rights reserved.
             </span>
           </div>

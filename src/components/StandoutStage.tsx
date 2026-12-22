@@ -97,10 +97,12 @@ const StandoutStage = () => {
     let height = 0;
     let dpr = 1;
 
-    // Pre-sample `/engineer-desk.jpg` into a luminance + RGB grid for live ASCII halftone
+    // Lazy-sample `/engineer-desk.webp` into a luminance + RGB grid only when
+    // the visitor approaches StandoutStage (saves initial network payload & CPU).
     let sampled: SampledPhoto | null = null;
+    let photoStarted = false;
     const photo = new Image();
-    photo.src = "/engineer-desk.jpg";
+    photo.decoding = "async";
     photo.onload = () => {
       const cols = 132;
       const rows = 58;
@@ -126,6 +128,13 @@ const StandoutStage = () => {
         );
       }
       sampled = { cols, rows, lum, r, g, b, img: photo };
+      if (reduceMq.matches) drawFrame(0);
+    };
+
+    const ensurePhotoLoaded = () => {
+      if (photoStarted) return;
+      photoStarted = true;
+      photo.src = "/engineer-desk.webp";
     };
 
     // Word-wrap helper for building crisp 7-column newspaper text lines
@@ -430,34 +439,57 @@ const StandoutStage = () => {
       }
     };
 
+    // Load the background photo only when within 1200px of viewport
+    const preloadIo = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          ensurePhotoLoaded();
+          preloadIo.disconnect();
+        }
+      },
+      { rootMargin: "1200px 0px" },
+    );
+    preloadIo.observe(section);
+
     if (reduceMq.matches) {
-      photo.addEventListener("load", () => drawFrame(0), { once: true });
       drawFrame(0);
-      return () => ro.disconnect();
+      return () => {
+        preloadIo.disconnect();
+        ro.disconnect();
+      };
     }
 
     let rafId = 0;
-    let visible = false;
+    let running = false;
 
     const loop = (time: number) => {
-      if (visible) {
-        drawFrame(time);
-      }
+      if (!running) return;
+      drawFrame(time);
       rafId = requestAnimationFrame(loop);
     };
 
+    // Only run the 60fps rAF loop while StandoutStage is actually on screen
+    // (zero idle CPU/main-thread work while user is at Hero/Work/About).
     const io = new IntersectionObserver(
       (entries) => {
-        visible = entries.some((e) => e.isIntersecting);
+        const isVisible = entries.some((e) => e.isIntersecting);
+        if (isVisible && !running) {
+          ensurePhotoLoaded();
+          running = true;
+          rafId = requestAnimationFrame(loop);
+        } else if (!isVisible && running) {
+          running = false;
+          cancelAnimationFrame(rafId);
+        }
       },
       { rootMargin: "160px" },
     );
     io.observe(section);
 
-    rafId = requestAnimationFrame(loop);
-
     return () => {
+      running = false;
       cancelAnimationFrame(rafId);
+      preloadIo.disconnect();
       io.disconnect();
       ro.disconnect();
     };
@@ -558,7 +590,7 @@ const StandoutStage = () => {
               Available for full-stack product engineering, frontend architecture,
               and end-to-end delivery from Indonesia.
             </p>
-            <p className="text-[0.68rem] uppercase tracking-[0.2em] text-white/50">
+            <p className="text-[0.68rem] uppercase tracking-[0.2em] text-white/65">
               React · Next.js · NestJS · TypeScript · PostgreSQL · Docker
             </p>
           </div>

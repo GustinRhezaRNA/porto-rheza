@@ -50,7 +50,12 @@ export function markScene3DReady(): void {
 
 export function waitForScene3DReady(): Promise<void> {
   if (typeof window === "undefined") return Promise.resolve();
-  if (window.__grScene3DReady || !isWebGLSupported() || prefersReducedMotion()) {
+  if (
+    window.__grScene3DReady ||
+    !window.matchMedia("(min-width: 1024px)").matches ||
+    !isWebGLSupported() ||
+    prefersReducedMotion()
+  ) {
     return Promise.resolve();
   }
   return new Promise((resolve) => {

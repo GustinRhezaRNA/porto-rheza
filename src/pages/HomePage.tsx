@@ -28,12 +28,16 @@ export const meta: MetaFunction = () => [
     content:
       "Software Engineer building and shipping digital products end-to-end, from frontend experiences and backend systems to deployment and production.",
   },
+  { property: "og:image", content: "https://gustinrheza.com/engineer-desk.webp" },
+  { property: "og:image:alt", content: "Gustin Rheza — Software Engineer workspace" },
+  { name: "twitter:card", content: "summary_large_image" },
   { name: "twitter:title", content: "Gustin Rheza | Software Engineer" },
   {
     name: "twitter:description",
     content:
       "Software Engineer building and shipping digital products end-to-end with modern web technologies.",
   },
+  { name: "twitter:image", content: "https://gustinrheza.com/engineer-desk.webp" },
   { tagName: "link", rel: "canonical", href: "https://gustinrheza.com/" },
 ];
 
@@ -71,30 +75,32 @@ const HomePage = () => {
 
   return (
     <>
-      {/* ZONE A: Living Morphing Swiss Quad-Grid (Hero -> Manifesto -> Selected Work) */}
-      <HeroShowcaseZone />
+      <main id="main-content">
+        {/* ZONE A: Living Morphing Swiss Quad-Grid (Hero -> Manifesto -> Selected Work) */}
+        <HeroShowcaseZone />
 
-      {/* ZONE B (`s5`): Overlaps Zone A's tail (`lg:-mt-[100vh]`) so white About sheet rises directly over dark backdrop */}
-      <div className="relative z-[25] lg:-mt-[100vh]">
-        <div
-          ref={aboutScaleRef}
-          className="origin-top overflow-hidden bg-white shadow-[0_-24px_80px_rgba(0,0,0,0.45)] will-change-transform"
-        >
-          <About />
+        {/* ZONE B (`s5`): Overlaps Zone A's tail (`lg:-mt-[100vh]`) so white About sheet rises directly over dark backdrop */}
+        <div className="relative z-[25] lg:-mt-[100vh]">
+          <div
+            ref={aboutScaleRef}
+            className="origin-top overflow-hidden bg-white shadow-[0_-24px_80px_rgba(0,0,0,0.45)] will-change-transform"
+          >
+            <About />
+          </div>
         </div>
-      </div>
 
-      {/* Siblings with zero transform or z-20 ancestor so Services sticky 3D (<Canvas z-12>) & Journey stay 100% visible */}
-      <div className="bg-[#e7e6e1]">
-        <div className="[--marquee-speed:18s] sm:[--marquee-speed:25s] lg:[--marquee-speed:30s]">
-          <RotatingBadge />
+        {/* Siblings with zero transform or z-20 ancestor so Services sticky 3D (<Canvas z-12>) & Journey stay 100% visible */}
+        <div className="bg-[#e7e6e1]">
+          <div className="[--marquee-speed:18s] sm:[--marquee-speed:25s] lg:[--marquee-speed:30s]">
+            <RotatingBadge />
+          </div>
+          <Services />
+          <Journey />
         </div>
-        <Services />
-        <Journey />
-      </div>
 
-      {/* ZONE C: Exact Baseline 620vh Zoom-Out Manifesto -> ASCII Halftone -> Photo -> CTA */}
-      <StandoutStage />
+        {/* ZONE C: Exact Baseline 620vh Zoom-Out Manifesto -> ASCII Halftone -> Photo -> CTA */}
+        <StandoutStage />
+      </main>
 
       {/* Dark Matte Footer with Curtain Parallax Reveal */}
       <Footer />

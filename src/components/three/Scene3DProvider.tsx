@@ -10,18 +10,20 @@ import { Scene3DContext } from "./scene3dContext";
 
 const Scene3DCanvas = lazy(() => import("./Scene3DCanvas"));
 
-// Hosts the single persistent WebGL <Canvas> for the entire app.
-// Strictly client-only + lazy-loaded so React Router prerendering in Node
-// never touches WebGL APIs and non-WebGL / reduced-motion visitors pay zero cost.
+// Hosts the single persistent WebGL <Canvas> for desktop viewports (>= 1024px).
+// Strictly client-only + lazy-loaded so React Router prerendering in Node never
+// touches WebGL APIs, and mobile / tablet / non-WebGL / reduced-motion visitors
+// pay zero JS download or main-thread parse cost for Three.js/R3F/Drei.
 const Scene3DProvider = ({ children }: { children: ReactNode }) => {
   const [active, setActive] = useState(false);
 
   useEffect(() => {
     const supported = isWebGLSupported();
     const reduceMq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const desktopMq = window.matchMedia("(min-width: 1024px)");
 
     const evaluate = () => {
-      const shouldEnable = supported && !reduceMq.matches;
+      const shouldEnable = supported && desktopMq.matches && !reduceMq.matches;
       setActive(shouldEnable);
       if (!shouldEnable) {
         markScene3DReady();
@@ -30,7 +32,11 @@ const Scene3DProvider = ({ children }: { children: ReactNode }) => {
 
     evaluate();
     reduceMq.addEventListener("change", evaluate);
-    return () => reduceMq.removeEventListener("change", evaluate);
+    desktopMq.addEventListener("change", evaluate);
+    return () => {
+      reduceMq.removeEventListener("change", evaluate);
+      desktopMq.removeEventListener("change", evaluate);
+    };
   }, []);
 
   // Extra safety if module is evaluated in browser before effect runs.
