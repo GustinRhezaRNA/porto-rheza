@@ -223,14 +223,14 @@ const ProjectDetailBody = ({ project }: { project: (typeof projects)[number] }) 
 
               {detail.role && (
                 <p className="eyebrow text-muted">
-                  Role — <span className="text-ink">{detail.role}</span>
+                  Role: <span className="text-ink">{detail.role}</span>
                 </p>
               )}
 
               {project.confidential ? (
                 <p className="text-xs leading-relaxed text-muted">
-                  Protected under NDA — source links and screenshots are omitted.
-                  The breakdown below documents architecture and engineering impact.
+                  Protected under NDA. Source links and screenshots are omitted;
+                  the breakdown below documents architecture and engineering impact.
                 </p>
               ) : (
                 (detail.liveUrl ||
@@ -301,8 +301,8 @@ const ProjectDetailBody = ({ project }: { project: (typeof projects)[number] }) 
                 variant={project.id === "000" ? "matrix" : "hub"}
                 caption={
                   project.id === "000"
-                    ? "Enterprise Operations — Client ↔ Server ↔ DB Topology"
-                    : "Enterprise E-RUPS — Governance Hub Topology"
+                    ? "Enterprise Operations: Client · Server · DB Topology"
+                    : "Enterprise E-RUPS: Governance Hub Topology"
                 }
               />
             ) : (
@@ -361,7 +361,7 @@ const ProjectDetailBody = ({ project }: { project: (typeof projects)[number] }) 
                         >
                           <span
                             className={`h-[2px] transition-all duration-300 ${
-                              isAct ? "w-5 bg-[#2451e6]" : "w-2 bg-ink/20"
+                              isAct ? "w-5 bg-ink" : "w-2 bg-ink/20"
                             }`}
                           />
                           <span className="tabular-nums">{ch.num}</span>
@@ -378,7 +378,7 @@ const ProjectDetailBody = ({ project }: { project: (typeof projects)[number] }) 
             <div className="space-y-24">
               {/* 01 BRIEF: Problem & Solution side-by-side */}
               <div id="brief" className="scroll-mt-24">
-                <p className="eyebrow text-[#2451e6]">01 · Brief</p>
+                <p className="eyebrow text-muted">01 · Brief</p>
                 <div className="mt-6 grid grid-cols-1 gap-8 border-t border-line pt-8 md:grid-cols-2">
                   <div>
                     <h2 className="text-xs font-semibold uppercase tracking-[0.2em] text-muted">
@@ -404,7 +404,7 @@ const ProjectDetailBody = ({ project }: { project: (typeof projects)[number] }) 
                 <div id="architecture" className="scroll-mt-24">
                   <div className="flex flex-wrap items-end justify-between gap-4">
                     <div>
-                      <p className="eyebrow text-[#2451e6]">02 · Architecture</p>
+                      <p className="eyebrow text-muted">02 · Architecture</p>
                       <h2 className="display mt-3 text-3xl sm:text-4xl">
                         How it&apos;s engineered
                       </h2>
@@ -417,7 +417,7 @@ const ProjectDetailBody = ({ project }: { project: (typeof projects)[number] }) 
                   </div>
 
                   {detail.architecture && (
-                    <p className="mt-6 max-w-3xl border-l-2 border-[#2451e6] pl-5 text-base leading-relaxed text-ink/80">
+                    <p className="mt-6 max-w-3xl border-l-2 border-ink/40 pl-5 text-base leading-relaxed text-ink/80">
                       {detail.architecture}
                     </p>
                   )}
@@ -429,7 +429,7 @@ const ProjectDetailBody = ({ project }: { project: (typeof projects)[number] }) 
                           key={i}
                           className="flex gap-4 rounded-sm border border-line bg-card/45 p-5 text-sm leading-relaxed text-ink/75"
                         >
-                          <span className="tabular-nums text-[0.68rem] font-semibold uppercase tracking-[0.18em] text-[#2451e6]">
+                          <span className="tabular-nums text-[0.68rem] font-semibold uppercase tracking-[0.18em] text-muted">
                             {String(i + 1).padStart(2, "0")}
                           </span>
                           <span>{step}</span>
@@ -464,7 +464,7 @@ const ProjectDetailBody = ({ project }: { project: (typeof projects)[number] }) 
               {/* 03 TECH STACK */}
               {detail.techStack.length > 0 && (
                 <div id="stack" className="scroll-mt-24">
-                  <p className="eyebrow text-[#2451e6]">03 · Tech Stack</p>
+                  <p className="eyebrow text-muted">03 · Tech Stack</p>
                   <h2 className="display mt-3 text-3xl sm:text-4xl">
                     Tools &amp; layers
                   </h2>
@@ -497,7 +497,7 @@ const ProjectDetailBody = ({ project }: { project: (typeof projects)[number] }) 
                 <div id="impact" className="scroll-mt-24">
                   <div className="flex flex-wrap items-end justify-between gap-4">
                     <div>
-                      <p className="eyebrow text-[#2451e6]">04 · Impact</p>
+                      <p className="eyebrow text-muted">04 · Impact</p>
                       <h2 className="display mt-3 text-3xl sm:text-4xl">
                         What it delivered
                       </h2>

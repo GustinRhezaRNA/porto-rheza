@@ -42,8 +42,7 @@ const ConfidentialPlaceholder = ({
           <Lock className="h-3 w-3" />
           NDA · Architecture
         </span>
-        <span className="inline-flex items-center gap-1.5 text-ink/70">
-          <span className="h-1.5 w-1.5 rounded-full bg-[#2451e6]" />
+        <span className="text-ink/70">
           {variant === "matrix" ? "30 Modules · 41 Tables" : "Hub Topology"}
         </span>
       </div>

@@ -18,7 +18,11 @@ const Scene3DCanvas = ({ onContextLost }: Scene3DCanvasProps) => {
   return (
     <Canvas
       className="!fixed !inset-0 !h-screen !w-screen"
-      style={{ pointerEvents: "none", zIndex: 12 }}
+      style={{
+        pointerEvents: "none",
+        zIndex: 12,
+        clipPath: "var(--webgl-clip, none)",
+      }}
       eventSource={eventSource}
       eventPrefix="client"
       dpr={isMobile ? 1 : [1, 2]}

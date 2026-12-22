@@ -1,0 +1,562 @@
+import { useEffect, useRef, useState } from "react";
+import { gsap, useGSAP } from "@/lib/gsap";
+import { scrollToTarget } from "@/lib/scroll";
+import { playSfx } from "@/lib/sfx";
+
+const HERO_SENTENCE = "So let's build something that lasts.";
+
+// Multi-paragraph engineering manifesto tiled across 7 Swiss newspaper columns
+const PARAGRAPHS = [
+  "Every judgement starts before a line of code is read. A layout, a load time, the way an interface answers a click. People decide what to trust from fragments long before they inspect the stack.",
+  "Most software online now looks like each other. The same templates, the same rounded cards, the same three sentences in the same voice. Sameness is the default setting. It is fast, and it quietly teaches people to scroll past.",
+  "This is the part most teams skip, because nothing looks broken. Features ship, the backlog moves, and the gap widens between what was engineered and what people can feel.",
+  HERO_SENTENCE,
+  "It is not about being louder. It is not more color or more motion or more words. It is coherence. One system, carried all the way through from database schema to the final pixel on screen.",
+  "A baseline is the line type sits on. Nothing rises until the line is there. Set the architecture once and everything above it has somewhere durable to stand.",
+  "If you can read this, you looked closer than most. Good software rewards the people who notice the craft beneath the surface.",
+];
+
+const ASCII_RAMP = "@#%*+=;:~-. ";
+const CORRUPT_CHARS = "@#%*=+;:~-.";
+
+type SampledPhoto = {
+  cols: number;
+  rows: number;
+  lum: Uint8Array;
+  r: Uint8Array;
+  g: Uint8Array;
+  b: Uint8Array;
+  img: HTMLImageElement;
+};
+
+// Exact frame-by-frame recreation of baseline.agency's 620vh `.LW-vgW_stage`:
+//  0%–12%:  Zoomed in tightly on centered blue/ink "So let's build something that lasts." on #fff
+// 12%–46%:  Camera continuously zooms OUT revealing 7 Swiss columns of manifesto prose;
+//           outer columns unevenly fade in grayscale & corrupt into ASCII symbols while
+//           the center cobalt sentence anchors the frame
+// 46%–72%:  All prose dissolves into a monochrome ASCII field that reorganizes into a
+//           live ASCII luminance halftone of `/editorial-system.jpg`
+// 72%–86%:  Color-tinted pixel/ASCII clusters expand radially from center into the crisp photo
+// 86%–100%: Full photo settles -> bg-black/75 + SVG architectural grid + rising white DOM CTA
+const StandoutStage = () => {
+  const wrapperRef = useRef<HTMLDivElement>(null);
+  const sectionRef = useRef<HTMLElement>(null);
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const progressRef = useRef(0);
+  const [ctaShown, setCtaShown] = useState(false);
+
+  useGSAP(
+    () => {
+      const mm = gsap.matchMedia();
+
+      mm.add(
+        "(min-width: 1024px) and (prefers-reduced-motion: no-preference)",
+        () => {
+          gsap.to(progressRef, {
+            current: 1,
+            ease: "none",
+            scrollTrigger: {
+              trigger: wrapperRef.current,
+              start: "top top",
+              end: "bottom bottom",
+              scrub: 0.35,
+              onUpdate: (self) => {
+                progressRef.current = self.progress;
+                setCtaShown(self.progress >= 0.85);
+              },
+            },
+          });
+        },
+      );
+
+      mm.add(
+        "(max-width: 1023px), (prefers-reduced-motion: reduce)",
+        () => {
+          progressRef.current = 1;
+          setCtaShown(true);
+        },
+      );
+
+      return () => {
+        progressRef.current = 0;
+        mm.revert();
+      };
+    },
+    { scope: wrapperRef },
+  );
+
+  useEffect(() => {
+    const section = sectionRef.current;
+    const canvas = canvasRef.current;
+    if (!section || !canvas) return;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+
+    const reduceMq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let width = 0;
+    let height = 0;
+    let dpr = 1;
+
+    // Pre-sample `/editorial-system.jpg` into a luminance + RGB grid for live ASCII halftone
+    let sampled: SampledPhoto | null = null;
+    const photo = new Image();
+    photo.src = "/editorial-system.jpg";
+    photo.onload = () => {
+      const cols = 132;
+      const rows = 58;
+      const off = document.createElement("canvas");
+      off.width = cols;
+      off.height = rows;
+      const octx = off.getContext("2d");
+      if (!octx) return;
+      octx.drawImage(photo, 0, 0, cols, rows);
+      const data = octx.getImageData(0, 0, cols, rows).data;
+      const total = cols * rows;
+      const lum = new Uint8Array(total);
+      const r = new Uint8Array(total);
+      const g = new Uint8Array(total);
+      const b = new Uint8Array(total);
+      for (let i = 0; i < total; i++) {
+        const idx = i * 4;
+        r[i] = data[idx];
+        g[i] = data[idx + 1];
+        b[i] = data[idx + 2];
+        lum[i] = Math.round(
+          0.299 * data[idx] + 0.587 * data[idx + 1] + 0.114 * data[idx + 2],
+        );
+      }
+      sampled = { cols, rows, lum, r, g, b, img: photo };
+    };
+
+    // Word-wrap helper for building crisp 7-column newspaper text lines
+    const wrapParagraph = (text: string, maxChars: number): string[] => {
+      const words = text.split(" ");
+      const out: string[] = [];
+      let line = "";
+      for (const w of words) {
+        if ((line + " " + w).trim().length <= maxChars) {
+          line = (line + " " + w).trim();
+        } else {
+          if (line) out.push(line);
+          line = w;
+        }
+      }
+      if (line) out.push(line);
+      return out;
+    };
+
+    type ColLine = { text: string; isHero: boolean };
+
+    const buildColumnLines = (colOffset: number): ColLine[] => {
+      const lines: ColLine[] = [];
+      const order = PARAGRAPHS.map(
+        (_, i) => PARAGRAPHS[(i + colOffset) % PARAGRAPHS.length],
+      );
+      // Repeat slightly so tall columns stay filled cleanly
+      const doubled = [...order, ...order.slice(0, 3)];
+      for (const para of doubled) {
+        if (para === HERO_SENTENCE) {
+          lines.push({ text: HERO_SENTENCE, isHero: true });
+          lines.push({ text: "", isHero: false });
+        } else {
+          const wrapped = wrapParagraph(para, 34);
+          wrapped.forEach((l) => lines.push({ text: l, isHero: false }));
+          lines.push({ text: "", isHero: false });
+        }
+      }
+      return lines;
+    };
+
+    // 7 columns where column 3 (middle) anchors HERO_SENTENCE right at center
+    const columnOffsets = [2, 5, 1, 0, 4, 6, 3];
+    const columnsData = columnOffsets.map((off) => buildColumnLines(off));
+    const centerCol = 3;
+    const heroLineIdx = columnsData[centerCol].findIndex((l) => l.isHero);
+
+    const resize = () => {
+      const rect = section.getBoundingClientRect();
+      width = Math.max(1, Math.floor(rect.width));
+      height = Math.max(1, Math.floor(rect.height));
+      dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      canvas.width = Math.floor(width * dpr);
+      canvas.height = Math.floor(height * dpr);
+      canvas.style.width = `${width}px`;
+      canvas.style.height = `${height}px`;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    };
+
+    resize();
+    const ro = new ResizeObserver(resize);
+    ro.observe(section);
+
+    const clamp01 = (v: number) => Math.max(0, Math.min(1, v));
+    const smoothstep = (a: number, b: number, x: number) => {
+      const t = clamp01((x - a) / (b - a));
+      return t * t * (3 - 2 * t);
+    };
+    const hash2 = (x: number, y: number, s: number) => {
+      const n = Math.sin(x * 127.1 + y * 311.7 + s * 74.7) * 43758.5453;
+      return n - Math.floor(n);
+    };
+
+    const drawCoverImage = (img: HTMLImageElement, alpha: number) => {
+      const imgAspect = img.naturalWidth / Math.max(1, img.naturalHeight);
+      const viewAspect = width / Math.max(1, height);
+      let dw = width;
+      let dh = height;
+      let dx = 0;
+      let dy = 0;
+      if (viewAspect > imgAspect) {
+        dh = width / imgAspect;
+        dy = (height - dh) * 0.5;
+      } else {
+        dw = height * imgAspect;
+        dx = (width - dw) * 0.5;
+      }
+      ctx.save();
+      ctx.globalAlpha = alpha;
+      ctx.drawImage(img, dx, dy, dw, dh);
+      ctx.restore();
+    };
+
+    const drawFrame = (timeMs: number) => {
+      const isMobile = width < 1024;
+      const p = isMobile || reduceMq.matches ? 1 : progressRef.current;
+
+      // Pure crisp white background matching baseline.agency
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(0, 0, width, height);
+
+      // Phase weights matching baseline.agency exact timeline
+      const zoomOut = smoothstep(0.03, 0.46, p);
+      const corruptAmt = smoothstep(0.16, 0.56, p);
+      const proseFadeOut = 1 - smoothstep(0.5, 0.66, p);
+      const halftoneIn = smoothstep(0.52, 0.72, p);
+      const ditherReveal = smoothstep(0.72, 0.87, p);
+      const fullPhotoAlpha = smoothstep(0.82, 0.9, p);
+
+      const step = Math.floor(timeMs / 110);
+
+      // --- LAYER 1: 7-COLUMN CAMERA ZOOM-OUT MANIFESTO (0% -> 64%) ---
+      if (proseFadeOut > 0.01) {
+        // Camera starts zoomed 3.3x onto HERO_SENTENCE, zooming smoothly out to 1.0x
+        const camScale = 3.35 - zoomOut * 2.35;
+        const baseFont = Math.max(11, Math.min(13.5, width / 118));
+        const colW = width / 6.35;
+        const lineH = baseFont * 1.48;
+
+        ctx.save();
+        ctx.translate(width * 0.5, height * 0.5);
+        ctx.scale(camScale, camScale);
+
+        ctx.font = `500 ${baseFont}px 'Inter Variable', Inter, system-ui, sans-serif`;
+        ctx.textBaseline = "middle";
+
+        // Measure hero line so its exact center anchors at (0, 0)
+        const heroWidth = ctx.measureText(HERO_SENTENCE).width;
+        const centerColX = -heroWidth * 0.5;
+        const heroY = heroLineIdx * lineH;
+
+        columnsData.forEach((lines, colIdx) => {
+          // Only render surrounding columns once zoom starts pulling back
+          const distFromCenterCol = Math.abs(colIdx - centerCol);
+          const colAppear =
+            colIdx === centerCol
+              ? 1
+              : smoothstep(0.04 + (distFromCenterCol - 1) * 0.08, 0.24 + (distFromCenterCol - 1) * 0.09, p);
+          if (colAppear <= 0.01) return;
+
+          const colX = centerColX + (colIdx - centerCol) * colW;
+          const visibleHalfW = (width * 0.56) / camScale;
+          if (colX + colW < -visibleHalfW || colX > visibleHalfW) return;
+
+          const visibleHalfH = (height * 0.58) / camScale;
+
+          lines.forEach((entry, rowIdx) => {
+            if (!entry.text) return;
+            const y = rowIdx * lineH - heroY;
+            if (y < -visibleHalfH || y > visibleHalfH) return;
+
+            // Hero line itself stays razor-sharp cobalt during zoom-out, then corrupts late
+            if (entry.isHero && colIdx === centerCol) {
+              const heroCorrupt = smoothstep(0.46, 0.62, p);
+              const blueAmt = smoothstep(0.06, 0.16, p);
+              ctx.font = `600 ${baseFont}px 'Inter Variable', Inter, system-ui, sans-serif`;
+
+              if (heroCorrupt < 0.05) {
+                // Smoothly blend first two words blue -> full sentence blue just like Baseline
+                if (blueAmt < 0.99) {
+                  const prefix = "So let's ";
+                  const rest = HERO_SENTENCE.slice(prefix.length);
+                  const pw = ctx.measureText(prefix).width;
+                  ctx.fillStyle = `rgba(36, 81, 230, ${proseFadeOut.toFixed(3)})`;
+                  ctx.fillText(prefix, colX, y);
+                  const r = Math.round(22 + (36 - 22) * blueAmt);
+                  const g = Math.round(23 + (81 - 23) * blueAmt);
+                  const b = Math.round(15 + (230 - 15) * blueAmt);
+                  ctx.fillStyle = `rgba(${r},${g},${b},${proseFadeOut.toFixed(3)})`;
+                  ctx.fillText(rest, colX + pw, y);
+                } else {
+                  ctx.fillStyle = `rgba(36, 81, 230, ${proseFadeOut.toFixed(3)})`;
+                  ctx.fillText(HERO_SENTENCE, colX, y);
+                }
+              } else {
+                let cx = colX;
+                for (let c = 0; c < entry.text.length; c++) {
+                  const ch = entry.text[c];
+                  const h = hash2(c, rowIdx, step);
+                  const glyph =
+                    ch !== " " && h < heroCorrupt
+                      ? CORRUPT_CHARS[Math.floor(h * 99) % CORRUPT_CHARS.length]
+                      : ch;
+                  ctx.fillStyle = `rgba(36, 81, 230, ${(proseFadeOut * (1 - heroCorrupt * 0.45)).toFixed(3)})`;
+                  ctx.fillText(glyph, cx, y);
+                  cx += ctx.measureText(ch).width;
+                }
+              }
+              ctx.font = `500 ${baseFont}px 'Inter Variable', Inter, system-ui, sans-serif`;
+              return;
+            }
+
+            // Surrounding prose lines: organic grayscale fade & per-character ASCII corruption
+            // (matches Baseline's exact scattered letter corruption look!)
+            const edgeFactor = Math.min(1, distFromCenterCol / 3.2);
+            const rowDist = Math.min(1, Math.abs(y) / (height * 0.55));
+            const localCorrupt = clamp01(
+              corruptAmt * (0.45 + edgeFactor * 0.65 + rowDist * 0.25),
+            );
+            const baseOpacity =
+              proseFadeOut *
+              colAppear *
+              (0.78 - edgeFactor * 0.26 - rowDist * 0.22);
+
+            if (localCorrupt < 0.05) {
+              ctx.fillStyle = `rgba(26, 26, 24, ${Math.max(0.06, baseOpacity).toFixed(3)})`;
+              ctx.fillText(entry.text, colX, y);
+            } else {
+              let cx = colX;
+              for (let c = 0; c < entry.text.length; c++) {
+                const ch = entry.text[c];
+                const charW = ctx.measureText(ch).width;
+                if (ch !== " ") {
+                  const h = hash2(c + colIdx * 19, rowIdx, step);
+                  const staticNoise = hash2(c * 3 + colIdx * 11, rowIdx * 7, 1);
+                  const isCorrupted = h < localCorrupt * 0.72;
+                  const glyph = isCorrupted
+                    ? CORRUPT_CHARS[
+                        Math.floor(hash2(c, rowIdx + colIdx, step) * 99) %
+                          CORRUPT_CHARS.length
+                      ]
+                    : ch;
+                  const alpha =
+                    baseOpacity * (0.32 + staticNoise * 0.68) * (isCorrupted ? 0.75 : 1);
+                  ctx.fillStyle = `rgba(26, 26, 24, ${Math.max(0.04, alpha).toFixed(3)})`;
+                  ctx.fillText(glyph, cx, y);
+                }
+                cx += charW;
+              }
+            }
+          });
+        });
+
+        ctx.restore();
+      }
+
+      // --- LAYER 2: ASCII LUMINANCE HALFTONE & RADIAL COLOR DITHER OF `/editorial-system.jpg` (52% -> 88%) ---
+      if (halftoneIn > 0.01 && fullPhotoAlpha < 0.99 && sampled) {
+        const { cols, rows, lum, r, g, b } = sampled;
+        const cellW = width / cols;
+        const cellH = height / rows;
+        const asciiFont = Math.max(8, Math.min(13, cellH * 0.92));
+
+        ctx.font = `600 ${asciiFont}px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace`;
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+
+        const maxDist = Math.hypot(cols * 0.5, rows * 0.5);
+
+        for (let row = 0; row < rows; row++) {
+          for (let col = 0; col < cols; col++) {
+            const i = row * cols + col;
+            const L = lum[i];
+            const normDist =
+              Math.hypot(col - cols * 0.5, row - rows * 0.5) / maxDist;
+            const jitter = hash2(col, row, 2) * 0.18;
+
+            const x = col * cellW;
+            const y = row * cellH;
+
+            // Color-block dither wave expanding outward from center (72% -> 87%)
+            const cellColorAmt = smoothstep(
+              normDist * 0.78 + jitter - 0.16,
+              normDist * 0.78 + jitter + 0.08,
+              ditherReveal,
+            );
+
+            if (cellColorAmt > 0.35) {
+              ctx.fillStyle = `rgba(${r[i]}, ${g[i]}, ${b[i]}, ${(cellColorAmt * halftoneIn).toFixed(3)})`;
+              ctx.fillRect(x, y, cellW + 0.7, cellH + 0.7);
+            } else {
+              // Monochrome ASCII luminance halftone portrait of the studio monolith
+              const rampIdx = Math.min(
+                ASCII_RAMP.length - 1,
+                Math.floor((L / 255) * (ASCII_RAMP.length - 1)),
+              );
+              const ch = ASCII_RAMP[rampIdx];
+              if (ch !== " ") {
+                const darkness = 1 - L / 255;
+                const alpha = halftoneIn * (0.16 + darkness * 0.76);
+                ctx.fillStyle = `rgba(22, 23, 15, ${alpha.toFixed(3)})`;
+                ctx.fillText(ch, x + cellW * 0.5, y + cellH * 0.5);
+              }
+            }
+          }
+        }
+        ctx.textAlign = "start";
+      }
+
+      // --- LAYER 3: FULL CRISP STUDIO PHOTO SETTLE (82% -> 100%) ---
+      if (fullPhotoAlpha > 0.01 && sampled) {
+        drawCoverImage(sampled.img, fullPhotoAlpha);
+      }
+    };
+
+    if (reduceMq.matches) {
+      photo.addEventListener("load", () => drawFrame(0), { once: true });
+      drawFrame(0);
+      return () => ro.disconnect();
+    }
+
+    let rafId = 0;
+    let visible = false;
+
+    const loop = (time: number) => {
+      if (visible) {
+        drawFrame(time);
+      }
+      rafId = requestAnimationFrame(loop);
+    };
+
+    const io = new IntersectionObserver(
+      (entries) => {
+        visible = entries.some((e) => e.isIntersecting);
+      },
+      { rootMargin: "160px" },
+    );
+    io.observe(section);
+
+    rafId = requestAnimationFrame(loop);
+
+    return () => {
+      cancelAnimationFrame(rafId);
+      io.disconnect();
+      ro.disconnect();
+    };
+  }, []);
+
+  return (
+    <div ref={wrapperRef} className="relative z-[20] bg-white lg:h-[620vh]">
+      <section
+        ref={sectionRef}
+        data-shown={ctaShown ? "true" : "false"}
+        data-dark-surface={ctaShown ? "true" : "false"}
+        aria-label="Engineering Manifesto & Final Call to Action"
+        className="sticky top-0 flex h-screen w-full items-center justify-center overflow-hidden bg-white"
+      >
+        {/* Full-screen procedural zoom-out -> ASCII halftone -> photo canvas */}
+        <canvas
+          ref={canvasRef}
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 h-full w-full"
+        />
+
+        {/* Soft top white seam blend (matches Baseline's top-fade overlay) */}
+        <div
+          aria-hidden="true"
+          className={`pointer-events-none absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-white to-transparent transition-opacity duration-500 ${
+            ctaShown ? "opacity-0" : "opacity-100"
+          }`}
+        />
+
+        {/* Final DOM CTA Layer mounting cleanly over the settled photo (85% -> 100%) */}
+        <div
+          className={`absolute inset-0 z-10 flex flex-col justify-between transition-opacity duration-700 ${
+            ctaShown
+              ? "pointer-events-auto opacity-100"
+              : "pointer-events-none opacity-0"
+          }`}
+        >
+          {/* bg-black/75 dim + crisp hairline architectural grid SVG */}
+          <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-black/75">
+            <svg className="h-full w-full opacity-20" xmlns="http://www.w3.org/2000/svg">
+              <line x1="28%" y1="0" x2="28%" y2="100%" stroke="#ffffff" strokeWidth="1" />
+              <line x1="72%" y1="0" x2="72%" y2="100%" stroke="#ffffff" strokeWidth="1" />
+              <line x1="0" y1="22%" x2="100%" y2="22%" stroke="#ffffff" strokeWidth="1" />
+              <line x1="0" y1="78%" x2="100%" y2="78%" stroke="#ffffff" strokeWidth="1" />
+            </svg>
+          </div>
+
+          <div className="relative z-10 h-16" />
+
+          {/* Centered rising headline & primary action */}
+          <div className="relative z-10 mx-auto max-w-4xl px-6 text-center text-white">
+            <h2
+              className={`display text-[clamp(2.5rem,6.4vw,5.4rem)] leading-[0.96] transition-all duration-700 ${
+                ctaShown ? "translate-y-0 opacity-100" : "translate-y-8 opacity-0"
+              }`}
+            >
+              Let&apos;s build what&apos;s
+              <br />
+              next for your product.
+            </h2>
+
+            <div
+              className={`mt-9 flex flex-wrap items-center justify-center gap-3.5 transition-all delay-150 duration-700 ${
+                ctaShown ? "translate-y-0 opacity-100" : "translate-y-6 opacity-0"
+              }`}
+            >
+              <a
+                href="mailto:rezarna4@gmail.com"
+                data-cursor="link"
+                onMouseEnter={() => playSfx("hover")}
+                onClick={() => playSfx("click")}
+                className="inline-flex items-center justify-center rounded-full bg-white px-7 py-3.5 text-sm font-semibold text-[#101010] transition-colors hover:bg-[#e7e6e1]"
+              >
+                Send a message
+              </a>
+              <button
+                type="button"
+                data-cursor="link"
+                onMouseEnter={() => playSfx("hover")}
+                onClick={() => {
+                  playSfx("click");
+                  scrollToTarget("#work");
+                }}
+                className="inline-flex items-center justify-center rounded-full border border-white/30 px-6 py-3.5 text-sm font-medium text-white transition-colors hover:border-white hover:bg-white/10"
+              >
+                Revisit case studies
+              </button>
+            </div>
+          </div>
+
+          {/* Bottom bar matching Baseline's quiet bottom-left / bottom-right footer-lead strip */}
+          <div
+            className={`relative z-10 flex flex-col justify-between gap-4 px-6 pb-8 text-xs text-white/70 transition-all delay-200 duration-700 sm:flex-row sm:items-end sm:px-12 ${
+              ctaShown ? "translate-y-0 opacity-100" : "translate-y-4 opacity-0"
+            }`}
+          >
+            <p className="max-w-sm leading-relaxed">
+              Available for full-stack product engineering, frontend architecture,
+              and end-to-end delivery from Jakarta, Indonesia.
+            </p>
+            <p className="text-[0.68rem] uppercase tracking-[0.2em] text-white/50">
+              React · Next.js · NestJS · TypeScript · PostgreSQL · Docker
+            </p>
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+};
+
+export default StandoutStage;

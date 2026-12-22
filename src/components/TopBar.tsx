@@ -1,5 +1,5 @@
 import { AnimatePresence, m } from "framer-motion";
-import { ArrowRight, ArrowUpRight, Menu, Volume2, VolumeX, X } from "lucide-react";
+import { Menu, Volume2, VolumeX, X } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Link, useLocation } from "react-router";
 import {
@@ -11,9 +11,9 @@ import {
 
 const navLinks = [
   { label: "Home", href: "/#home" },
+  { label: "Work", href: "/#work" },
   { label: "About", href: "/#about" },
   { label: "Scope", href: "/#service" },
-  { label: "Work", href: "/#work" },
   { label: "Journey", href: "/#journey" },
   { label: "Contact", href: "/#contact" },
 ];
@@ -31,9 +31,8 @@ const drawerItem = {
   },
 };
 
-// Fixed architectural top bar with crisp frosted surface (zero overlap clutter).
-// Automatically switches from warm light (#e7e6e1/92) to matte dark (#141411/92)
-// when scrolling into the dark footer section.
+// Fixed architectural top bar with clean opaque/frosted surface (zero text collision).
+// Automatically mirrors dark/light sections via `[data-dark-surface="true"]`.
 const TopBar = () => {
   const [sfxOn, setSfxOn] = useState(false);
   const [overDark, setOverDark] = useState(false);
@@ -47,21 +46,32 @@ const TopBar = () => {
   }, []);
 
   useEffect(() => {
-    const checkFooter = () => {
-      const footer = document.getElementById("contact");
-      if (!footer) {
-        setOverDark(false);
-        return;
-      }
-      const rect = footer.getBoundingClientRect();
-      setOverDark(rect.top <= 56 && rect.bottom >= 0);
+    const checkSurface = () => {
+      const darkEls = document.querySelectorAll<HTMLElement>(
+        '[data-dark-surface="true"]',
+      );
+      let isDark = false;
+      darkEls.forEach((el) => {
+        const rect = el.getBoundingClientRect();
+        if (rect.top <= 56 && rect.bottom >= 10) {
+          isDark = true;
+        }
+      });
+      setOverDark(isDark);
     };
-    checkFooter();
-    window.addEventListener("scroll", checkFooter, { passive: true });
-    window.addEventListener("resize", checkFooter, { passive: true });
+    checkSurface();
+    window.addEventListener("scroll", checkSurface, { passive: true });
+    window.addEventListener("resize", checkSurface, { passive: true });
+    const mo = new MutationObserver(checkSurface);
+    mo.observe(document.body, {
+      attributes: true,
+      subtree: true,
+      attributeFilter: ["data-dark-surface"],
+    });
     return () => {
-      window.removeEventListener("scroll", checkFooter);
-      window.removeEventListener("resize", checkFooter);
+      window.removeEventListener("scroll", checkSurface);
+      window.removeEventListener("resize", checkSurface);
+      mo.disconnect();
     };
   }, [pathname]);
 
@@ -86,13 +96,13 @@ const TopBar = () => {
   return (
     <>
       <header
-        className={`fixed inset-x-0 top-0 z-[9995] flex h-14 items-center justify-between border-b px-6 text-[0.68rem] uppercase tracking-[0.2em] backdrop-blur-md transition-colors duration-300 sm:px-12 ${
+        className={`fixed inset-x-0 top-0 z-[9995] flex h-14 items-center justify-between border-b px-6 text-[0.7rem] tracking-[0.06em] backdrop-blur-md transition-colors duration-300 sm:px-10 ${
           overDark
-            ? "border-white/12 bg-[#141411]/90 text-[#e7e6e1]"
-            : "border-line bg-[#e7e6e1]/90 text-ink"
+            ? "border-white/12 bg-[#131313]/92 text-[#e7e6e1]"
+            : "border-line bg-[#e7e6e1]/92 text-ink"
         }`}
       >
-        {/* Left: Brand mark */}
+        {/* Left: Minimal architectural bar-mark */}
         <Link
           to="/#home"
           data-cursor="link"
@@ -103,22 +113,19 @@ const TopBar = () => {
           <span className="inline-flex flex-col gap-[2.5px]" aria-hidden="true">
             <span
               className={`h-[2px] w-4 transition-colors ${
-                overDark ? "bg-[#e7e6e1]" : "bg-ink"
+                overDark ? "bg-white" : "bg-ink"
               }`}
             />
             <span
               className={`h-[2px] w-2.5 transition-colors ${
-                overDark ? "bg-[#e7e6e1]" : "bg-ink"
+                overDark ? "bg-white" : "bg-ink"
               }`}
             />
           </span>
           <span>Gustin Rheza</span>
-          <span className="text-[#2451e6]" aria-hidden="true">
-            ✦
-          </span>
         </Link>
 
-        {/* Center: inline navigation links (desktop only, crisp non-overlapping spacing) */}
+        {/* Center: Clean inline navigation */}
         <nav aria-label="Primary" className="hidden items-center gap-7 lg:flex">
           {navLinks.slice(0, 5).map((link) => (
             <Link
@@ -127,9 +134,9 @@ const TopBar = () => {
               data-cursor="link"
               onMouseEnter={() => playSfx("hover")}
               onClick={() => playSfx("click")}
-              className={`transition-opacity ${
+              className={`font-medium transition-colors ${
                 overDark
-                  ? "text-[#e7e6e1]/70 hover:text-[#e7e6e1]"
+                  ? "text-white/65 hover:text-white"
                   : "text-ink/65 hover:text-ink"
               }`}
             >
@@ -138,30 +145,20 @@ const TopBar = () => {
           ))}
         </nav>
 
-        {/* Right: Availability dot + CTA + Sound toggle + Mobile menu trigger */}
-        <div className="flex items-center gap-2.5 sm:gap-4">
-          <span
-            className={`hidden items-center gap-2 text-[0.64rem] xl:inline-flex ${
-              overDark ? "text-[#e7e6e1]/70" : "text-ink/65"
-            }`}
-          >
-            <span className="h-1.5 w-1.5 rounded-full bg-[#2451e6]" />
-            Available
-          </span>
-
+        {/* Right: Primary action + Sound toggle + Mobile menu */}
+        <div className="flex items-center gap-2.5 sm:gap-3.5">
           <Link
             to="/#contact"
             data-cursor="link"
             onMouseEnter={() => playSfx("hover")}
             onClick={() => playSfx("click")}
-            className={`hidden items-center gap-1.5 rounded-full px-3.5 py-1.5 font-semibold transition-colors sm:inline-flex ${
+            className={`hidden items-center rounded-sm px-3.5 py-1.5 text-xs font-semibold transition-colors sm:inline-flex ${
               overDark
-                ? "bg-[#e7e6e1] text-[#141411] hover:bg-white"
+                ? "bg-white text-[#131313] hover:bg-[#e7e6e1]"
                 : "bg-ink text-bg hover:bg-ink/85"
             }`}
           >
             Let&apos;s Talk
-            <ArrowUpRight className="h-3.5 w-3.5" />
           </Link>
 
           <button
@@ -171,16 +168,16 @@ const TopBar = () => {
             aria-label={sfxOn ? "Mute sound effects" : "Enable sound effects"}
             title={sfxOn ? "Mute sound effects" : "Enable sound effects"}
             data-cursor="link"
-            className={`inline-flex h-8 w-8 items-center justify-center rounded-full border transition-colors ${
+            className={`inline-flex h-8 w-8 items-center justify-center rounded-sm border transition-colors ${
               overDark
-                ? "border-white/25 text-[#e7e6e1] hover:border-white/60"
-                : "border-line text-ink hover:border-ink/50"
+                ? "border-white/20 text-white hover:border-white/55"
+                : "border-line text-ink hover:border-ink/45"
             }`}
           >
             {sfxOn ? (
-              <Volume2 className="h-3.5 w-3.5" />
+              <Volume2 className="h-3.5 w-3.5" aria-hidden="true" />
             ) : (
-              <VolumeX className="h-3.5 w-3.5 opacity-75" />
+              <VolumeX className="h-3.5 w-3.5 opacity-70" aria-hidden="true" />
             )}
           </button>
 
@@ -194,13 +191,13 @@ const TopBar = () => {
             aria-haspopup="dialog"
             aria-expanded={menuOpen}
             aria-controls="mobile-nav"
-            className={`inline-flex h-8 w-8 items-center justify-center rounded-full border lg:hidden ${
+            className={`inline-flex h-10 w-10 items-center justify-center rounded-sm border lg:hidden ${
               overDark
-                ? "border-white/25 text-[#e7e6e1]"
+                ? "border-white/20 text-white"
                 : "border-line text-ink"
             }`}
           >
-            <Menu className="h-3.5 w-3.5" />
+            <Menu className="h-4 w-4" aria-hidden="true" />
           </button>
         </div>
       </header>
@@ -217,17 +214,17 @@ const TopBar = () => {
             animate={{ clipPath: "inset(0 0 0% 0)" }}
             exit={{ clipPath: "inset(0 0 100% 0)" }}
             transition={{ duration: 0.45, ease: [0.76, 0, 0.24, 1] }}
-            className="fixed inset-0 z-[9999] flex flex-col bg-[#141411] text-[#e7e6e1] lg:hidden"
+            className="fixed inset-0 z-[9999] flex flex-col bg-[#131313] text-[#e7e6e1] lg:hidden"
           >
             <div className="flex items-center justify-between border-b border-white/15 px-6 py-4">
-              <span className="eyebrow text-[#e7e6e1]/55">Menu</span>
+              <span className="eyebrow text-white/55">Menu</span>
               <button
                 type="button"
                 onClick={() => setMenuOpen(false)}
                 aria-label="Close menu"
-                className="flex h-10 w-10 items-center justify-center rounded-full border border-white/25 text-[#e7e6e1]"
+                className="flex h-11 w-11 items-center justify-center rounded-sm border border-white/25 text-white"
               >
-                <X className="h-5 w-5" />
+                <X className="h-5 w-5" aria-hidden="true" />
               </button>
             </div>
 
@@ -246,10 +243,9 @@ const TopBar = () => {
                       playSfx("click");
                       setMenuOpen(false);
                     }}
-                    className="group flex items-center justify-between border-b border-white/15 py-4 text-2xl font-medium uppercase tracking-[0.08em]"
+                    className="flex items-center justify-between border-b border-white/15 py-4 text-2xl font-medium"
                   >
                     {link.label}
-                    <ArrowUpRight className="h-5 w-5 text-[#e7e6e1]/45" />
                   </Link>
                 </m.li>
               ))}
@@ -262,10 +258,9 @@ const TopBar = () => {
                   playSfx("click");
                   setMenuOpen(false);
                 }}
-                className="flex w-full items-center justify-center gap-3 rounded-full bg-[#e7e6e1] px-6 py-4 text-sm font-medium uppercase tracking-[0.18em] text-[#141411]"
+                className="flex min-h-[48px] w-full items-center justify-center rounded-sm bg-white px-6 py-3.5 text-sm font-semibold text-[#131313]"
               >
                 Let&apos;s Talk
-                <ArrowRight className="h-4 w-4" />
               </Link>
             </div>
           </m.div>

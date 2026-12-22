@@ -117,8 +117,8 @@ const Services = () => {
             Build
           </h2>
           <p className="mt-5 max-w-xs text-sm leading-relaxed text-ink/60">
-            Scroll through the stack — or hover any card — to isolate each layer
-            inside the live 3D system architecture.
+            Scroll through each discipline, or select a card, to inspect the
+            matching layer of the system.
           </p>
 
           {/* 3D System Stack Viewport */}
@@ -160,10 +160,7 @@ const Services = () => {
 
             <div className="pointer-events-none absolute inset-x-4 bottom-3 z-[14] flex items-center justify-between text-[0.62rem] uppercase tracking-[0.18em] text-muted">
               <span>{activeService.title}</span>
-              <span className="inline-flex items-center gap-1.5">
-                <span className="h-1.5 w-1.5 rounded-full bg-[#2451e6]" />
-                {scene3DEnabled ? "Scroll-Synced 3D" : "Isometric Map"}
-              </span>
+              <span>{scene3DEnabled ? "Interactive 3D" : "Isometric Map"}</span>
             </div>
           </div>
 
@@ -176,7 +173,7 @@ const Services = () => {
                 aria-label={`Focus ${s.title}`}
                 onClick={() => handleSelect(i)}
                 className={`h-1 flex-1 rounded-full transition-all duration-300 ${
-                  i === activeIndex ? "bg-[#2451e6]" : "bg-ink/15 hover:bg-ink/35"
+                  i === activeIndex ? "bg-ink" : "bg-ink/15 hover:bg-ink/35"
                 }`}
               />
             ))}
@@ -210,7 +207,7 @@ const Services = () => {
                   <div className="flex items-center justify-between">
                     <span
                       className={`flex h-11 w-11 items-center justify-center rounded-sm transition-colors ${
-                        isActive ? "bg-[#2451e6] text-white" : "bg-ink text-bg"
+                        isActive ? "bg-bg text-ink" : "bg-ink text-bg"
                       }`}
                     >
                       <Icon className="h-5 w-5" />

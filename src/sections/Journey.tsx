@@ -21,9 +21,9 @@ const journeyData = [
   },
   {
     year: "2025",
-    company: "BMKG — Meteorology, Climatology & Geophysics Agency",
+    company: "BMKG (Meteorology, Climatology & Geophysics Agency)",
     role: "Web Developer Intern",
-    period: "Jul 2025 – Aug 2025",
+    period: "Jul 2025 - Aug 2025",
     summary: "Engineered internal web tooling and public data interfaces.",
   },
   {
@@ -133,7 +133,7 @@ const Journey = () => {
           <div className="relative mt-10 hidden h-[2px] w-full bg-line lg:block">
             <div
               ref={progressRef}
-              className="h-full w-full origin-left bg-[#2451e6]"
+              className="h-full w-full origin-left bg-ink"
               style={{ transform: "scaleX(0)" }}
             />
           </div>
@@ -163,7 +163,7 @@ const Journey = () => {
                 <span
                   aria-hidden="true"
                   className={`absolute -top-[5px] left-7 h-2.5 w-2.5 rounded-full ${
-                    item.current ? "bg-[#2451e6]" : "bg-ink/45 group-hover:bg-ink"
+                    item.current ? "bg-ink ring-2 ring-bg" : "bg-ink/45 group-hover:bg-ink"
                   }`}
                 />
 
@@ -187,7 +187,7 @@ const Journey = () => {
 
                   <p
                     className={`mt-6 text-[0.66rem] font-semibold uppercase tracking-[0.2em] ${
-                      item.current ? "text-[#7aa0ff]" : "text-muted"
+                      item.current ? "text-bg/70" : "text-muted"
                     }`}
                   >
                     {item.role}
