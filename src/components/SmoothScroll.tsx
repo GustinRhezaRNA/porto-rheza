@@ -2,7 +2,7 @@ import Lenis from "lenis";
 import { useEffect, useRef } from "react";
 import { useLocation } from "react-router";
 import { gsap, ScrollTrigger } from "@/lib/gsap";
-import { getActiveLenis, scrollMotion, setActiveLenis } from "@/lib/scroll";
+import { getActiveLenis, scrollMotion, scrollToHashId, setActiveLenis } from "@/lib/scroll";
 
 const SmoothScroll = () => {
   const { hash, pathname } = useLocation();
@@ -60,14 +60,7 @@ const SmoothScroll = () => {
     if (hash) {
       const id = hash.slice(1);
       const timer = window.setTimeout(() => {
-        const el = document.getElementById(id);
-        if (el) {
-          if (lenis) {
-            lenis.scrollTo(el, { duration: 1.0, offset: -12 });
-          } else {
-            el.scrollIntoView({ behavior: "smooth" });
-          }
-        }
+        scrollToHashId(id);
         ScrollTrigger.refresh();
       }, prevPathRef.current !== pathname ? 140 : 10);
       prevPathRef.current = pathname;

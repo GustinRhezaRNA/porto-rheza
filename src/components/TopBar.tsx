@@ -2,6 +2,7 @@ import { AnimatePresence, m } from "framer-motion";
 import { Menu, Volume2, VolumeX, X } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Link, useLocation } from "react-router";
+import { scrollToHashId } from "@/lib/scroll";
 import {
   initSfxFromStorage,
   playSfx,
@@ -93,6 +94,16 @@ const TopBar = () => {
     setSfxEnabled(!sfxOn);
   };
 
+  const handleHashClick = (href: string, closeDrawer = false) => {
+    playSfx("click");
+    if (closeDrawer) setMenuOpen(false);
+    if (pathname === "/" && href.startsWith("/#")) {
+      const id = href.slice(2);
+      // Re-scroll even when clicking the already-active hash link
+      window.setTimeout(() => scrollToHashId(id), closeDrawer ? 60 : 0);
+    }
+  };
+
   return (
     <>
       <header
@@ -107,7 +118,7 @@ const TopBar = () => {
           to="/#home"
           data-cursor="link"
           onMouseEnter={() => playSfx("hover")}
-          onClick={() => playSfx("click")}
+          onClick={() => handleHashClick("/#home")}
           className="inline-flex items-center gap-2.5 whitespace-nowrap font-semibold"
         >
           <span className="inline-flex flex-col gap-[2.5px]" aria-hidden="true">
@@ -133,7 +144,7 @@ const TopBar = () => {
               to={link.href}
               data-cursor="link"
               onMouseEnter={() => playSfx("hover")}
-              onClick={() => playSfx("click")}
+              onClick={() => handleHashClick(link.href)}
               className={`font-medium transition-colors ${
                 overDark
                   ? "text-white/65 hover:text-white"
@@ -151,7 +162,7 @@ const TopBar = () => {
             to="/#contact"
             data-cursor="link"
             onMouseEnter={() => playSfx("hover")}
-            onClick={() => playSfx("click")}
+            onClick={() => handleHashClick("/#contact")}
             className={`hidden items-center rounded-sm px-3.5 py-1.5 text-xs font-semibold transition-colors sm:inline-flex ${
               overDark
                 ? "bg-white text-[#131313] hover:bg-[#e7e6e1]"
@@ -239,10 +250,7 @@ const TopBar = () => {
                 <m.li key={link.label} variants={drawerItem}>
                   <Link
                     to={link.href}
-                    onClick={() => {
-                      playSfx("click");
-                      setMenuOpen(false);
-                    }}
+                    onClick={() => handleHashClick(link.href, true)}
                     className="flex items-center justify-between border-b border-white/15 py-4 text-2xl font-medium"
                   >
                     {link.label}
@@ -254,10 +262,7 @@ const TopBar = () => {
             <div className="px-6 pb-10">
               <Link
                 to="/#contact"
-                onClick={() => {
-                  playSfx("click");
-                  setMenuOpen(false);
-                }}
+                onClick={() => handleHashClick("/#contact", true)}
                 className="flex min-h-[48px] w-full items-center justify-center rounded-sm bg-white px-6 py-3.5 text-sm font-semibold text-[#131313]"
               >
                 Let&apos;s Talk

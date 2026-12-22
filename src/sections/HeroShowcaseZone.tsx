@@ -415,6 +415,12 @@ const HeroShowcaseZone = () => {
     <div id="home" className="relative">
       {/* DESKTOP LIVING MORPHING QUAD-GRID (720vh sticky) */}
       <div ref={wrapperRef} className="relative hidden lg:block lg:h-[720vh]">
+        {/* Non-sticky anchor pinned at exact Selected Work start (p ≈ 0.273) so /#work always lands on Project 000 */}
+        <div
+          id="work"
+          aria-hidden="true"
+          className="pointer-events-none absolute left-0 top-[23.5%] h-px w-px"
+        />
         <section
           ref={stageRef}
           data-dark-surface={isDarkPhase ? "true" : "false"}
@@ -653,7 +659,6 @@ const HeroShowcaseZone = () => {
           {/* BOTTOM-RIGHT QUADRANT (Expanding Cinema Viewport) */}
           <div
             ref={brPaneRef}
-            id="work"
             className="relative overflow-hidden bg-transparent will-change-[opacity]"
           >
             <div ref={brTrackRef} className="will-change-transform">
