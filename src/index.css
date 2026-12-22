@@ -71,7 +71,7 @@ html[data-preloader="1"] body::before {
   position: fixed;
   inset: 0;
   z-index: 9999;
-  background: var(--bg);
+  background: #131313;
 }
 
 /* Hide the native cursor only where the custom one (src/components/Cursor.tsx)
