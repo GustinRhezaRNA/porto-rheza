@@ -10,6 +10,7 @@ import {
     PRELOADER_SESSION_KEY,
     isPreloaderPending,
 } from "@/lib/preloader"
+import { waitForScene3DReady } from "@/lib/webgl"
 
 // Mounted in root.tsx, outside <Outlet/>, so it never remounts on a
 // client-side route change — it can only ever activate once, on a real
@@ -90,13 +91,12 @@ const Preloader = () => {
             })
         }
 
-        // The only real thing worth waiting on: has the (self-hosted) webfont
-        // actually finished loading. `MIN` stops a warm cache from flashing
-        // for 40ms; `CAP` stops a blocked font request from holding the page
-        // hostage — either way this resolves, the count gets told to finish.
+        // Wait for fonts + minimum display duration + initial WebGL readiness,
+        // always bounded by PRELOADER_CAP_MS so slow/blocked GPUs never stall.
         const ready = Promise.race([
             Promise.all([
                 document.fonts.ready,
+                waitForScene3DReady(),
                 new Promise((resolve) => setTimeout(resolve, PRELOADER_MIN_MS)),
             ]),
             new Promise((resolve) => setTimeout(resolve, PRELOADER_CAP_MS)),

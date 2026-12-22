@@ -6,13 +6,13 @@ const specialties = [
   "Backend Engineering: designing APIs, integrating databases, and building reliable application services",
   "Product Engineering: turning ideas and requirements into practical, scalable digital products",
   "Authentication & Security: implementing secure authentication, authorization",
-  "Performance & Reliabilit: optimizing applications for speed, scalability, and a smooth user experience",
-  "End-to-End Delivery: taking features from development to deployment and production"
+  "Performance & Reliability: optimizing applications for speed, scalability, and a smooth user experience",
+  "End-to-End Delivery: taking features from development to deployment and production",
 ];
 
 const About = () => {
   return (
-    <section id="about" className="bg-bg px-6 py-24 text-ink sm:px-12">
+    <section id="about" className="relative z-[20] px-6 py-24 text-ink sm:px-12">
       <p className="eyebrow flex items-center gap-2 text-muted">
         <span className="h-2 w-2 bg-ink" />
         About Me
@@ -25,16 +25,22 @@ const About = () => {
           Am I
         </h2>
 
-        {/* Bio card */}
-        <div className="rounded-sm p-8 text-ink sm:p-12">
+        {/* Two-tone editorial bio card */}
+        <div className="rounded-sm p-2 text-ink sm:p-8">
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-2">
-            <p className="text-lg leading-relaxed text-ink/90 sm:text-xl">
-              I’m a Software Engineer with 1+ years of experience building and
-              shipping web applications from idea to production, based in
-              Indonesia. I work across the stack, designing frontend
-              experiences, building backend systems, integrating APIs and
-              databases, and making sure everything works reliably in
-              production.
+            <p className="text-lg leading-relaxed text-muted sm:text-xl">
+              <strong className="font-medium text-ink">
+                I&apos;m a Software Engineer with 1+ years of experience
+              </strong>{" "}
+              building and shipping web applications from idea to production,
+              based in Indonesia. I work across the stack —{" "}
+              <span className="text-ink">
+                designing frontend experiences, building backend systems,
+              </span>{" "}
+              integrating APIs and databases, and{" "}
+              <span className="text-ink">
+                making sure everything works reliably in production.
+              </span>
             </p>
 
             <div>
@@ -48,8 +54,12 @@ const About = () => {
                   >
                     <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-ink/50" />
                     <div>
-                      <span className="font-bold">{item.split(":", 2)[0]}</span>
-                      <span className="flex-1">{":" + item.split(":", 2)[1]}</span>
+                      <span className="font-semibold text-ink">
+                        {item.split(":", 2)[0]}
+                      </span>
+                      <span className="flex-1 text-ink/65">
+                        {":" + item.split(":", 2)[1]}
+                      </span>
                     </div>
                   </m.li>
                 ))}

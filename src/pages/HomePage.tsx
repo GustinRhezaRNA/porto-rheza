@@ -1,5 +1,7 @@
 import { m } from 'framer-motion'
 import type { MetaFunction } from 'react-router'
+import EditorialScrollBand from '@/components/EditorialScrollBand'
+import ManifestoCanvas from '@/components/ManifestoCanvas'
 import About from '@/sections/About'
 import RotatingBadge from '@/sections/Badge'
 import Footer from '@/sections/Footer'
@@ -48,13 +50,15 @@ const HomePage = () => {
         <RotatingBadge />
       </div>
 
+      <EditorialScrollBand />
+
       <m.div {...reveal}>
         <About />
       </m.div>
 
-      <m.div {...reveal}>
-        <Services />
-      </m.div>
+      {/* Not wrapped in `reveal`: Services uses position:sticky for its live 3D
+          stack column, and a transform on an ancestor breaks sticky positioning. */}
+      <Services />
 
       {/* Not wrapped in `reveal`: Projects staggers its own cards internally.
           Wrapping a multi-screen-tall section in a single whileInView fade
@@ -64,6 +68,8 @@ const HomePage = () => {
       <m.div {...reveal}>
         <Journey />
       </m.div>
+
+      <ManifestoCanvas />
 
       <Footer />
     </>

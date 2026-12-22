@@ -3,6 +3,7 @@ import { m } from "framer-motion";
 import { useRef } from "react";
 import { staggerContainer, staggerItem } from "@/lib/motion";
 import { gsap, useGSAP } from "@/lib/gsap";
+import { playSfx } from "@/lib/sfx";
 
 const journeyData = [
   {
@@ -65,7 +66,7 @@ const Journey = () => {
   }, { scope: listWrapRef });
 
   return (
-    <section id="journey" className="bg-bg px-6 py-24 text-ink sm:px-12">
+    <section id="journey" className="relative z-[20] px-6 py-24 text-ink sm:px-12">
       <div className="grid grid-cols-1 gap-8 border-t border-line pt-12 lg:grid-cols-2">
         <div>
           <p className="eyebrow flex items-center gap-2 text-muted">
@@ -96,6 +97,7 @@ const Journey = () => {
             <m.div
               key={item.company}
               variants={staggerItem.variants}
+              onMouseEnter={() => playSfx("hover")}
               className="group flex items-center justify-between gap-6 border-b border-line py-6 transition-colors hover:border-ink"
             >
               <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:gap-8">

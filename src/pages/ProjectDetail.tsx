@@ -81,7 +81,7 @@ const ProjectDetail = () => {
 
   return (
     <>
-      <div className="bg-bg px-6 pb-24 pt-12 text-ink sm:px-12">
+      <div className="relative px-6 pb-24 pt-24 text-ink sm:px-12">
         {/* Back link */}
         <Link
           to="/"
@@ -201,7 +201,15 @@ const ProjectDetail = () => {
 
           <div className="mt-10 overflow-hidden rounded-sm bg-card">
             {project.confidential || !project.image ? (
-              <ConfidentialPlaceholder className="min-h-[360px] sm:min-h-[480px]" />
+              <ConfidentialPlaceholder
+                className="min-h-[360px] sm:min-h-[480px]"
+                variant={project.id === "000" ? "matrix" : "hub"}
+                caption={
+                  project.id === "000"
+                    ? "Encrypted Enterprise Architecture"
+                    : "Encrypted E-RUPS Topology"
+                }
+              />
             ) : (
               <img
                 src={project.image}

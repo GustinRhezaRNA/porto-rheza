@@ -2,8 +2,12 @@ import { LazyMotion, MotionConfig } from "framer-motion";
 import { Links, Meta, Outlet, Scripts, ScrollRestoration } from "react-router";
 import type { LinksFunction } from "react-router";
 import Cursor from "@/components/Cursor";
+import GrainOverlay from "@/components/GrainOverlay";
 import Preloader from "@/components/Preloader";
 import ScrollProgress from "@/components/ScrollProgress";
+import SmoothScroll from "@/components/SmoothScroll";
+import TopBar from "@/components/TopBar";
+import Scene3DProvider from "@/components/three/Scene3DProvider";
 import { PRELOADER_ATTR, PRELOADER_FLAG, PRELOADER_SESSION_KEY } from "@/lib/preloader";
 import "@fontsource-variable/inter/index.css";
 import "./index.css";
@@ -101,14 +105,19 @@ export default function Root() {
   return (
     <LazyMotion features={loadDomAnimation} strict>
       <MotionConfig reducedMotion="user">
-        {/* Mounted here, not inside a page, so it survives client-side
-            navigation between routes instead of remounting on every page —
-            Preloader in particular must never remount on a route change, or
-            it would replay on every internal link click. */}
-        <Preloader />
-        <ScrollProgress />
-        <Cursor />
-        <Outlet />
+        <Scene3DProvider>
+          {/* Mounted here, not inside a page, so it survives client-side
+              navigation between routes instead of remounting on every page —
+              Preloader in particular must never remount on a route change, or
+              it would replay on every internal link click. */}
+          <SmoothScroll />
+          <Preloader />
+          <GrainOverlay />
+          <TopBar />
+          <ScrollProgress />
+          <Cursor />
+          <Outlet />
+        </Scene3DProvider>
       </MotionConfig>
     </LazyMotion>
   );
