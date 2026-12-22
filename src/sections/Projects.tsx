@@ -9,6 +9,38 @@ import { gsap, ScrollTrigger, useGSAP } from "@/lib/gsap";
 import { scrollToTarget } from "@/lib/scroll";
 import { playSfx } from "@/lib/sfx";
 
+const PROJECT_METRICS: Record<string, Array<{ v: string; l: string }>> = {
+  "000": [
+    { v: "30", l: "Modules" },
+    { v: "41", l: "Tables" },
+    { v: "92", l: "Migrations" },
+    { v: "45", l: "Specs" },
+  ],
+  "001": [
+    { v: "React", l: "UI Core" },
+    { v: "Laravel", l: "API" },
+    { v: "NDA", l: "Status" },
+  ],
+  "002": [
+    { v: "Next.js", l: "App" },
+    { v: "Turborepo", l: "Mono" },
+    { v: "AI", l: "Agents" },
+  ],
+  "003": [
+    { v: "Next.js", l: "Web" },
+    { v: "Motion", l: "UX" },
+  ],
+  "004": [
+    { v: "GraphQL", l: "API" },
+    { v: "WS", l: "Realtime" },
+    { v: "Redis", l: "Pub/Sub" },
+  ],
+  "005": [
+    { v: "TMDB", l: "API" },
+    { v: "SPA", l: "React" },
+  ],
+};
+
 const ProjectCard = ({ project }: { project: Project }) => {
   const to = `/projects/${project.slug}`;
   const isTransitioning = useViewTransitionState(to);
@@ -138,6 +170,20 @@ const ProjectCard = ({ project }: { project: Project }) => {
             <p className="mt-3 text-sm leading-relaxed text-ink/65">
               {project.description}
             </p>
+            {PROJECT_METRICS[project.id] && (
+              <div className="mt-5 flex flex-wrap gap-6 border-t border-line/70 pt-4">
+                {PROJECT_METRICS[project.id].map((m) => (
+                  <div key={m.l}>
+                    <p className="text-lg font-semibold tabular-nums leading-none text-ink">
+                      {m.v}
+                    </p>
+                    <p className="mt-1 text-[0.58rem] uppercase tracking-[0.18em] text-muted">
+                      {m.l}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            )}
             <div className="mt-4 flex flex-wrap items-center gap-2">
               {project.tags.map((tag) => (
                 <span

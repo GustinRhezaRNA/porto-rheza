@@ -1,73 +1,108 @@
 import { m } from "framer-motion";
+import { ArrowUpRight } from "lucide-react";
+import { Link } from "react-router";
 import { staggerContainer, staggerItem } from "@/lib/motion";
+import { playSfx } from "@/lib/sfx";
 
-const specialties = [
-  "Frontend Engineering: building responsive, accessible, and maintainable interfaces with React & Next.js",
-  "Backend Engineering: designing APIs, integrating databases, and building reliable application services",
-  "Product Engineering: turning ideas and requirements into practical, scalable digital products",
-  "Authentication & Security: implementing secure authentication, authorization",
-  "Performance & Reliability: optimizing applications for speed, scalability, and a smooth user experience",
-  "End-to-End Delivery: taking features from development to deployment and production",
+const pillars = [
+  {
+    index: "01",
+    title: "Frontend Craft",
+    body: "Responsive, accessible, high-motion interfaces with React, Next.js, TypeScript, and disciplined design systems.",
+  },
+  {
+    index: "02",
+    title: "Backend & Data",
+    body: "Clean API boundaries, relational schema design, caching, and background jobs across NestJS, FastAPI, GraphQL, PostgreSQL & Redis.",
+  },
+  {
+    index: "03",
+    title: "Auth & Reliability",
+    body: "JWT, OIDC SSO, role-inheritance access control, automated testing, rate limiting, and auditable operational history.",
+  },
+  {
+    index: "04",
+    title: "Ship to Production",
+    body: "Docker containerization, CI/CD pipelines, staging/production parity, health gates, and ongoing post-launch iteration.",
+  },
 ];
 
+// Baseline-inspired editorial profile band replacing the old plain bullet list.
 const About = () => {
   return (
-    <section id="about" className="relative z-[20] px-6 py-24 text-ink sm:px-12">
-      <p className="eyebrow flex items-center gap-2 text-muted">
-        <span className="h-2 w-2 bg-ink" />
-        About Me
-      </p>
+    <section
+      id="about"
+      className="relative z-[20] scroll-mt-16 border-t border-line bg-bg px-6 py-24 text-ink sm:px-12 lg:py-32"
+    >
+      {/* Top Swiss meta header */}
+      <div className="flex flex-col justify-between gap-4 border-b border-line pb-6 sm:flex-row sm:items-center">
+        <p className="eyebrow flex items-center gap-2 text-muted">
+          <span className="h-2 w-2 bg-ink" />
+          (About · Engineer Profile)
+        </p>
+        <p className="eyebrow text-muted">Based in Indonesia · Working E2E</p>
+      </div>
 
-      <div className="mt-6 grid grid-cols-1 gap-10 lg:grid-cols-[1fr_1.4fr]">
-        <h2 className="display text-4xl sm:text-6xl">
-          Who
-          <br />
-          Am I
+      {/* Main two-tone editorial manifesto */}
+      <div className="mt-12 grid grid-cols-1 gap-12 lg:grid-cols-[1.25fr_0.75fr]">
+        <h2 className="display text-[clamp(2rem,4.4vw,3.9rem)] leading-[1.06] tracking-[-0.03em]">
+          <span className="text-muted">
+            Most teams split UI, backend, and deployment into silos.
+          </span>{" "}
+          <span className="text-ink">
+            I design, engineer, and ship the entire product as one durable
+            system.
+          </span>
         </h2>
 
-        {/* Two-tone editorial bio card */}
-        <div className="rounded-sm p-2 text-ink sm:p-8">
-          <div className="grid grid-cols-1 gap-10 lg:grid-cols-2">
-            <p className="text-lg leading-relaxed text-muted sm:text-xl">
-              <strong className="font-medium text-ink">
-                I&apos;m a Software Engineer with 1+ years of experience
-              </strong>{" "}
-              building and shipping web applications from idea to production,
-              based in Indonesia. I work across the stack —{" "}
-              <span className="text-ink">
-                designing frontend experiences, building backend systems,
-              </span>{" "}
-              integrating APIs and databases, and{" "}
-              <span className="text-ink">
-                making sure everything works reliably in production.
-              </span>
-            </p>
+        <div className="flex flex-col justify-between gap-8 lg:pl-8">
+          <p className="text-sm leading-relaxed text-ink/70 sm:text-base">
+            I&apos;m Gustin Rheza, a Software Engineer with 1+ years of hands-on
+            delivery across startups, tech companies, and government agencies.
+            From stakeholder requirements and database modeling to interactive
+            interfaces and production releases — every layer stays aligned.
+          </p>
 
-            <div>
-              <p className="eyebrow text-muted">I specialize in:</p>
-              <m.ul {...staggerContainer} className="mt-4 space-y-4">
-                {specialties.map((item) => (
-                  <m.li
-                    key={item}
-                    variants={staggerItem.variants}
-                    className="flex gap-3 text-sm leading-relaxed text-ink/75"
-                  >
-                    <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-ink/50" />
-                    <div>
-                      <span className="font-semibold text-ink">
-                        {item.split(":", 2)[0]}
-                      </span>
-                      <span className="flex-1 text-ink/65">
-                        {":" + item.split(":", 2)[1]}
-                      </span>
-                    </div>
-                  </m.li>
-                ))}
-              </m.ul>
-            </div>
+          <div>
+            <Link
+              to="/#work"
+              data-cursor="link"
+              onMouseEnter={() => playSfx("hover")}
+              onClick={() => playSfx("click")}
+              className="inline-flex items-center gap-2 rounded-full border border-ink/30 px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.18em] text-ink transition-colors hover:bg-ink hover:text-bg"
+            >
+              Explore Case Studies
+              <ArrowUpRight className="h-3.5 w-3.5" />
+            </Link>
           </div>
         </div>
       </div>
+
+      {/* 4-column Swiss hairline pillar grid */}
+      <m.div
+        {...staggerContainer}
+        className="mt-16 grid grid-cols-1 border-t border-line sm:grid-cols-2 lg:grid-cols-4"
+      >
+        {pillars.map((pillar, i) => (
+          <m.div
+            key={pillar.index}
+            variants={staggerItem.variants}
+            className={`border-b border-line py-8 pr-6 lg:border-b-0 ${
+              i > 0 ? "sm:pl-6 lg:border-l" : ""
+            } ${i % 2 === 0 ? "sm:border-l-0 lg:first:border-l-0" : ""}`}
+          >
+            <span className="eyebrow tabular-nums text-[#2451e6]">
+              {pillar.index}
+            </span>
+            <h3 className="mt-4 text-xl font-semibold tracking-tight text-ink">
+              {pillar.title}
+            </h3>
+            <p className="mt-3 text-sm leading-relaxed text-ink/65">
+              {pillar.body}
+            </p>
+          </m.div>
+        ))}
+      </m.div>
     </section>
   );
 };

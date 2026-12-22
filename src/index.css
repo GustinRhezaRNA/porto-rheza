@@ -8,6 +8,7 @@ html {
      uses `position: sticky` or GSAP ScrollTrigger pinning, which measure
      against the real document scrollport. */
   overflow-x: clip;
+  scroll-padding-top: 4rem;
 }
 
 :root {

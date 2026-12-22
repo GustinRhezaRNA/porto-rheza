@@ -31,12 +31,12 @@ const drawerItem = {
   },
 };
 
-// Fixed mix-blend-difference top bar inspired by baseline.agency.
-// Automatically inverts between dark ink on warm light sections (#e7e6e1)
-// and crisp light text over the dark matte charcoal footer (#141411).
+// Fixed architectural top bar with crisp frosted surface (zero overlap clutter).
+// Automatically switches from warm light (#e7e6e1/92) to matte dark (#141411/92)
+// when scrolling into the dark footer section.
 const TopBar = () => {
   const [sfxOn, setSfxOn] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
+  const [overDark, setOverDark] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const { pathname } = useLocation();
 
@@ -47,11 +47,23 @@ const TopBar = () => {
   }, []);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 40);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+    const checkFooter = () => {
+      const footer = document.getElementById("contact");
+      if (!footer) {
+        setOverDark(false);
+        return;
+      }
+      const rect = footer.getBoundingClientRect();
+      setOverDark(rect.top <= 56 && rect.bottom >= 0);
+    };
+    checkFooter();
+    window.addEventListener("scroll", checkFooter, { passive: true });
+    window.addEventListener("resize", checkFooter, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", checkFooter);
+      window.removeEventListener("resize", checkFooter);
+    };
+  }, [pathname]);
 
   useEffect(() => {
     if (!menuOpen) return;
@@ -74,8 +86,10 @@ const TopBar = () => {
   return (
     <>
       <header
-        className={`fixed inset-x-0 top-0 z-[9995] flex items-center justify-between px-6 py-4 text-[0.68rem] uppercase tracking-[0.2em] text-white mix-blend-difference transition-opacity duration-300 sm:px-12 ${
-          scrolled ? "opacity-100" : "opacity-95"
+        className={`fixed inset-x-0 top-0 z-[9995] flex h-14 items-center justify-between border-b px-6 text-[0.68rem] uppercase tracking-[0.2em] backdrop-blur-md transition-colors duration-300 sm:px-12 ${
+          overDark
+            ? "border-white/12 bg-[#141411]/90 text-[#e7e6e1]"
+            : "border-line bg-[#e7e6e1]/90 text-ink"
         }`}
       >
         {/* Left: Brand mark */}
@@ -84,44 +98,55 @@ const TopBar = () => {
           data-cursor="link"
           onMouseEnter={() => playSfx("hover")}
           onClick={() => playSfx("click")}
-          className="inline-flex items-center gap-2 whitespace-nowrap font-semibold"
+          className="inline-flex items-center gap-2.5 whitespace-nowrap font-semibold"
         >
-          <span className="inline-flex flex-col gap-[2px]" aria-hidden="true">
-            <span className="h-[2px] w-4 bg-white" />
-            <span className="h-[2px] w-2.5 bg-white" />
+          <span className="inline-flex flex-col gap-[2.5px]" aria-hidden="true">
+            <span
+              className={`h-[2px] w-4 transition-colors ${
+                overDark ? "bg-[#e7e6e1]" : "bg-ink"
+              }`}
+            />
+            <span
+              className={`h-[2px] w-2.5 transition-colors ${
+                overDark ? "bg-[#e7e6e1]" : "bg-ink"
+              }`}
+            />
           </span>
           <span>Gustin Rheza</span>
-          <span aria-hidden="true">✦</span>
+          <span className="text-[#2451e6]" aria-hidden="true">
+            ✦
+          </span>
         </Link>
 
-        {/* Center: descriptor / inline nav on desktop */}
-        <div className="hidden items-center gap-8 lg:flex">
-          <span className="whitespace-nowrap opacity-70">
-            (Software Engineer · Indonesia)
-          </span>
-          {pathname === "/" && (
-            <nav aria-label="Primary" className="flex items-center gap-5">
-              {navLinks.slice(0, 5).map((link) => (
-                <Link
-                  key={link.label}
-                  to={link.href}
-                  data-cursor="link"
-                  onMouseEnter={() => playSfx("hover")}
-                  onClick={() => playSfx("click")}
-                  className="opacity-75 transition-opacity hover:opacity-100"
-                >
-                  {link.label}
-                </Link>
-              ))}
-            </nav>
-          )}
-        </div>
+        {/* Center: inline navigation links (desktop only, crisp non-overlapping spacing) */}
+        <nav aria-label="Primary" className="hidden items-center gap-7 lg:flex">
+          {navLinks.slice(0, 5).map((link) => (
+            <Link
+              key={link.label}
+              to={link.href}
+              data-cursor="link"
+              onMouseEnter={() => playSfx("hover")}
+              onClick={() => playSfx("click")}
+              className={`transition-opacity ${
+                overDark
+                  ? "text-[#e7e6e1]/70 hover:text-[#e7e6e1]"
+                  : "text-ink/65 hover:text-ink"
+              }`}
+            >
+              {link.label}
+            </Link>
+          ))}
+        </nav>
 
-        {/* Right: Availability + CTA + Sound toggle + Mobile menu trigger */}
+        {/* Right: Availability dot + CTA + Sound toggle + Mobile menu trigger */}
         <div className="flex items-center gap-2.5 sm:gap-4">
-          <span className="hidden items-center gap-2 opacity-80 xl:inline-flex">
-            <span className="h-1.5 w-1.5 rounded-full bg-white" />
-            Available for work
+          <span
+            className={`hidden items-center gap-2 text-[0.64rem] xl:inline-flex ${
+              overDark ? "text-[#e7e6e1]/70" : "text-ink/65"
+            }`}
+          >
+            <span className="h-1.5 w-1.5 rounded-full bg-[#2451e6]" />
+            Available
           </span>
 
           <Link
@@ -129,7 +154,11 @@ const TopBar = () => {
             data-cursor="link"
             onMouseEnter={() => playSfx("hover")}
             onClick={() => playSfx("click")}
-            className="hidden items-center gap-1 font-semibold opacity-90 transition-opacity hover:opacity-100 sm:inline-flex"
+            className={`hidden items-center gap-1.5 rounded-full px-3.5 py-1.5 font-semibold transition-colors sm:inline-flex ${
+              overDark
+                ? "bg-[#e7e6e1] text-[#141411] hover:bg-white"
+                : "bg-ink text-bg hover:bg-ink/85"
+            }`}
           >
             Let&apos;s Talk
             <ArrowUpRight className="h-3.5 w-3.5" />
@@ -142,7 +171,11 @@ const TopBar = () => {
             aria-label={sfxOn ? "Mute sound effects" : "Enable sound effects"}
             title={sfxOn ? "Mute sound effects" : "Enable sound effects"}
             data-cursor="link"
-            className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-white/40 transition-opacity hover:opacity-100"
+            className={`inline-flex h-8 w-8 items-center justify-center rounded-full border transition-colors ${
+              overDark
+                ? "border-white/25 text-[#e7e6e1] hover:border-white/60"
+                : "border-line text-ink hover:border-ink/50"
+            }`}
           >
             {sfxOn ? (
               <Volume2 className="h-3.5 w-3.5" />
@@ -161,7 +194,11 @@ const TopBar = () => {
             aria-haspopup="dialog"
             aria-expanded={menuOpen}
             aria-controls="mobile-nav"
-            className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-white/40 lg:hidden"
+            className={`inline-flex h-8 w-8 items-center justify-center rounded-full border lg:hidden ${
+              overDark
+                ? "border-white/25 text-[#e7e6e1]"
+                : "border-line text-ink"
+            }`}
           >
             <Menu className="h-3.5 w-3.5" />
           </button>
