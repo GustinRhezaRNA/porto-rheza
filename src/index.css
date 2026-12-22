@@ -50,11 +50,11 @@ body {
   line-height: 0.95;
 }
 
-/* Tiny uppercase eyebrow label */
+/* Uppercase eyebrow label (minimum readable 12px) */
 .eyebrow {
   text-transform: uppercase;
-  letter-spacing: 0.22em;
-  font-size: 0.7rem;
+  letter-spacing: 0.16em;
+  font-size: 0.75rem;
   font-weight: 600;
 }
 

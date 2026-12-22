@@ -130,28 +130,28 @@ const CaseStudyCard = ({ project }: { project: Project }) => {
       {/* Card Footer */}
       <div className="flex flex-col justify-between gap-5 p-6 text-[#e7e6e1] sm:flex-row sm:items-end sm:p-7">
         <div className="max-w-xl">
-          <div className="flex items-center gap-3 text-[0.68rem] uppercase tracking-[0.2em] text-white/45">
+          <div className="flex items-center gap-3 text-xs uppercase tracking-[0.16em] text-white/55">
             <span className="font-semibold text-white tabular-nums">
               {project.id}
             </span>
             <span>{project.year}</span>
             <span>{project.category}</span>
           </div>
-          <h3 className="display mt-2 text-2xl text-white sm:text-3xl">
+          <h3 className="display mt-2.5 text-2xl text-white sm:text-3xl">
             {project.title}
           </h3>
-          <p className="mt-2 text-sm leading-relaxed text-white/60">
+          <p className="mt-2.5 text-sm leading-relaxed text-white/75 sm:text-base">
             {project.description}
           </p>
 
           {PROJECT_METRICS[project.id] && (
-            <div className="mt-4 flex flex-wrap gap-6 border-t border-white/10 pt-3.5">
+            <div className="mt-4 flex flex-wrap gap-6 border-t border-white/12 pt-4">
               {PROJECT_METRICS[project.id].map((m) => (
                 <div key={m.l}>
-                  <p className="text-base font-semibold tabular-nums leading-none text-white">
+                  <p className="text-lg font-semibold tabular-nums leading-none text-white">
                     {m.v}
                   </p>
-                  <p className="mt-1 text-[0.58rem] uppercase tracking-[0.18em] text-white/45">
+                  <p className="mt-1 text-xs uppercase tracking-[0.12em] text-white/55">
                     {m.l}
                   </p>
                 </div>
@@ -161,23 +161,23 @@ const CaseStudyCard = ({ project }: { project: Project }) => {
         </div>
 
         <div className="flex flex-col items-start gap-3 sm:items-end">
-          <div className="flex flex-wrap gap-1.5 sm:justify-end">
+          <div className="flex flex-wrap gap-2 sm:justify-end">
             {project.tags.slice(0, 3).map((tag) => (
               <span
                 key={tag}
-                className="rounded-full border border-white/15 px-2.5 py-0.5 text-[0.58rem] font-semibold uppercase tracking-[0.14em] text-white/65"
+                className="rounded-full border border-white/20 px-3 py-1 text-xs font-medium tracking-[0.06em] text-white/80"
               >
                 {tag}
               </span>
             ))}
             {project.confidential && (
-              <span className="inline-flex items-center gap-1 rounded-full border border-white/20 px-2.5 py-0.5 text-[0.58rem] font-semibold uppercase tracking-[0.14em] text-white/70">
-                <Lock className="h-2.5 w-2.5" />
+              <span className="inline-flex items-center gap-1 rounded-full border border-white/25 px-3 py-1 text-xs font-medium tracking-[0.06em] text-white/80">
+                <Lock className="h-3 w-3" />
                 NDA
               </span>
             )}
           </div>
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-white/25 px-4 py-2 text-[0.66rem] font-semibold uppercase tracking-[0.18em] text-white transition-colors group-hover:bg-white group-hover:text-[#131313]">
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-white/30 px-4 py-2 text-xs font-semibold uppercase tracking-[0.14em] text-white transition-colors group-hover:bg-white group-hover:text-[#131313]">
             Open Case
             <ArrowUpRight className="h-3.5 w-3.5" />
           </span>
@@ -252,19 +252,20 @@ const HeroShowcaseZone = () => {
                   heroScrollState.progress = p;
 
                   // 1. Living CSS grid crosshair morph (--col-r & --row-t)
-                  // Row locks at 19% so the Top-Left CTA button always fits comfortably.
+                  // Because `s5` About sheet overlaps the last 100vh (`p = 0.84 -> 1.00`),
+                  // brTrack finishes right at 0.84 and the white sheet rises smoothly over `#131313`!
                   let colR: number;
                   let rowT: number;
-                  if (p <= 0.14) {
-                    const t = clamp01(p / 0.14);
+                  if (p <= 0.13) {
+                    const t = clamp01(p / 0.13);
                     const e = t * t * (3 - 2 * t);
                     colR = lerp(45, 72, e);
                     rowT = lerp(46, 19, e);
-                  } else if (p <= 0.91) {
+                  } else if (p <= 0.86) {
                     colR = 72;
                     rowT = 19;
                   } else {
-                    const t = clamp01((p - 0.91) / 0.09);
+                    const t = clamp01((p - 0.86) / 0.12);
                     const e = t * t * (3 - 2 * t);
                     colR = lerp(72, 100, e);
                     rowT = lerp(19, 0, e);
@@ -273,7 +274,7 @@ const HeroShowcaseZone = () => {
                   stage.style.setProperty("--row-t", `${rowT.toFixed(3)}%`);
 
                   // 2. Fade H1 & intro copy cleanly out as top row compresses
-                  const heroFade = 1 - clamp01(p / 0.11);
+                  const heroFade = 1 - clamp01(p / 0.1);
                   if (h1Ref.current) {
                     h1Ref.current.style.opacity = heroFade.toFixed(3);
                   }
@@ -281,8 +282,8 @@ const HeroShowcaseZone = () => {
                     introRef.current.style.opacity = heroFade.toFixed(3);
                   }
 
-                  // 3. Clean glitch-free exit fade BEFORE cells collapse (87% -> 92%)
-                  const exitFade = 1 - clamp01((p - 0.87) / 0.05);
+                  // 3. Smooth fade of Left & Top cells right as white `s5` sheet enters (83% -> 89%)
+                  const exitFade = 1 - clamp01((p - 0.83) / 0.06);
                   if (topLeftInnerRef.current) {
                     topLeftInnerRef.current.style.opacity = exitFade.toFixed(3);
                   }
@@ -294,10 +295,10 @@ const HeroShowcaseZone = () => {
                   }
 
                   // 4. Light -> Dark backdrop transition
-                  setIsDarkPhase(p >= 0.09);
+                  setIsDarkPhase(p >= 0.08);
 
-                  // 5. Scroll `brTrack` smoothly through all 6 projects (10% -> 89%)
-                  const trackScrollNorm = clamp01((p - 0.1) / 0.79);
+                  // 5. Scroll `brTrack` smoothly through all 6 projects (10% -> 84%)
+                  const trackScrollNorm = clamp01((p - 0.1) / 0.74);
                   const maxShift = Math.max(
                     0,
                     brTrack.scrollHeight - brPane.clientHeight,
@@ -305,13 +306,12 @@ const HeroShowcaseZone = () => {
                   const translateY = -trackScrollNorm * maxShift;
                   brTrack.style.transform = `translate3d(0, ${translateY.toFixed(1)}px, 0)`;
 
-                  // Gently fade out right showcase into #131313 right as s5 sheet enters (91% -> 97%)
-                  const trackExitAlpha = 1 - clamp01((p - 0.91) / 0.06);
+                  // Gently dim right pane as the rising white `s5` sheet slides over it (84% -> 94%)
+                  const trackExitAlpha = 1 - clamp01((p - 0.84) / 0.1);
                   brPane.style.opacity = trackExitAlpha.toFixed(3);
 
-                  // Pixel-perfect WebGL Canvas clip: lock strictly inside brPane until exit,
-                  // then collapse clip to 0px while faded out (96% -> 99.5%) so zero pop occurs!
-                  if (p > 0.002 && p < 0.96) {
+                  // Pixel-perfect WebGL Canvas clip locked strictly inside brPane
+                  if (p > 0.002 && p < 0.91) {
                     const rect = brPane.getBoundingClientRect();
                     const topClip = Math.max(56, Math.round(rect.top));
                     const leftClip = Math.max(0, Math.round(rect.left));
@@ -319,7 +319,7 @@ const HeroShowcaseZone = () => {
                       "--webgl-clip",
                       `inset(${topClip}px 0px 0px ${leftClip}px)`,
                     );
-                  } else if (p >= 0.96 && p < 0.996) {
+                  } else if (p >= 0.91 && p < 0.985) {
                     document.documentElement.style.setProperty(
                       "--webgl-clip",
                       "inset(100% 0px 0px 0px)",
@@ -328,9 +328,9 @@ const HeroShowcaseZone = () => {
                     document.documentElement.style.setProperty("--webgl-clip", "none");
                   }
 
-                  // 6. Word-by-word manifesto scrub (13% -> 26%)
+                  // 6. Word-by-word manifesto scrub (12% -> 24%)
                   const words = manifestoWordsRef.current;
-                  const manifestoNorm = clamp01((p - 0.13) / 0.13);
+                  const manifestoNorm = clamp01((p - 0.12) / 0.12);
                   words.forEach((wordEl, idx) => {
                     if (!wordEl) return;
                     const threshold = idx / Math.max(1, words.length);
@@ -339,13 +339,13 @@ const HeroShowcaseZone = () => {
                   });
 
                   // 7. Left pane state & active case study tracking
-                  if (p < 0.13) {
+                  if (p < 0.12) {
                     setLeftMode("stats");
-                  } else if (p < 0.25) {
+                  } else if (p < 0.23) {
                     setLeftMode("manifesto");
                   } else {
                     setLeftMode("work");
-                    const workNorm = clamp01((p - 0.25) / 0.63);
+                    const workNorm = clamp01((p - 0.23) / 0.6);
                     const idx = Math.min(
                       projects.length - 1,
                       Math.floor(workNorm * projects.length),
@@ -566,24 +566,24 @@ const HeroShowcaseZone = () => {
               {leftMode === "work" && (
                 <>
                   <div className="min-h-0">
-                    <div className="flex items-center justify-between text-[0.64rem] uppercase tracking-[0.2em] text-white/45">
+                    <div className="flex items-center justify-between text-xs uppercase tracking-[0.16em] text-white/55">
                       <span>Case Study</span>
-                      <span className="tabular-nums text-white">
+                      <span className="tabular-nums font-semibold text-white">
                         {activeProject.id} / 00{projects.length - 1}
                       </span>
                     </div>
 
-                    <h2 className="display mt-3 text-xl leading-tight text-white xl:text-2xl">
+                    <h2 className="display mt-3 text-2xl leading-tight text-white">
                       {activeProject.title}
                     </h2>
-                    <p className="mt-1.5 text-[0.62rem] uppercase tracking-[0.18em] text-white/45">
+                    <p className="mt-1.5 text-xs uppercase tracking-[0.14em] text-white/55">
                       {activeProject.year} · {activeProject.category}
                     </p>
-                    <p className="mt-2.5 line-clamp-3 text-xs leading-relaxed text-white/60 xl:text-sm">
+                    <p className="mt-2.5 line-clamp-2 text-sm leading-relaxed text-white/75">
                       {activeProject.description}
                     </p>
 
-                    <ul className="mt-4 space-y-1 border-t border-white/10 pt-3.5">
+                    <ul className="mt-4 space-y-1.5 border-t border-white/12 pt-3.5">
                       {projects.map((p, idx) => {
                         const act = idx === activeProjectIdx;
                         return (
@@ -595,13 +595,13 @@ const HeroShowcaseZone = () => {
                                 playSfx("select");
                                 jumpToCaseInZone(idx);
                               }}
-                              className={`flex w-full items-center gap-2 text-left text-[0.72rem] transition-colors ${
+                              className={`flex w-full items-center gap-2.5 text-left text-sm transition-colors ${
                                 act
                                   ? "font-semibold text-white"
-                                  : "text-white/40 hover:text-white/80"
+                                  : "text-white/50 hover:text-white/85"
                               }`}
                             >
-                              <span className="tabular-nums text-[0.6rem]">
+                              <span className="tabular-nums text-xs">
                                 {p.id}
                               </span>
                               <span className="truncate">{p.title}</span>
@@ -618,10 +618,10 @@ const HeroShowcaseZone = () => {
                       viewTransition
                       data-cursor="link"
                       onClick={() => playSfx("click")}
-                      className="inline-flex items-center gap-1.5 text-[0.68rem] font-semibold uppercase tracking-[0.18em] text-white underline-offset-4 hover:underline"
+                      className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.16em] text-white underline-offset-4 hover:underline"
                     >
                       Read Full Case Study
-                      <ArrowUpRight className="h-3.5 w-3.5" />
+                      <ArrowUpRight className="h-4 w-4" />
                     </Link>
                     <div className="mt-3 h-[2px] w-full bg-white/15">
                       <div

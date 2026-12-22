@@ -40,9 +40,9 @@ export const meta: MetaFunction = () => [
 const HomePage = () => {
   const aboutScaleRef = useRef<HTMLDivElement>(null);
 
-  // Baseline Studio `s5` Dark -> White scale-up unveil:
-  // Applied strictly to the opening white About sheet so Services & Journey
-  // below never inherit an ancestor `transform` that would break position:sticky.
+  // Seamless Baseline-style `s5` Dark -> White scale-up overlap:
+  // `lg:-mt-[100vh]` pulls the white About sheet directly over the tail of Zone A's
+  // pinned `#131313` stage — eliminating the dead black gap between CineBox and About!
   useGSAP(() => {
     const mm = gsap.matchMedia();
     mm.add(
@@ -51,7 +51,7 @@ const HomePage = () => {
         if (!aboutScaleRef.current) return;
         gsap.fromTo(
           aboutScaleRef.current,
-          { scale: 0.62, borderRadius: "14px" },
+          { scale: 0.68, borderRadius: "16px" },
           {
             scale: 1,
             borderRadius: "0px",
@@ -59,7 +59,7 @@ const HomePage = () => {
             scrollTrigger: {
               trigger: aboutScaleRef.current,
               start: "top bottom",
-              end: "top 15%",
+              end: "top 10%",
               scrub: 0.35,
             },
           },
@@ -74,11 +74,11 @@ const HomePage = () => {
       {/* ZONE A: Living Morphing Swiss Quad-Grid (Hero -> Manifesto -> Selected Work) */}
       <HeroShowcaseZone />
 
-      {/* ZONE B (`s5`): White sheet scales up 0.62 -> 1.0 out of Zone A's dark #131313 exit */}
-      <div className="relative z-[20] bg-[#131313]">
+      {/* ZONE B (`s5`): Overlaps Zone A's tail (`lg:-mt-[100vh]`) so white About sheet rises directly over dark backdrop */}
+      <div className="relative z-[25] lg:-mt-[100vh]">
         <div
           ref={aboutScaleRef}
-          className="origin-top overflow-hidden bg-white will-change-transform"
+          className="origin-top overflow-hidden bg-white shadow-[0_-24px_80px_rgba(0,0,0,0.45)] will-change-transform"
         >
           <About />
         </div>

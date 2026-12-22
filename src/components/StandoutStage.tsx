@@ -167,10 +167,10 @@ const StandoutStage = () => {
       return lines;
     };
 
-    // 7 columns where column 3 (middle) anchors HERO_SENTENCE right at center
-    const columnOffsets = [2, 5, 1, 0, 4, 6, 3];
+    // 5 generous readable columns (16-18px at 1.0x zoom!) where column 2 (middle) anchors HERO_SENTENCE
+    const columnOffsets = [2, 5, 0, 4, 1];
     const columnsData = columnOffsets.map((off) => buildColumnLines(off));
-    const centerCol = 3;
+    const centerCol = 2;
     const heroLineIdx = columnsData[centerCol].findIndex((l) => l.isHero);
 
     const resize = () => {
@@ -237,13 +237,13 @@ const StandoutStage = () => {
 
       const step = Math.floor(timeMs / 110);
 
-      // --- LAYER 1: 7-COLUMN CAMERA ZOOM-OUT MANIFESTO (0% -> 64%) ---
+      // --- LAYER 1: 5-COLUMN READABLE CAMERA ZOOM-OUT MANIFESTO (0% -> 64%) ---
       if (proseFadeOut > 0.01) {
-        // Camera starts zoomed 3.3x onto HERO_SENTENCE, zooming smoothly out to 1.0x
-        const camScale = 3.35 - zoomOut * 2.35;
-        const baseFont = Math.max(11, Math.min(13.5, width / 118));
-        const colW = width / 6.35;
-        const lineH = baseFont * 1.48;
+        // Camera starts zoomed 2.75x onto HERO_SENTENCE, zooming smoothly out to crisp 1.0x (16-18px!)
+        const camScale = 2.75 - zoomOut * 1.75;
+        const baseFont = Math.max(15, Math.min(18, width / 84));
+        const colW = width / 4.45;
+        const lineH = baseFont * 1.5;
 
         ctx.save();
         ctx.translate(width * 0.5, height * 0.5);
