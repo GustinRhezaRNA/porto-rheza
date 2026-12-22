@@ -85,18 +85,19 @@ const CaseStudyCard = ({ project }: { project: Project }) => {
       }}
       className="group block overflow-hidden rounded-sm border border-white/12 bg-[#1a1a17] transition-colors duration-300 hover:border-white/30"
     >
-      {/* Visual Stage: Live 3D Topology (NDA) or WebGL GLSL Shader Plane */}
+      {/* Exact 21:10 aspect ratio matching all 4 screenshots (2.04 - 2.12) with zero edge cropping */}
       <div
         onPointerMove={handleMove}
-        className="relative aspect-[16/10] w-full overflow-hidden bg-[#20201c]"
+        className="relative aspect-[21/10] w-full overflow-hidden bg-[#191916]"
       >
         {project.confidential || !project.image ? (
           <ConfidentialPlaceholder
+            theme="dark"
             variant={project.id === "000" ? "matrix" : "hub"}
             caption={
               project.id === "000"
-                ? "Client · Server · DB Architecture"
-                : "Digital E-RUPS Governance Hub"
+                ? "Modular Operations & Executive Reporting"
+                : "Digital Shareholder Meeting (e-RUPS)"
             }
           />
         ) : (
@@ -119,7 +120,7 @@ const CaseStudyCard = ({ project }: { project: Project }) => {
                 style={{
                   viewTransitionName: isTransitioning ? "project-hero" : "none",
                 }}
-                className="h-full w-full object-cover grayscale transition-all duration-700 ease-out group-hover:scale-[1.04] group-hover:grayscale-0"
+                className="h-full w-full object-cover grayscale transition-all duration-700 ease-out group-hover:scale-[1.03] group-hover:grayscale-0"
               />
             </div>
           </>
@@ -127,7 +128,7 @@ const CaseStudyCard = ({ project }: { project: Project }) => {
       </div>
 
       {/* Card Footer */}
-      <div className="flex flex-col justify-between gap-5 p-6 text-[#e7e6e1] sm:flex-row sm:items-end sm:p-8">
+      <div className="flex flex-col justify-between gap-5 p-6 text-[#e7e6e1] sm:flex-row sm:items-end sm:p-7">
         <div className="max-w-xl">
           <div className="flex items-center gap-3 text-[0.68rem] uppercase tracking-[0.2em] text-white/45">
             <span className="font-semibold text-white tabular-nums">
@@ -136,15 +137,15 @@ const CaseStudyCard = ({ project }: { project: Project }) => {
             <span>{project.year}</span>
             <span>{project.category}</span>
           </div>
-          <h3 className="display mt-2.5 text-2xl text-white sm:text-3xl">
+          <h3 className="display mt-2 text-2xl text-white sm:text-3xl">
             {project.title}
           </h3>
-          <p className="mt-2.5 text-sm leading-relaxed text-white/60">
+          <p className="mt-2 text-sm leading-relaxed text-white/60">
             {project.description}
           </p>
 
           {PROJECT_METRICS[project.id] && (
-            <div className="mt-5 flex flex-wrap gap-6 border-t border-white/10 pt-4">
+            <div className="mt-4 flex flex-wrap gap-6 border-t border-white/10 pt-3.5">
               {PROJECT_METRICS[project.id].map((m) => (
                 <div key={m.l}>
                   <p className="text-base font-semibold tabular-nums leading-none text-white">
@@ -186,17 +187,19 @@ const CaseStudyCard = ({ project }: { project: Project }) => {
   );
 };
 
-// Exact Baseline Studio Zone A living morphing Swiss Quad-Grid:
-// - Uses native CSS `position: sticky` inside a 720vh wrapper (zero React 19 pin crash)
-// - Animates `--col-r` (45% -> 72% -> 100%) and `--row-t` (46% -> 18% -> 0%)
-// - Transitions backdrop smoothly from warm `#e7e6e1` -> dark `#131313`
-// - Scrolls `brTrack` vertically through 3D Hero Monolith -> Word-scrub Manifesto -> All 6 Projects
-// - Pinned Top & Left quadrants sit at z-[16] opaque so they cleanly clip 3D WebGL cards scrolling under them!
+// Living morphing Swiss Quad-Grid (Zone A — 720vh sticky):
+// - Smoothly fades out Left & Top cells BEFORE grid exit sweep (0.86 -> 0.91)
+//   so zero text squishing or layout glitch ever occurs exiting the final project.
+// - Smoothly clips WebGL Canvas to Bottom-Right opening (`--webgl-clip`), fading
+//   cleanly into `#131313` right as `s5` white sheet rises from below.
 const HeroShowcaseZone = () => {
   const wrapperRef = useRef<HTMLDivElement>(null);
   const stageRef = useRef<HTMLElement>(null);
   const h1Ref = useRef<HTMLHeadingElement>(null);
   const introRef = useRef<HTMLParagraphElement>(null);
+  const topLeftInnerRef = useRef<HTMLDivElement>(null);
+  const topRightInnerRef = useRef<HTMLDivElement>(null);
+  const bottomLeftInnerRef = useRef<HTMLDivElement>(null);
   const brPaneRef = useRef<HTMLDivElement>(null);
   const brTrackRef = useRef<HTMLDivElement>(null);
   const manifestoWordsRef = useRef<Array<HTMLSpanElement | null>>([]);
@@ -249,26 +252,27 @@ const HeroShowcaseZone = () => {
                   heroScrollState.progress = p;
 
                   // 1. Living CSS grid crosshair morph (--col-r & --row-t)
+                  // Row locks at 19% so the Top-Left CTA button always fits comfortably.
                   let colR: number;
                   let rowT: number;
                   if (p <= 0.14) {
                     const t = clamp01(p / 0.14);
                     const e = t * t * (3 - 2 * t);
                     colR = lerp(45, 72, e);
-                    rowT = lerp(46, 17, e);
-                  } else if (p <= 0.9) {
+                    rowT = lerp(46, 19, e);
+                  } else if (p <= 0.91) {
                     colR = 72;
-                    rowT = 17;
+                    rowT = 19;
                   } else {
-                    const t = clamp01((p - 0.9) / 0.1);
+                    const t = clamp01((p - 0.91) / 0.09);
                     const e = t * t * (3 - 2 * t);
                     colR = lerp(72, 100, e);
-                    rowT = lerp(17, 0, e);
+                    rowT = lerp(19, 0, e);
                   }
                   stage.style.setProperty("--col-r", `${colR.toFixed(3)}%`);
                   stage.style.setProperty("--row-t", `${rowT.toFixed(3)}%`);
 
-                  // 2. Fade H1 & intro copy out as crosshair collapses top row
+                  // 2. Fade H1 & intro copy cleanly out as top row compresses
                   const heroFade = 1 - clamp01(p / 0.11);
                   if (h1Ref.current) {
                     h1Ref.current.style.opacity = heroFade.toFixed(3);
@@ -277,11 +281,23 @@ const HeroShowcaseZone = () => {
                     introRef.current.style.opacity = heroFade.toFixed(3);
                   }
 
-                  // 3. Light -> Dark backdrop transition once crosshair locks (~10%)
+                  // 3. Clean glitch-free exit fade BEFORE cells collapse (87% -> 92%)
+                  const exitFade = 1 - clamp01((p - 0.87) / 0.05);
+                  if (topLeftInnerRef.current) {
+                    topLeftInnerRef.current.style.opacity = exitFade.toFixed(3);
+                  }
+                  if (topRightInnerRef.current) {
+                    topRightInnerRef.current.style.opacity = exitFade.toFixed(3);
+                  }
+                  if (bottomLeftInnerRef.current) {
+                    bottomLeftInnerRef.current.style.opacity = exitFade.toFixed(3);
+                  }
+
+                  // 4. Light -> Dark backdrop transition
                   setIsDarkPhase(p >= 0.09);
 
-                  // 4. Scroll `brTrack` smoothly inside the expanding Bottom-Right pane (12% -> 90%)
-                  const trackScrollNorm = clamp01((p - 0.1) / 0.8);
+                  // 5. Scroll `brTrack` smoothly through all 6 projects (10% -> 89%)
+                  const trackScrollNorm = clamp01((p - 0.1) / 0.79);
                   const maxShift = Math.max(
                     0,
                     brTrack.scrollHeight - brPane.clientHeight,
@@ -289,8 +305,13 @@ const HeroShowcaseZone = () => {
                   const translateY = -trackScrollNorm * maxShift;
                   brTrack.style.transform = `translate3d(0, ${translateY.toFixed(1)}px, 0)`;
 
-                  // Pixel-perfect clip of global WebGL Canvas to Bottom-Right opening while in Zone A
-                  if (p > 0.002 && p < 0.992) {
+                  // Gently fade out right showcase into #131313 right as s5 sheet enters (91% -> 97%)
+                  const trackExitAlpha = 1 - clamp01((p - 0.91) / 0.06);
+                  brPane.style.opacity = trackExitAlpha.toFixed(3);
+
+                  // Pixel-perfect WebGL Canvas clip: lock strictly inside brPane until exit,
+                  // then collapse clip to 0px while faded out (96% -> 99.5%) so zero pop occurs!
+                  if (p > 0.002 && p < 0.96) {
                     const rect = brPane.getBoundingClientRect();
                     const topClip = Math.max(56, Math.round(rect.top));
                     const leftClip = Math.max(0, Math.round(rect.left));
@@ -298,13 +319,18 @@ const HeroShowcaseZone = () => {
                       "--webgl-clip",
                       `inset(${topClip}px 0px 0px ${leftClip}px)`,
                     );
+                  } else if (p >= 0.96 && p < 0.996) {
+                    document.documentElement.style.setProperty(
+                      "--webgl-clip",
+                      "inset(100% 0px 0px 0px)",
+                    );
                   } else {
                     document.documentElement.style.setProperty("--webgl-clip", "none");
                   }
 
-                  // 5. Word-by-word manifesto scrub (14% -> 28%)
+                  // 6. Word-by-word manifesto scrub (13% -> 26%)
                   const words = manifestoWordsRef.current;
-                  const manifestoNorm = clamp01((p - 0.14) / 0.14);
+                  const manifestoNorm = clamp01((p - 0.13) / 0.13);
                   words.forEach((wordEl, idx) => {
                     if (!wordEl) return;
                     const threshold = idx / Math.max(1, words.length);
@@ -312,14 +338,14 @@ const HeroShowcaseZone = () => {
                     wordEl.style.opacity = (0.2 + lit * 0.8).toFixed(3);
                   });
 
-                  // 6. Left pane state & active case study tracking
+                  // 7. Left pane state & active case study tracking
                   if (p < 0.13) {
                     setLeftMode("stats");
-                  } else if (p < 0.27) {
+                  } else if (p < 0.25) {
                     setLeftMode("manifesto");
                   } else {
                     setLeftMode("work");
-                    const workNorm = clamp01((p - 0.27) / 0.62);
+                    const workNorm = clamp01((p - 0.25) / 0.63);
                     const idx = Math.min(
                       projects.length - 1,
                       Math.floor(workNorm * projects.length),
@@ -360,7 +386,7 @@ const HeroShowcaseZone = () => {
     const wrapper = wrapperRef.current;
     if (!wrapper) return;
     const totalScrollable = wrapper.offsetHeight - window.innerHeight;
-    const targetProgress = 0.29 + (idx / projects.length) * 0.58;
+    const targetProgress = 0.27 + (idx / projects.length) * 0.58;
     const targetY = wrapper.offsetTop + totalScrollable * targetProgress;
     scrollToTarget(targetY);
   };
@@ -387,9 +413,9 @@ const HeroShowcaseZone = () => {
             gridTemplateRows: "var(--row-t, 46%) calc(100% - var(--row-t, 46%))",
           }}
         >
-          {/* TOP-LEFT QUADRANT (z-[16] opaque mask) */}
+          {/* TOP-LEFT QUADRANT */}
           <div
-            className={`relative z-[16] flex flex-col justify-between overflow-hidden border-b border-r px-10 py-7 transition-colors duration-500 ${surfaceBg} ${borderCol}`}
+            className={`relative z-[16] overflow-hidden border-b border-r px-8 py-4 transition-colors duration-500 xl:px-10 ${surfaceBg} ${borderCol}`}
           >
             {/* Moving '+' crosshair locked to bottom-right of Top-Left cell */}
             <span
@@ -408,217 +434,235 @@ const HeroShowcaseZone = () => {
               />
             </span>
 
-            <div className="flex flex-wrap items-center gap-2.5">
-              <a
-                href="mailto:rezarna4@gmail.com"
-                data-cursor="link"
-                onMouseEnter={() => playSfx("hover")}
-                onClick={() => playSfx("click")}
-                className={`inline-flex items-center gap-2 rounded-sm px-4 py-2.5 text-xs font-semibold transition-colors ${
-                  isDarkPhase
-                    ? "bg-white text-[#131313] hover:bg-[#e7e6e1]"
-                    : "bg-[#16170f] text-[#e7e6e1] hover:bg-[#2a2b22]"
-                }`}
-              >
-                {isDarkPhase ? "Start a conversation" : "Let's build something"}
-                <ArrowUpRight className="h-3.5 w-3.5" />
-              </a>
-
-              {!isDarkPhase && (
-                <button
-                  type="button"
+            <div
+              ref={topLeftInnerRef}
+              className="flex h-full flex-col justify-between will-change-[opacity]"
+            >
+              <div className="flex flex-wrap items-center gap-2.5">
+                <a
+                  href="mailto:rezarna4@gmail.com"
                   data-cursor="link"
                   onMouseEnter={() => playSfx("hover")}
-                  onClick={() => {
-                    playSfx("click");
-                    jumpToCaseInZone(0);
-                  }}
-                  className="inline-flex items-center gap-1.5 rounded-sm bg-[#d5d4cd] px-4 py-2.5 text-xs font-medium text-[#16170f] transition-colors hover:bg-[#c9c8c0]"
+                  onClick={() => playSfx("click")}
+                  className={`inline-flex items-center gap-2 whitespace-nowrap rounded-sm px-4 py-2 text-xs font-semibold transition-colors ${
+                    isDarkPhase
+                      ? "bg-white text-[#131313] hover:bg-[#e7e6e1]"
+                      : "bg-[#16170f] text-[#e7e6e1] hover:bg-[#2a2b22]"
+                  }`}
                 >
-                  Selected work
+                  {isDarkPhase ? "Start a project" : "Let's build something"}
                   <ArrowUpRight className="h-3.5 w-3.5" />
-                </button>
-              )}
-            </div>
+                </a>
 
-            <p
-              ref={introRef}
-              className="max-w-md text-[0.95rem] leading-relaxed text-[#7a7a72] will-change-[opacity]"
-            >
-              <strong className="font-medium text-[#16170f]">
-                I&apos;m Gustin Rheza, a software engineer
-              </strong>{" "}
-              building reliable digital products from database schema and APIs
-              to frontend experiences and production deployment.
-            </p>
-          </div>
-
-          {/* TOP-RIGHT QUADRANT (z-[16] opaque mask) */}
-          <div
-            className={`relative z-[16] flex flex-col justify-between overflow-hidden border-b px-10 py-7 transition-colors duration-500 ${surfaceBg} ${borderCol}`}
-          >
-            <div className="flex items-center justify-between text-[0.68rem] uppercase tracking-[0.2em]">
-              <span className={textMuted}>
-                (End-to-End Product Engineering)
-              </span>
-              {isDarkPhase && (
-                <span className="text-white/70">
-                  {leftMode === "work"
-                    ? `Selected Work · ${activeProject.id} / 00${projects.length - 1}`
-                    : "Philosophy · One System"}
-                </span>
-              )}
-            </div>
-
-            <h1
-              ref={h1Ref}
-              className="display max-w-[14ch] text-[clamp(2.5rem,4.6vw,4.6rem)] leading-[0.95] will-change-[opacity]"
-            >
-              <span className="text-[#7a7a72]">Build products</span>
-              <br />
-              <span className="text-[#16170f]">from idea to</span>
-              <br />
-              <span className="text-[#16170f]">production.</span>
-            </h1>
-          </div>
-
-          {/* BOTTOM-LEFT QUADRANT (z-[16] opaque mask; swaps Stats -> Manifesto Echo -> Active Case Summary) */}
-          <div
-            className={`relative z-[16] flex flex-col justify-between overflow-hidden border-r px-10 py-8 transition-colors duration-500 ${surfaceBg} ${borderCol}`}
-          >
-            {leftMode === "stats" && (
-              <>
-                <span className={`text-[0.68rem] uppercase tracking-[0.2em] ${textMuted}`}>
-                  (Production Track · Jakarta, ID)
-                </span>
-                <div className="flex flex-wrap gap-10">
-                  {HERO_STATS.map((s) => (
-                    <div key={s.label}>
-                      <p className="text-4xl font-semibold tabular-nums tracking-tight">
-                        {s.value}
-                      </p>
-                      <p className={`mt-1 text-xs ${textMuted}`}>{s.label}</p>
-                    </div>
-                  ))}
-                </div>
-              </>
-            )}
-
-            {leftMode === "manifesto" && (
-              <>
-                <span className="text-[0.68rem] uppercase tracking-[0.2em] text-white/45">
-                  (01 · Engineering Principle)
-                </span>
-                <p className="max-w-xs text-lg leading-snug text-white/75">
-                  One codebase rhythm from architecture and backend invariants
-                  to the surface people interact with every day.
-                </p>
-                <span className="text-[0.65rem] uppercase tracking-[0.2em] text-white/40">
-                  Keep scrolling to Selected Work ↓
-                </span>
-              </>
-            )}
-
-            {leftMode === "work" && (
-              <>
-                <div>
-                  <div className="flex items-center justify-between text-[0.66rem] uppercase tracking-[0.2em] text-white/45">
-                    <span>Case Study</span>
-                    <span className="tabular-nums text-white">
-                      {activeProject.id} / 00{projects.length - 1}
-                    </span>
-                  </div>
-
-                  <h2 className="display mt-5 text-2xl leading-tight text-white xl:text-3xl">
-                    {activeProject.title}
-                  </h2>
-                  <p className="mt-2 text-[0.66rem] uppercase tracking-[0.18em] text-white/45">
-                    {activeProject.year} · {activeProject.category}
-                  </p>
-                  <p className="mt-4 text-sm leading-relaxed text-white/60">
-                    {activeProject.description}
-                  </p>
-
-                  {/* Clickable index links */}
-                  <ul className="mt-6 space-y-1.5 border-t border-white/10 pt-5">
-                    {projects.map((p, idx) => {
-                      const act = idx === activeProjectIdx;
-                      return (
-                        <li key={p.id}>
-                          <button
-                            type="button"
-                            data-cursor="link"
-                            onClick={() => {
-                              playSfx("select");
-                              jumpToCaseInZone(idx);
-                            }}
-                            className={`flex w-full items-center gap-2.5 text-left text-xs transition-colors ${
-                              act
-                                ? "font-semibold text-white"
-                                : "text-white/40 hover:text-white/80"
-                            }`}
-                          >
-                            <span className="tabular-nums text-[0.62rem]">
-                              {p.id}
-                            </span>
-                            <span className="truncate">{p.title}</span>
-                          </button>
-                        </li>
-                      );
-                    })}
-                  </ul>
-                </div>
-
-                <div>
-                  <Link
-                    to={`/projects/${activeProject.slug}`}
-                    viewTransition
+                {!isDarkPhase && (
+                  <button
+                    type="button"
                     data-cursor="link"
-                    onClick={() => playSfx("click")}
-                    className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-white hover:underline underline-offset-4"
+                    onMouseEnter={() => playSfx("hover")}
+                    onClick={() => {
+                      playSfx("click");
+                      jumpToCaseInZone(0);
+                    }}
+                    className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-sm bg-[#d5d4cd] px-4 py-2 text-xs font-medium text-[#16170f] transition-colors hover:bg-[#c9c8c0]"
                   >
-                    Read Full Case Study
+                    Selected work
                     <ArrowUpRight className="h-3.5 w-3.5" />
-                  </Link>
-                  <div className="mt-4 h-[2px] w-full bg-white/15">
-                    <div
-                      ref={progressBarRef}
-                      className="h-full w-full origin-left bg-white"
-                      style={{ transform: "scaleX(0)" }}
-                    />
-                  </div>
-                </div>
-              </>
-            )}
+                  </button>
+                )}
+              </div>
+
+              {!isDarkPhase && (
+                <p
+                  ref={introRef}
+                  className="max-w-md text-[0.92rem] leading-relaxed text-[#7a7a72] will-change-[opacity]"
+                >
+                  <strong className="font-medium text-[#16170f]">
+                    I&apos;m Gustin Rheza, a software engineer
+                  </strong>{" "}
+                  building reliable digital products from database schema and
+                  APIs to frontend experiences and production deployment.
+                </p>
+              )}
+            </div>
           </div>
 
-          {/* BOTTOM-RIGHT QUADRANT (Expanding 45%x54% -> 72%x83% Cinema Viewport) */}
+          {/* TOP-RIGHT QUADRANT */}
+          <div
+            className={`relative z-[16] overflow-hidden border-b px-8 py-4 transition-colors duration-500 xl:px-10 ${surfaceBg} ${borderCol}`}
+          >
+            <div
+              ref={topRightInnerRef}
+              className="flex h-full flex-col justify-between will-change-[opacity]"
+            >
+              <div className="flex items-center justify-between text-[0.68rem] uppercase tracking-[0.2em]">
+                <span className={textMuted}>
+                  (End-to-End Product Engineering)
+                </span>
+                {isDarkPhase && (
+                  <span className="text-white/70">
+                    {leftMode === "work"
+                      ? `Selected Work · ${activeProject.id} / 00${projects.length - 1}`
+                      : "Philosophy · One System"}
+                  </span>
+                )}
+              </div>
+
+              {!isDarkPhase && (
+                <h1
+                  ref={h1Ref}
+                  className="display max-w-[14ch] text-[clamp(2.4rem,4.5vw,4.5rem)] leading-[0.95] will-change-[opacity]"
+                >
+                  <span className="text-[#7a7a72]">Build products</span>
+                  <br />
+                  <span className="text-[#16170f]">from idea to</span>
+                  <br />
+                  <span className="text-[#16170f]">production.</span>
+                </h1>
+              )}
+            </div>
+          </div>
+
+          {/* BOTTOM-LEFT QUADRANT */}
+          <div
+            className={`relative z-[16] overflow-hidden border-r px-8 py-6 transition-colors duration-500 xl:px-10 ${surfaceBg} ${borderCol}`}
+          >
+            <div
+              ref={bottomLeftInnerRef}
+              className="flex h-full flex-col justify-between will-change-[opacity]"
+            >
+              {leftMode === "stats" && (
+                <>
+                  <span className={`text-[0.68rem] uppercase tracking-[0.2em] ${textMuted}`}>
+                    (Production Track · Jakarta, ID)
+                  </span>
+                  <div className="flex flex-wrap gap-10">
+                    {HERO_STATS.map((s) => (
+                      <div key={s.label}>
+                        <p className="text-4xl font-semibold tabular-nums tracking-tight">
+                          {s.value}
+                        </p>
+                        <p className={`mt-1 text-xs ${textMuted}`}>{s.label}</p>
+                      </div>
+                    ))}
+                  </div>
+                </>
+              )}
+
+              {leftMode === "manifesto" && (
+                <>
+                  <span className="text-[0.68rem] uppercase tracking-[0.2em] text-white/45">
+                    (01 · Engineering Principle)
+                  </span>
+                  <p className="max-w-xs text-lg leading-snug text-white/75">
+                    One codebase rhythm from architecture and backend invariants
+                    to the surface people interact with every day.
+                  </p>
+                  <span className="text-[0.65rem] uppercase tracking-[0.2em] text-white/40">
+                    Keep scrolling to Selected Work ↓
+                  </span>
+                </>
+              )}
+
+              {leftMode === "work" && (
+                <>
+                  <div className="min-h-0">
+                    <div className="flex items-center justify-between text-[0.64rem] uppercase tracking-[0.2em] text-white/45">
+                      <span>Case Study</span>
+                      <span className="tabular-nums text-white">
+                        {activeProject.id} / 00{projects.length - 1}
+                      </span>
+                    </div>
+
+                    <h2 className="display mt-3 text-xl leading-tight text-white xl:text-2xl">
+                      {activeProject.title}
+                    </h2>
+                    <p className="mt-1.5 text-[0.62rem] uppercase tracking-[0.18em] text-white/45">
+                      {activeProject.year} · {activeProject.category}
+                    </p>
+                    <p className="mt-2.5 line-clamp-3 text-xs leading-relaxed text-white/60 xl:text-sm">
+                      {activeProject.description}
+                    </p>
+
+                    <ul className="mt-4 space-y-1 border-t border-white/10 pt-3.5">
+                      {projects.map((p, idx) => {
+                        const act = idx === activeProjectIdx;
+                        return (
+                          <li key={p.id}>
+                            <button
+                              type="button"
+                              data-cursor="link"
+                              onClick={() => {
+                                playSfx("select");
+                                jumpToCaseInZone(idx);
+                              }}
+                              className={`flex w-full items-center gap-2 text-left text-[0.72rem] transition-colors ${
+                                act
+                                  ? "font-semibold text-white"
+                                  : "text-white/40 hover:text-white/80"
+                              }`}
+                            >
+                              <span className="tabular-nums text-[0.6rem]">
+                                {p.id}
+                              </span>
+                              <span className="truncate">{p.title}</span>
+                            </button>
+                          </li>
+                        );
+                      })}
+                    </ul>
+                  </div>
+
+                  <div className="shrink-0 pt-3">
+                    <Link
+                      to={`/projects/${activeProject.slug}`}
+                      viewTransition
+                      data-cursor="link"
+                      onClick={() => playSfx("click")}
+                      className="inline-flex items-center gap-1.5 text-[0.68rem] font-semibold uppercase tracking-[0.18em] text-white underline-offset-4 hover:underline"
+                    >
+                      Read Full Case Study
+                      <ArrowUpRight className="h-3.5 w-3.5" />
+                    </Link>
+                    <div className="mt-3 h-[2px] w-full bg-white/15">
+                      <div
+                        ref={progressBarRef}
+                        className="h-full w-full origin-left bg-white"
+                        style={{ transform: "scaleX(0)" }}
+                      />
+                    </div>
+                  </div>
+                </>
+              )}
+            </div>
+          </div>
+
+          {/* BOTTOM-RIGHT QUADRANT (Expanding Cinema Viewport) */}
           <div
             ref={brPaneRef}
             id="work"
-            className="relative overflow-hidden bg-transparent"
+            className="relative overflow-hidden bg-transparent will-change-[opacity]"
           >
             <div ref={brTrackRef} className="will-change-transform">
-              {/* 1. Opening Clean Studio 3D Showcase Frame (visible immediately in Hero!) */}
-              <div className="p-5">
-                <div className="relative flex h-[48vh] min-h-[340px] w-full items-center justify-center overflow-hidden rounded-sm bg-[#f5f4f0]">
+              {/* 1. Opening 3D CNC Mechanical Keyboard Showcase */}
+              <div className="p-4 xl:p-5">
+                <div className="relative flex h-[45vh] min-h-[300px] w-full items-center justify-center overflow-hidden rounded-sm bg-[#f4f3ee]">
                   <Hero3DSlot pointerRef={pointerRef} />
                   {!scene3DEnabled && (
                     <img
-                      src="/editorial-system.jpg"
-                      alt="Architectural studio monolith"
+                      src="/engineer-desk.jpg"
+                      alt="Minimalist software engineer workspace"
                       fetchPriority="high"
                       className="h-full w-full object-cover"
                     />
                   )}
-                  <span className="pointer-events-none absolute bottom-3 left-4 z-[14] text-[0.62rem] uppercase tracking-[0.2em] text-[#16170f]/55">
-                    Scroll to expand
+                  <span className="pointer-events-none absolute bottom-3 left-4 z-[14] text-[0.6rem] uppercase tracking-[0.2em] text-[#16170f]/55">
+                    65% CNC Tactile Keyboard · Hover &amp; Scroll
                   </span>
                 </div>
               </div>
 
               {/* 2. Word-by-Word Scrubbed Engineering Manifesto */}
-              <div className="px-10 py-24 xl:px-14">
+              <div className="px-10 py-20 xl:px-14">
                 <p className="text-[0.68rem] uppercase tracking-[0.22em] text-white/45">
                   We build the baseline
                 </p>
@@ -637,8 +681,8 @@ const HeroShowcaseZone = () => {
                 </p>
               </div>
 
-              {/* 3. All 6 Selected Work Case Studies Scrolling Cleanly Inside Right Pane */}
-              <div className="space-y-12 px-8 pb-32 xl:px-12">
+              {/* 3. All 6 Selected Work Case Studies */}
+              <div className="space-y-12 px-8 pb-24 xl:px-12">
                 {projects.map((project) => (
                   <CaseStudyCard key={project.id} project={project} />
                 ))}
@@ -648,7 +692,7 @@ const HeroShowcaseZone = () => {
         </section>
       </div>
 
-      {/* MOBILE / TABLET CLEAN VERTICAL FLOW (Zero scroll-locking, 100% touch-friendly) */}
+      {/* MOBILE / TABLET CLEAN VERTICAL FLOW */}
       <div className="block bg-[#e7e6e1] pt-14 text-[#16170f] lg:hidden">
         <div className="border-b border-line px-6 py-10">
           <p className="eyebrow text-muted">(End-to-End Product Engineering)</p>
@@ -667,7 +711,7 @@ const HeroShowcaseZone = () => {
               href="mailto:rezarna4@gmail.com"
               className="inline-flex min-h-[44px] items-center gap-2 rounded-sm bg-ink px-5 py-2.5 text-sm font-medium text-bg"
             >
-              Start a conversation
+              Start a project
               <ArrowUpRight className="h-4 w-4" />
             </a>
             <a

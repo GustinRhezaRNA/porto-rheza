@@ -97,10 +97,10 @@ const StandoutStage = () => {
     let height = 0;
     let dpr = 1;
 
-    // Pre-sample `/editorial-system.jpg` into a luminance + RGB grid for live ASCII halftone
+    // Pre-sample `/engineer-desk.jpg` into a luminance + RGB grid for live ASCII halftone
     let sampled: SampledPhoto | null = null;
     const photo = new Image();
-    photo.src = "/editorial-system.jpg";
+    photo.src = "/engineer-desk.jpg";
     photo.onload = () => {
       const cols = 132;
       const rows = 58;
@@ -258,13 +258,20 @@ const StandoutStage = () => {
         const heroY = heroLineIdx * lineH;
 
         columnsData.forEach((lines, colIdx) => {
-          // Only render surrounding columns once zoom starts pulling back
+          // Surrounding columns fade in progressively as camera pulls back (empty white at start!)
           const distFromCenterCol = Math.abs(colIdx - centerCol);
           const colAppear =
             colIdx === centerCol
               ? 1
-              : smoothstep(0.04 + (distFromCenterCol - 1) * 0.08, 0.24 + (distFromCenterCol - 1) * 0.09, p);
+              : smoothstep(
+                  0.13 + (distFromCenterCol - 1) * 0.06,
+                  0.3 + (distFromCenterCol - 1) * 0.07,
+                  p,
+                );
           if (colAppear <= 0.01) return;
+
+          // Center column paragraphs above & below HERO_SENTENCE ALSO start completely invisible (0% -> 11% = pure empty white around the sentence!)
+          const centerNeighborsAppear = smoothstep(0.11, 0.25, p);
 
           const colX = centerColX + (colIdx - centerCol) * colW;
           const visibleHalfW = (width * 0.56) / camScale;
@@ -284,7 +291,6 @@ const StandoutStage = () => {
               ctx.font = `600 ${baseFont}px 'Inter Variable', Inter, system-ui, sans-serif`;
 
               if (heroCorrupt < 0.05) {
-                // Smoothly blend first two words blue -> full sentence blue just like Baseline
                 if (blueAmt < 0.99) {
                   const prefix = "So let's ";
                   const rest = HERO_SENTENCE.slice(prefix.length);
@@ -318,8 +324,11 @@ const StandoutStage = () => {
               return;
             }
 
+            const lineAppear =
+              colIdx === centerCol ? centerNeighborsAppear : colAppear;
+            if (lineAppear <= 0.01) return;
+
             // Surrounding prose lines: organic grayscale fade & per-character ASCII corruption
-            // (matches Baseline's exact scattered letter corruption look!)
             const edgeFactor = Math.min(1, distFromCenterCol / 3.2);
             const rowDist = Math.min(1, Math.abs(y) / (height * 0.55));
             const localCorrupt = clamp01(
@@ -327,7 +336,7 @@ const StandoutStage = () => {
             );
             const baseOpacity =
               proseFadeOut *
-              colAppear *
+              lineAppear *
               (0.78 - edgeFactor * 0.26 - rowDist * 0.22);
 
             if (localCorrupt < 0.05) {

@@ -293,27 +293,29 @@ const ProjectDetailBody = ({ project }: { project: (typeof projects)[number] }) 
             </div>
           </div>
 
-          {/* FULL-WIDTH HERO STAGE: 3D Architecture Diagram (NDA) or Crisp Screenshot */}
+          {/* FULL-WIDTH HERO STAGE: Exact 21:10 ratio for crisp uncropped screenshots or clean NDA architecture card */}
           <div className="mt-12 overflow-hidden rounded-sm border border-line bg-card">
             {project.confidential || !project.image ? (
               <ConfidentialPlaceholder
-                className="min-h-[380px] sm:min-h-[520px]"
+                className="min-h-[340px] sm:min-h-[420px]"
                 variant={project.id === "000" ? "matrix" : "hub"}
                 caption={
                   project.id === "000"
-                    ? "Enterprise Operations: Client · Server · DB Topology"
-                    : "Enterprise E-RUPS: Governance Hub Topology"
+                    ? "Modular Operations & Executive Reporting"
+                    : "Digital Shareholder Meeting (e-RUPS)"
                 }
               />
             ) : (
-              <img
-                src={project.image}
-                alt={project.title}
-                fetchPriority="high"
-                decoding="async"
-                style={{ viewTransitionName: "project-hero" }}
-                className="max-h-[640px] w-full object-cover object-top"
-              />
+              <div className="aspect-[21/10] w-full overflow-hidden bg-card">
+                <img
+                  src={project.image}
+                  alt={project.title}
+                  fetchPriority="high"
+                  decoding="async"
+                  style={{ viewTransitionName: "project-hero" }}
+                  className="h-full w-full object-cover object-top"
+                />
+              </div>
             )}
           </div>
 

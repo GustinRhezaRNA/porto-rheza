@@ -1,70 +1,114 @@
 import { Lock } from "lucide-react";
-import { useRef } from "react";
-import { Blueprint3DSlot } from "@/components/three/Lazy3DSlots";
-import { useScene3DEnabled } from "@/components/three/scene3dContext";
 
 type ConfidentialPlaceholderProps = {
   className?: string;
   variant?: "matrix" | "hub";
   caption?: string;
+  theme?: "light" | "dark";
 };
 
+const SPECS = {
+  matrix: {
+    eyebrow: "NDA · Enterprise Internal Platform",
+    heading: "Modular Operations & Executive Reporting",
+    nodes: [
+      { k: "Backend", v: "30 NestJS Modules" },
+      { k: "Schema", v: "41 Tables · 92 Migrations" },
+      { k: "Access", v: "OIDC SSO · Role Inheritance" },
+      { k: "Quality", v: "45 CI Spec Suites" },
+    ],
+  },
+  hub: {
+    eyebrow: "NDA · Enterprise Governance Platform",
+    heading: "Digital Shareholder Meeting (e-RUPS)",
+    nodes: [
+      { k: "Frontend", v: "React · TypeScript · Vite" },
+      { k: "Backend", v: "Laravel Enterprise API" },
+      { k: "Flows", v: "Attendance · Quorum · Voting" },
+      { k: "Access", v: "Protected Client Build" },
+    ],
+  },
+} as const;
+
+// Clean Swiss typographic architecture card for NDA projects (replaces 3D scene).
 const ConfidentialPlaceholder = ({
   className = "",
   variant = "matrix",
   caption,
+  theme = "light",
 }: ConfidentialPlaceholderProps) => {
-  const trackRef = useRef<HTMLDivElement>(null);
-  const pointerRef = useRef({ x: 0, y: 0 });
-  const scene3DEnabled = useScene3DEnabled();
-
-  const handleMove = (e: React.PointerEvent<HTMLDivElement>) => {
-    const rect = e.currentTarget.getBoundingClientRect();
-    pointerRef.current.x = ((e.clientX - rect.left) / Math.max(1, rect.width)) * 2 - 1;
-    pointerRef.current.y = ((e.clientY - rect.top) / Math.max(1, rect.height)) * 2 - 1;
-  };
-
-  const handleLeave = () => {
-    pointerRef.current.x = 0;
-    pointerRef.current.y = 0;
-  };
+  const spec = SPECS[variant];
+  const isDark = theme === "dark";
 
   return (
     <div
-      ref={trackRef}
-      onPointerMove={handleMove}
-      onPointerLeave={handleLeave}
-      className={`relative flex h-full min-h-[260px] w-full flex-col items-center justify-center overflow-hidden rounded-sm border border-line bg-[#dfded8]/70 px-6 text-center transition-colors group-hover:border-ink/35 ${className}`}
+      className={`relative flex h-full w-full flex-col justify-between overflow-hidden p-6 text-left sm:p-8 ${
+        isDark
+          ? "bg-[#191916] text-[#e7e6e1]"
+          : "bg-[#dcdbd5] text-[#16170f]"
+      } ${className}`}
     >
-      {/* Top encrypted metadata HUD */}
-      <div className="pointer-events-none absolute inset-x-4 top-3 z-[14] flex items-center justify-between text-[0.6rem] uppercase tracking-[0.2em] text-muted">
-        <span className="inline-flex items-center gap-1.5">
-          <Lock className="h-3 w-3" />
-          NDA · Architecture
+      {/* Top NDA bar */}
+      <div
+        className={`flex items-center justify-between border-b pb-3 text-[0.62rem] uppercase tracking-[0.2em] ${
+          isDark
+            ? "border-white/12 text-white/50"
+            : "border-ink/15 text-ink/55"
+        }`}
+      >
+        <span className="inline-flex items-center gap-1.5 font-semibold">
+          <Lock className="h-3 w-3" aria-hidden="true" />
+          {spec.eyebrow}
         </span>
-        <span className="text-ink/70">
-          {variant === "matrix" ? "30 Modules · 41 Tables" : "Hub Topology"}
-        </span>
+        <span className="hidden sm:inline">Preview Restricted</span>
       </div>
 
-      {/* Live 3D Encrypted Blueprint via single persistent Canvas */}
-      <Blueprint3DSlot variant={variant} pointerRef={pointerRef} />
+      {/* Center crisp architectural spec matrix */}
+      <div className="my-auto py-4">
+        <p
+          className={`display text-xl sm:text-2xl ${
+            isDark ? "text-white" : "text-ink"
+          }`}
+        >
+          {caption ?? spec.heading}
+        </p>
 
-      {/* Fallback message shown clearly when WebGL is disabled or reduced-motion */}
-      {!scene3DEnabled && (
-        <div className="relative z-10 flex flex-col items-center gap-3">
-          <Lock className="h-6 w-6 text-muted" />
-          <p className="eyebrow text-muted">Confidential</p>
-          <p className="max-w-[240px] text-xs leading-relaxed text-ink/55">
-            {caption ?? "Under NDA : visual preview replaced by abstract topology."}
-          </p>
+        <div
+          className={`mt-5 grid grid-cols-2 gap-x-6 gap-y-4 border-t pt-4 sm:grid-cols-4 ${
+            isDark ? "border-white/12" : "border-ink/15"
+          }`}
+        >
+          {spec.nodes.map((item) => (
+            <div key={item.k}>
+              <p
+                className={`text-[0.58rem] uppercase tracking-[0.18em] ${
+                  isDark ? "text-white/45" : "text-ink/50"
+                }`}
+              >
+                {item.k}
+              </p>
+              <p
+                className={`mt-1 text-xs font-semibold leading-snug sm:text-sm ${
+                  isDark ? "text-white/90" : "text-ink"
+                }`}
+              >
+                {item.v}
+              </p>
+            </div>
+          ))}
         </div>
-      )}
+      </div>
 
-      {/* Bottom caption floating cleanly over WebGL */}
-      <div className="pointer-events-none absolute inset-x-4 bottom-3 z-[14] flex items-center justify-between text-[0.6rem] uppercase tracking-[0.18em] text-muted">
-        <span>{caption ?? "Encrypted Blueprint Preview"}</span>
-        <span className="hidden sm:inline">Move to inspect</span>
+      {/* Bottom quiet confidentiality note */}
+      <div
+        className={`flex items-center justify-between border-t pt-3 text-[0.6rem] uppercase tracking-[0.18em] ${
+          isDark
+            ? "border-white/12 text-white/40"
+            : "border-ink/15 text-ink/50"
+        }`}
+      >
+        <span>Under Client NDA</span>
+        <span>Full architecture documented inside case study</span>
       </div>
     </div>
   );
