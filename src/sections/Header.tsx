@@ -60,7 +60,7 @@ const Header = () => {
               trigger: wrapperRef.current,
               start: "top top",
               end: "bottom bottom",
-              scrub: 0.45,
+              scrub: 0.65,
               onUpdate: (self) => {
                 const p = self.progress;
                 heroScrollState.progress = p;
@@ -173,7 +173,7 @@ const Header = () => {
   );
 
   return (
-    <div ref={wrapperRef} id="home" className="relative lg:h-[230vh]">
+    <div ref={wrapperRef} id="home" className="relative lg:h-[320vh]">
       <section
         ref={sectionRef}
         onPointerMove={handleStageMove}

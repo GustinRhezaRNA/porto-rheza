@@ -26,7 +26,7 @@ const EditorialScrollBand = () => {
               trigger: wrapperRef.current,
               start: "top top",
               end: "bottom bottom",
-              scrub: 0.5,
+              scrub: 0.65,
             },
           });
 
@@ -91,7 +91,7 @@ const EditorialScrollBand = () => {
   return (
     <div
       ref={wrapperRef}
-      className="relative z-[20] h-[110vh] w-full bg-[#e7e6e1] lg:h-[220vh]"
+      className="relative z-[20] h-[110vh] w-full bg-[#e7e6e1] lg:h-[320vh]"
     >
       <section
         aria-label="Engineering Philosophy Transition"

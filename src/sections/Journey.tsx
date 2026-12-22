@@ -80,7 +80,7 @@ const Journey = () => {
               trigger: wrapperRef.current,
               start: "top top",
               end: "bottom bottom",
-              scrub: 0.5,
+              scrub: 0.65,
               invalidateOnRefresh: true,
               onUpdate: (self) => {
                 if (progressRef.current) {
@@ -104,7 +104,7 @@ const Journey = () => {
     <div
       ref={wrapperRef}
       id="journey"
-      className="relative z-[20] border-t border-line bg-bg lg:h-[260vh]"
+      className="relative z-[20] border-t border-line bg-bg lg:h-[340vh]"
     >
       <section className="flex flex-col justify-center overflow-hidden py-24 text-ink lg:sticky lg:top-0 lg:h-screen lg:py-0">
         {/* Header */}
