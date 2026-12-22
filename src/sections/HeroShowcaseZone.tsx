@@ -655,8 +655,8 @@ const HeroShowcaseZone = () => {
                       className="h-full w-full object-cover"
                     />
                   )}
-                  <span className="pointer-events-none absolute bottom-3 left-4 z-[14] text-[0.6rem] uppercase tracking-[0.2em] text-[#16170f]/55">
-                    65% CNC Tactile Keyboard · Hover &amp; Scroll
+                  <span className="pointer-events-none absolute bottom-3 left-4 z-[14] text-xs uppercase tracking-[0.16em] text-[#16170f]/60">
+                    RK65 Monochrome · Hover &amp; Scroll
                   </span>
                 </div>
               </div>
