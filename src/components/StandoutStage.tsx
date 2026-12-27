@@ -97,7 +97,7 @@ const StandoutStage = () => {
     let height = 0;
     let dpr = 1;
 
-    // Lazy-sample `/engineer-desk.webp` into a luminance + RGB grid only when
+    // Lazy-sample `/olympus-fresco.webp` into a luminance + RGB grid only when
     // the visitor approaches StandoutStage (saves initial network payload & CPU).
     let sampled: SampledPhoto | null = null;
     let photoStarted = false;
@@ -134,7 +134,7 @@ const StandoutStage = () => {
     const ensurePhotoLoaded = () => {
       if (photoStarted) return;
       photoStarted = true;
-      photo.src = "/engineer-desk.webp";
+      photo.src = "/olympus-fresco.webp";
     };
 
     // Word-wrap helper for building crisp 7-column newspaper text lines
@@ -232,8 +232,8 @@ const StandoutStage = () => {
       const isMobile = width < 1024;
       const p = isMobile || reduceMq.matches ? 1 : progressRef.current;
 
-      // Pure crisp white background matching baseline.agency
-      ctx.fillStyle = "#ffffff";
+      // Warm Pentelic parchment background for classical editorial manifesto
+      ctx.fillStyle = "#f7f4ec";
       ctx.fillRect(0, 0, width, height);
 
       // Phase weights matching baseline.agency exact timeline
@@ -293,26 +293,26 @@ const StandoutStage = () => {
             const y = rowIdx * lineH - heroY;
             if (y < -visibleHalfH || y > visibleHalfH) return;
 
-            // Hero line itself stays razor-sharp cobalt during zoom-out, then corrupts late
+            // Hero line itself stays razor-sharp antique bronze during zoom-out, then corrupts late
             if (entry.isHero && colIdx === centerCol) {
               const heroCorrupt = smoothstep(0.46, 0.62, p);
-              const blueAmt = smoothstep(0.06, 0.16, p);
-              ctx.font = `600 ${baseFont}px 'Inter Variable', Inter, system-ui, sans-serif`;
+              const goldAmt = smoothstep(0.06, 0.16, p);
+              ctx.font = `italic 600 ${baseFont * 1.12}px 'Cormorant Garamond Variable', Georgia, serif`;
 
               if (heroCorrupt < 0.05) {
-                if (blueAmt < 0.99) {
+                if (goldAmt < 0.99) {
                   const prefix = "So let's ";
                   const rest = HERO_SENTENCE.slice(prefix.length);
                   const pw = ctx.measureText(prefix).width;
-                  ctx.fillStyle = `rgba(36, 81, 230, ${proseFadeOut.toFixed(3)})`;
+                  ctx.fillStyle = `rgba(140, 102, 38, ${proseFadeOut.toFixed(3)})`;
                   ctx.fillText(prefix, colX, y);
-                  const r = Math.round(22 + (36 - 22) * blueAmt);
-                  const g = Math.round(23 + (81 - 23) * blueAmt);
-                  const b = Math.round(15 + (230 - 15) * blueAmt);
+                  const r = Math.round(23 + (140 - 23) * goldAmt);
+                  const g = Math.round(20 + (102 - 20) * goldAmt);
+                  const b = Math.round(17 + (38 - 17) * goldAmt);
                   ctx.fillStyle = `rgba(${r},${g},${b},${proseFadeOut.toFixed(3)})`;
                   ctx.fillText(rest, colX + pw, y);
                 } else {
-                  ctx.fillStyle = `rgba(36, 81, 230, ${proseFadeOut.toFixed(3)})`;
+                  ctx.fillStyle = `rgba(140, 102, 38, ${proseFadeOut.toFixed(3)})`;
                   ctx.fillText(HERO_SENTENCE, colX, y);
                 }
               } else {
@@ -324,7 +324,7 @@ const StandoutStage = () => {
                     ch !== " " && h < heroCorrupt
                       ? CORRUPT_CHARS[Math.floor(h * 99) % CORRUPT_CHARS.length]
                       : ch;
-                  ctx.fillStyle = `rgba(36, 81, 230, ${(proseFadeOut * (1 - heroCorrupt * 0.45)).toFixed(3)})`;
+                  ctx.fillStyle = `rgba(140, 102, 38, ${(proseFadeOut * (1 - heroCorrupt * 0.45)).toFixed(3)})`;
                   ctx.fillText(glyph, cx, y);
                   cx += ctx.measureText(ch).width;
                 }
@@ -496,30 +496,30 @@ const StandoutStage = () => {
   }, []);
 
   return (
-    <div ref={wrapperRef} className="relative z-[20] bg-white lg:h-[620vh]">
+    <div ref={wrapperRef} className="relative z-[20] bg-[#f7f4ec] lg:h-[620vh]">
       <section
         ref={sectionRef}
         data-shown={ctaShown ? "true" : "false"}
         data-dark-surface={ctaShown ? "true" : "false"}
         aria-label="Engineering Manifesto & Final Call to Action"
-        className="sticky top-0 flex h-screen w-full items-center justify-center overflow-hidden bg-white"
+        className="sticky top-0 flex h-screen w-full items-center justify-center overflow-hidden bg-[#f7f4ec]"
       >
-        {/* Full-screen procedural zoom-out -> ASCII halftone -> photo canvas */}
+        {/* Full-screen procedural zoom-out -> engraving halftone -> Olympus ceiling fresco */}
         <canvas
           ref={canvasRef}
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 h-full w-full"
         />
 
-        {/* Soft top white seam blend (matches Baseline's top-fade overlay) */}
+        {/* Soft top warm parchment seam blend */}
         <div
           aria-hidden="true"
-          className={`pointer-events-none absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-white to-transparent transition-opacity duration-500 ${
+          className={`pointer-events-none absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-[#f7f4ec] to-transparent transition-opacity duration-500 ${
             ctaShown ? "opacity-0" : "opacity-100"
           }`}
         />
 
-        {/* Final DOM CTA Layer mounting cleanly over the settled photo (85% -> 100%) */}
+        {/* Final DOM CTA Layer mounting cleanly over the settled Olympus fresco (85% -> 100%) */}
         <div
           className={`absolute inset-0 z-10 flex flex-col justify-between transition-opacity duration-700 ${
             ctaShown
@@ -527,20 +527,20 @@ const StandoutStage = () => {
               : "pointer-events-none opacity-0"
           }`}
         >
-          {/* bg-black/75 dim + crisp hairline architectural grid SVG */}
-          <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-black/75">
-            <svg className="h-full w-full opacity-20" xmlns="http://www.w3.org/2000/svg">
-              <line x1="28%" y1="0" x2="28%" y2="100%" stroke="#ffffff" strokeWidth="1" />
-              <line x1="72%" y1="0" x2="72%" y2="100%" stroke="#ffffff" strokeWidth="1" />
-              <line x1="0" y1="22%" x2="100%" y2="22%" stroke="#ffffff" strokeWidth="1" />
-              <line x1="0" y1="78%" x2="100%" y2="78%" stroke="#ffffff" strokeWidth="1" />
+          {/* Warm obsidian chiaroscuro scrim + burnished gold classical grid */}
+          <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[#12100e]/70">
+            <svg className="h-full w-full opacity-25" xmlns="http://www.w3.org/2000/svg">
+              <line x1="28%" y1="0" x2="28%" y2="100%" stroke="#c49a52" strokeWidth="1" />
+              <line x1="72%" y1="0" x2="72%" y2="100%" stroke="#c49a52" strokeWidth="1" />
+              <line x1="0" y1="22%" x2="100%" y2="22%" stroke="#c49a52" strokeWidth="1" />
+              <line x1="0" y1="78%" x2="100%" y2="78%" stroke="#c49a52" strokeWidth="1" />
             </svg>
           </div>
 
           <div className="relative z-10 h-16" />
 
           {/* Centered rising headline & primary action */}
-          <div className="relative z-10 mx-auto max-w-4xl px-6 text-center text-white">
+          <div className="relative z-10 mx-auto max-w-4xl px-6 text-center text-[#efece4]">
             <h2
               className={`display text-[clamp(2.5rem,6.4vw,5.4rem)] leading-[0.96] transition-all duration-700 ${
                 ctaShown ? "translate-y-0 opacity-100" : "translate-y-8 opacity-0"
@@ -548,7 +548,9 @@ const StandoutStage = () => {
             >
               Let&apos;s build what&apos;s
               <br />
-              next for your product.
+              <em className="serif-classical font-medium italic text-[#c49a52]">
+                next for your product.
+              </em>
             </h2>
 
             <div
@@ -561,7 +563,7 @@ const StandoutStage = () => {
                 data-cursor="link"
                 onMouseEnter={() => playSfx("hover")}
                 onClick={() => playSfx("click")}
-                className="inline-flex items-center justify-center rounded-full bg-white px-7 py-3.5 text-sm font-semibold text-[#101010] transition-colors hover:bg-[#e7e6e1]"
+                className="inline-flex items-center justify-center rounded-full bg-[#c49a52] px-7 py-3.5 text-sm font-semibold text-[#12100e] transition-colors hover:bg-[#d8b26a]"
               >
                 Send a message
               </a>
@@ -573,7 +575,7 @@ const StandoutStage = () => {
                   playSfx("click");
                   scrollToTarget("#work");
                 }}
-                className="inline-flex items-center justify-center rounded-full border border-white/30 px-6 py-3.5 text-sm font-medium text-white transition-colors hover:border-white hover:bg-white/10"
+                className="inline-flex items-center justify-center rounded-full border border-[#efece4]/35 px-6 py-3.5 text-sm font-medium text-[#efece4] transition-colors hover:border-[#c49a52] hover:bg-[#c49a52]/15"
               >
                 Revisit case studies
               </button>

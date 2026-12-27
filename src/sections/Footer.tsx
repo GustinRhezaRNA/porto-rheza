@@ -74,13 +74,13 @@ const Footer = () => {
       ref={footerRef}
       id="contact"
       data-dark-surface="true"
-      className="relative z-[20] overflow-hidden border-t border-white/10 bg-[#101010] text-[#e7e6e1]"
+      className="relative z-[20] overflow-hidden border-t border-[#c49a52]/20 bg-[#12100e] text-[#efece4]"
     >
       <div ref={innerRef} className="px-6 py-14 will-change-transform sm:px-12">
         {/* Top meta row */}
-        <div className="flex flex-col items-center gap-3 border-b border-white/15 pb-8 text-xs uppercase tracking-[0.18em] text-white/65 sm:flex-row sm:justify-between">
-          <span>Portfolio 2024 - 2026</span>
-          <span className="font-semibold text-white">
+        <div className="flex flex-col items-center gap-3 border-b border-white/15 pb-8 text-xs uppercase tracking-[0.18em] text-[#efece4]/65 sm:flex-row sm:justify-between">
+          <span>Portfolio MMXXIV – MMXXVI</span>
+          <span className="font-semibold text-[#c49a52]">
             Available for freelance &amp; full-time work
           </span>
           <span className="tabular-nums">Indonesia · {wibTime} WIB</span>
@@ -88,10 +88,12 @@ const Footer = () => {
 
         {/* Center CTA */}
         <div className="flex flex-col items-center py-20 text-center sm:py-24">
-          <h2 className="display text-4xl text-white sm:text-6xl lg:text-7xl">
+          <h2 className="display text-4xl text-[#efece4] sm:text-6xl lg:text-7xl">
             Interested In
             <br />
-            Working Together?
+            <em className="serif-classical font-medium italic text-[#c49a52]">
+              Working Together?
+            </em>
           </h2>
 
           <div className="mt-10">
@@ -100,7 +102,7 @@ const Footer = () => {
               data-cursor="link"
               onMouseEnter={() => playSfx("hover")}
               onClick={() => playSfx("click")}
-              className="inline-flex items-center gap-2 rounded-full bg-white px-7 py-3.5 text-sm font-semibold text-[#101010] transition-colors hover:bg-[#e7e6e1]"
+              className="inline-flex items-center gap-2 rounded-full bg-[#c49a52] px-7 py-3.5 text-sm font-semibold text-[#12100e] transition-colors hover:bg-[#d8b26a]"
             >
               rezarna4@gmail.com
               <ArrowUpRight className="h-4 w-4" />
@@ -186,10 +188,10 @@ const Footer = () => {
                 <span className="block h-3 w-52 bg-white/85 transition-all duration-500 group-hover:bg-white sm:w-64" />
               </div>
               <div className="flex items-center gap-3">
-                <span className="text-xs uppercase tracking-[0.22em] text-white/45">
-                  ED.26
+                <span className="serif-classical text-sm italic tracking-[0.18em] text-[#c49a52]/80">
+                  MMXXVI
                 </span>
-                <span className="block h-3 w-28 bg-white/45 transition-all duration-500 group-hover:w-36 group-hover:bg-[#2451e6] sm:w-36 sm:group-hover:w-44" />
+                <span className="block h-3 w-28 bg-[#c49a52]/70 transition-all duration-500 group-hover:w-36 group-hover:bg-[#c49a52] sm:w-36 sm:group-hover:w-44" />
               </div>
             </div>
           </div>

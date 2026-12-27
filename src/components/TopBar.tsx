@@ -115,8 +115,8 @@ const TopBar = () => {
       <header
         className={`fixed inset-x-0 top-0 z-[9995] flex h-14 items-center justify-between border-b px-6 text-xs tracking-[0.04em] backdrop-blur-md transition-colors duration-300 sm:px-10 ${
           overDark
-            ? "border-white/15 bg-[#131313]/95 text-[#e7e6e1]"
-            : "border-line bg-[#e7e6e1]/95 text-ink"
+            ? "border-[#c49a52]/20 bg-[#12100e]/95 text-[#efece4]"
+            : "border-line bg-[#efece4]/95 text-ink"
         }`}
       >
         {/* Left: Minimal architectural bar-mark */}
@@ -130,12 +130,12 @@ const TopBar = () => {
           <span className="inline-flex flex-col gap-[2.5px]" aria-hidden="true">
             <span
               className={`h-[2px] w-4 transition-colors ${
-                overDark ? "bg-white" : "bg-ink"
+                overDark ? "bg-[#c49a52]" : "bg-ink"
               }`}
             />
             <span
               className={`h-[2px] w-2.5 transition-colors ${
-                overDark ? "bg-white" : "bg-ink"
+                overDark ? "bg-[#efece4]" : "bg-[#8c6626]"
               }`}
             />
           </span>
@@ -171,7 +171,7 @@ const TopBar = () => {
             onClick={() => handleHashClick("/#contact")}
             className={`hidden items-center rounded-sm px-3.5 py-1.5 text-xs font-semibold transition-colors sm:inline-flex ${
               overDark
-                ? "bg-white text-[#131313] hover:bg-[#e7e6e1]"
+                ? "bg-[#c49a52] text-[#12100e] hover:bg-[#d6af68]"
                 : "bg-ink text-bg hover:bg-ink/85"
             }`}
           >
@@ -231,7 +231,7 @@ const TopBar = () => {
             animate={{ clipPath: "inset(0 0 0% 0)" }}
             exit={{ clipPath: "inset(0 0 100% 0)" }}
             transition={{ duration: 0.45, ease: [0.76, 0, 0.24, 1] }}
-            className="fixed inset-0 z-[9999] flex flex-col bg-[#131313] text-[#e7e6e1] lg:hidden"
+            className="fixed inset-0 z-[9999] flex flex-col bg-[#12100e] text-[#efece4] lg:hidden"
           >
             <div className="flex items-center justify-between border-b border-white/15 px-6 py-4">
               <span className="eyebrow text-white/55">Menu</span>
@@ -269,7 +269,7 @@ const TopBar = () => {
               <Link
                 to="/#contact"
                 onClick={() => handleHashClick("/#contact", true)}
-                className="flex min-h-[48px] w-full items-center justify-center rounded-sm bg-white px-6 py-3.5 text-sm font-semibold text-[#131313]"
+                className="flex min-h-[48px] w-full items-center justify-center rounded-sm bg-[#c49a52] px-6 py-3.5 text-sm font-semibold text-[#12100e]"
               >
                 Let&apos;s Talk
               </Link>

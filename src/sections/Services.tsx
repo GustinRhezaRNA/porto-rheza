@@ -20,6 +20,8 @@ type Service = {
   layerLabel: string;
 };
 
+const ROMAN_NUMERALS = ["I", "II", "III", "IV", "V"] as const;
+
 const services: Service[] = [
   {
     icon: Code2,
@@ -27,7 +29,7 @@ const services: Service[] = [
     description:
       "Building responsive, accessible, and maintainable interfaces with a focus on usability, performance, and clean architecture.",
     tags: ["REACT", "NEXTJS", "TAILWIND"],
-    layerLabel: "Layer 01 · UI Surface",
+    layerLabel: "Artifact I · Ionic Proportion",
   },
   {
     icon: Server,
@@ -35,7 +37,7 @@ const services: Service[] = [
     description:
       "Designing APIs and application services with clear architecture, reliable business logic, and scalability in mind.",
     tags: ["NESTJS", "FASTAPI", "REST"],
-    layerLabel: "Layer 02 · Service Nodes",
+    layerLabel: "Artifact II · Doric Foundation",
   },
   {
     icon: Database,
@@ -43,7 +45,7 @@ const services: Service[] = [
     description:
       "Designing data models and API layers that keep applications consistent, efficient, and easy to evolve.",
     tags: ["GRAPHQL", "POSTGRESQL", "PRISMA"],
-    layerLabel: "Layer 03 · Data Schema",
+    layerLabel: "Artifact III · Brass Armillary",
   },
   {
     icon: ShieldCheck,
@@ -51,7 +53,7 @@ const services: Service[] = [
     description:
       "Implementing authentication, authorization, session management, and access control across applications.",
     tags: ["JWT", "OAUTH", "SESSIONS"],
-    layerLabel: "Layer 04 · Trust Lattice",
+    layerLabel: "Artifact IV · Aegis Shield",
   },
   {
     icon: Rocket,
@@ -59,7 +61,7 @@ const services: Service[] = [
     description:
       "Taking applications from local development to production with containerization, automation, and reliable deployment workflows.",
     tags: ["DOCKER", "AWS", "CI/CD"],
-    layerLabel: "Layer 05 · Cloud Runtime",
+    layerLabel: "Artifact V · Triumphal Arch",
   },
 ];
 
@@ -109,24 +111,25 @@ const Services = () => {
         {/* Left: Sticky editorial header + Scroll-synced 3D System Stack */}
         <div className="lg:sticky lg:top-20 lg:self-start">
           <p className="eyebrow flex items-center gap-2 text-muted">
-            <span className="h-2 w-2 bg-ink" /> Engineering Scope
+            <span className="h-2 w-2 bg-[#8c6626]" /> Engineering Scope
           </p>
           <h2 className="display mt-6 text-4xl sm:text-6xl">
-            How I
-            <br />
-            Build
+            How I{" "}
+            <em className="serif-classical font-semibold italic text-[#8c6626]">
+              Build
+            </em>
           </h2>
-          <p className="mt-5 max-w-xs text-sm leading-relaxed text-ink/60">
-            Scroll through each discipline, or select a card, to inspect the
-            matching layer of the system.
+          <p className="mt-5 max-w-xs text-sm leading-relaxed text-ink/70">
+            Scroll through each discipline, or select a plate, to inspect the
+            corresponding classical artifact.
           </p>
 
-          {/* 3D System Stack Viewport */}
-          <div className="relative mt-8 h-[320px] w-full overflow-hidden rounded-sm border border-line bg-[#dfded8]/60 sm:h-[380px]">
-            <div className="pointer-events-none absolute inset-x-4 top-3 z-[14] flex items-center justify-between text-[0.62rem] uppercase tracking-[0.2em] text-muted">
+          {/* 3D Classical Artifact Viewport */}
+          <div className="relative mt-8 h-[320px] w-full overflow-hidden rounded-sm border border-line bg-[#e5e0d4]/80 sm:h-[380px]">
+            <div className="pointer-events-none absolute inset-x-4 top-3 z-[14] flex items-center justify-between text-[0.65rem] uppercase tracking-[0.2em] text-muted">
               <span>{activeService.layerLabel}</span>
-              <span className="tabular-nums text-ink/80">
-                0{activeIndex + 1} / 0{services.length}
+              <span className="serif-classical text-sm italic text-[#8c6626]">
+                {ROMAN_NUMERALS[activeIndex]} / V
               </span>
             </div>
 
@@ -147,8 +150,8 @@ const Services = () => {
                       <polygon
                         key={i}
                         points={`110,${y - 16} 174,${y} 110,${y + 16} 46,${y}`}
-                        fill={active ? "#16170f" : "#dcdbd5"}
-                        stroke={active ? "#2451e6" : "#16170f"}
+                        fill={active ? "#171411" : "#e5e0d4"}
+                        stroke={active ? "#c49a52" : "#171411"}
                         strokeOpacity={active ? 1 : 0.35}
                         strokeWidth={active ? 1.8 : 1}
                       />
@@ -160,7 +163,7 @@ const Services = () => {
 
             <div className="pointer-events-none absolute inset-x-4 bottom-3 z-[14] flex items-center justify-between text-[0.62rem] uppercase tracking-[0.18em] text-muted">
               <span>{activeService.title}</span>
-              <span>{scene3DEnabled ? "Interactive 3D" : "Isometric Map"}</span>
+              <span>{scene3DEnabled ? "Classical 3D" : "Architectural Plate"}</span>
             </div>
           </div>
 
@@ -173,7 +176,9 @@ const Services = () => {
                 aria-label={`Focus ${s.title}`}
                 onClick={() => handleSelect(i)}
                 className={`h-1 flex-1 rounded-full transition-all duration-300 ${
-                  i === activeIndex ? "bg-ink" : "bg-ink/15 hover:bg-ink/35"
+                  i === activeIndex
+                    ? "bg-[#8c6626]"
+                    : "bg-ink/15 hover:bg-ink/35"
                 }`}
               />
             ))}
@@ -207,17 +212,17 @@ const Services = () => {
                   <div className="flex items-center justify-between">
                     <span
                       className={`flex h-11 w-11 items-center justify-center rounded-sm transition-colors ${
-                        isActive ? "bg-bg text-ink" : "bg-ink text-bg"
+                        isActive ? "bg-[#c49a52] text-[#12100e]" : "bg-ink text-bg"
                       }`}
                     >
                       <Icon className="h-5 w-5" />
                     </span>
                     <span
-                      className={`text-[0.68rem] font-semibold uppercase tracking-[0.22em] tabular-nums ${
-                        isActive ? "text-bg/60" : "text-muted"
+                      className={`serif-classical text-base italic tracking-[0.16em] ${
+                        isActive ? "text-[#c49a52]" : "text-muted"
                       }`}
                     >
-                      0{idx + 1} / 0{services.length}
+                      {ROMAN_NUMERALS[idx]} / V
                     </span>
                   </div>
 

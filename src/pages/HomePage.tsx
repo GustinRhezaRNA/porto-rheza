@@ -28,8 +28,8 @@ export const meta: MetaFunction = () => [
     content:
       "Software Engineer building and shipping digital products end-to-end, from frontend experiences and backend systems to deployment and production.",
   },
-  { property: "og:image", content: "https://gustinrheza.com/engineer-desk.webp" },
-  { property: "og:image:alt", content: "Gustin Rheza — Software Engineer workspace" },
+  { property: "og:image", content: "https://gustinrheza.com/olympus-fresco.webp" },
+  { property: "og:image:alt", content: "Gustin Rheza — Classical Editorial Software Engineering Portfolio" },
   { name: "twitter:card", content: "summary_large_image" },
   { name: "twitter:title", content: "Gustin Rheza | Software Engineer" },
   {
@@ -37,7 +37,7 @@ export const meta: MetaFunction = () => [
     content:
       "Software Engineer building and shipping digital products end-to-end with modern web technologies.",
   },
-  { name: "twitter:image", content: "https://gustinrheza.com/engineer-desk.webp" },
+  { name: "twitter:image", content: "https://gustinrheza.com/olympus-fresco.webp" },
   { tagName: "link", rel: "canonical", href: "https://gustinrheza.com/" },
 ];
 
@@ -83,14 +83,14 @@ const HomePage = () => {
         <div className="relative z-[25] lg:-mt-[100vh]">
           <div
             ref={aboutScaleRef}
-            className="origin-top overflow-hidden bg-white shadow-[0_-24px_80px_rgba(0,0,0,0.45)] will-change-transform"
+            className="origin-top overflow-hidden bg-[#f7f4ec] shadow-[0_-24px_80px_rgba(18,16,14,0.48)] will-change-transform"
           >
             <About />
           </div>
         </div>
 
         {/* Siblings with zero transform or z-20 ancestor so Services sticky 3D (<Canvas z-12>) & Journey stay 100% visible */}
-        <div className="bg-[#e7e6e1]">
+        <div className="bg-[#efece4]">
           <div className="[--marquee-speed:18s] sm:[--marquee-speed:25s] lg:[--marquee-speed:30s]">
             <RotatingBadge />
           </div>

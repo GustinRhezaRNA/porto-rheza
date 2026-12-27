@@ -3,33 +3,33 @@ import { staggerContainer, staggerItem } from "@/lib/motion";
 
 const pillars = [
   {
-    index: "01",
+    index: "I",
     title: "Frontend Craft",
     body: "Responsive, accessible interfaces built with React, Next.js, TypeScript, and disciplined design systems.",
   },
   {
-    index: "02",
+    index: "II",
     title: "Backend & Data",
     body: "Clean API boundaries, relational schema modeling, caching, and queues across NestJS, FastAPI, GraphQL, PostgreSQL, and Redis.",
   },
   {
-    index: "03",
+    index: "III",
     title: "Auth & Reliability",
     body: "JWT, OIDC SSO, role-inheritance access control, automated test suites, rate limiting, and auditable operational logs.",
   },
   {
-    index: "04",
+    index: "IV",
     title: "Ship to Production",
     body: "Docker containerization, CI/CD pipelines, staging parity, deploy health gates, and ongoing post-release iteration.",
   },
 ];
 
-// Clean crisp white editorial profile sheet (scales smoothly up from Zone A's dark backdrop).
+// Clean warm marble editorial profile sheet (scales smoothly up from Zone A's obsidian backdrop).
 const About = () => {
   return (
     <section
       id="about"
-      className="relative scroll-mt-16 bg-white px-6 py-24 text-ink sm:px-12 lg:py-32"
+      className="relative scroll-mt-16 bg-[#f7f4ec] px-6 py-24 text-ink sm:px-12 lg:py-32"
     >
       <div className="flex flex-col justify-between gap-4 border-b border-line pb-6 sm:flex-row sm:items-center">
         <p className="eyebrow text-muted">(About · Engineer Profile)</p>
@@ -42,8 +42,10 @@ const About = () => {
             Most teams split UI, backend, and deployment into separate silos.
           </span>{" "}
           <span className="text-ink">
-            I design, engineer, and ship the entire product as one durable
-            system.
+            I design, engineer, and ship the entire product as{" "}
+            <em className="serif-classical font-semibold italic text-[#8c6626]">
+              one durable system.
+            </em>
           </span>
         </h2>
 
@@ -70,7 +72,7 @@ const About = () => {
               i > 0 ? "sm:pl-6 lg:border-l" : ""
             } ${i % 2 === 0 ? "sm:border-l-0 lg:first:border-l-0" : ""}`}
           >
-            <span className="eyebrow tabular-nums text-muted">
+            <span className="serif-classical text-lg font-semibold italic text-[#8c6626]">
               {pillar.index}
             </span>
             <h3 className="mt-4 text-xl font-semibold tracking-tight text-ink">

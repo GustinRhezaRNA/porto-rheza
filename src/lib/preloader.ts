@@ -30,8 +30,8 @@ export function isPreloaderPending(): boolean {
 // How long the keystroke boot sequence is guaranteed to run for, and the hard
 // ceiling it will never wait past — always timed against document.fonts.ready +
 // WebGL readiness, not an unbounded stall.
-export const PRELOADER_MIN_MS = 900;
-export const PRELOADER_CAP_MS = 1750;
+export const PRELOADER_MIN_MS = 1050;
+export const PRELOADER_CAP_MS = 2200;
 
 // Fired on `window` the instant Preloader.tsx starts its exit transition.
 // Any page-entrance animation gated only on document.fonts.ready would

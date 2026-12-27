@@ -10,6 +10,8 @@ import TopBar from "@/components/TopBar";
 import Scene3DProvider from "@/components/three/Scene3DProvider";
 import { PRELOADER_ATTR, PRELOADER_FLAG, PRELOADER_SESSION_KEY } from "@/lib/preloader";
 import "@fontsource-variable/inter/index.css";
+import "@fontsource-variable/cormorant-garamond/index.css";
+import "@fontsource-variable/cormorant-garamond/wght-italic.css";
 import "./index.css";
 
 // Every `m.*` component in the app (there is no bare `motion.*` usage left —
@@ -78,7 +80,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         <meta name="author" content="Gustin Rheza" />
         <meta name="robots" content="index, follow" />
-        <meta name="theme-color" content="#e7e6e1" />
+        <meta name="theme-color" content="#efece4" />
         <meta property="og:locale" content="en_US" />
         <meta property="og:site_name" content="Gustin Rheza | Software Engineer" />
         <Meta />

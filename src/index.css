@@ -12,15 +12,16 @@ html {
 }
 
 :root {
-  /* Editorial monochrome palette (all-light) + surgical standout tokens */
-  --bg: #e7e6e1;       /* warm light gray page */
-  --ink: #16170f;      /* near-black text + small accents */
-  --muted: #595952;    /* WCAG AA compliant warm muted charcoal (5.7:1 on --bg) */
-  --card: #dcdbd5;     /* light card surface */
-  --card-hover: #d0cfc8;
-  --line: rgba(20, 23, 15, 0.16);
-  --surface-dark: #141411;
-  --accent: #2451e6;   /* surgical cobalt micro-accent */
+  /* Classical Pentelic Marble & Obsidian palette + Burnished Gold accent */
+  --bg: #efece4;       /* warm Pentelic marble */
+  --ink: #171411;      /* deep obsidian ink */
+  --muted: #625b50;    /* WCAG AA antique umber (5.8:1 on --bg) */
+  --card: #e5e0d4;     /* honed travertine surface */
+  --card-hover: #dad3c3;
+  --line: rgba(23, 20, 17, 0.16);
+  --surface-dark: #12100e;
+  --accent: #c49a52;      /* burnished gold (dark surfaces & highlights) */
+  --accent-deep: #8c6626; /* deep antique bronze (WCAG AA on marble/white) */
 
   /* legacy aliases kept so older refs don't break */
   --primary: var(--ink);
@@ -50,6 +51,12 @@ body {
   line-height: 0.95;
 }
 
+/* Classical editorial serif for mythological italics, Roman numerals & inscriptions */
+.serif-classical {
+  font-family: 'Cormorant Garamond Variable', Georgia, serif;
+  font-optical-sizing: auto;
+}
+
 /* Uppercase eyebrow label (minimum readable 12px) */
 .eyebrow {
   text-transform: uppercase;
@@ -71,7 +78,7 @@ html[data-preloader="1"] body::before {
   position: fixed;
   inset: 0;
   z-index: 9999;
-  background: #131313;
+  background: #12100e;
 }
 
 /* Hide the native cursor only where the custom one (src/components/Cursor.tsx)

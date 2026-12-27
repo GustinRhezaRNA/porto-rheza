@@ -112,11 +112,14 @@ const Journey = () => {
           <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
             <div>
               <p className="eyebrow flex items-center gap-2 text-muted">
-                <span className="h-2 w-2 bg-ink" />
-                My Journey · Timeline
+                <span className="h-2 w-2 bg-[#8c6626]" />
+                My Journey · Chronicle
               </p>
               <h2 className="display mt-4 text-4xl sm:text-6xl">
-                Experience &amp; Roles
+                Experience &amp;{" "}
+                <em className="serif-classical font-semibold italic text-[#8c6626]">
+                  Roles
+                </em>
               </h2>
             </div>
 
@@ -133,7 +136,7 @@ const Journey = () => {
           <div className="relative mt-10 hidden h-[2px] w-full bg-line lg:block">
             <div
               ref={progressRef}
-              className="h-full w-full origin-left bg-ink"
+              className="h-full w-full origin-left bg-[#8c6626]"
               style={{ transform: "scaleX(0)" }}
             />
           </div>
@@ -163,7 +166,7 @@ const Journey = () => {
                 <span
                   aria-hidden="true"
                   className={`absolute -top-[5px] left-7 h-2.5 w-2.5 rounded-full ${
-                    item.current ? "bg-ink ring-2 ring-bg" : "bg-ink/45 group-hover:bg-ink"
+                    item.current ? "bg-[#c49a52] ring-2 ring-bg" : "bg-ink/45 group-hover:bg-[#8c6626]"
                   }`}
                 />
 

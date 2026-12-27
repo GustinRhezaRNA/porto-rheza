@@ -83,12 +83,12 @@ const CaseStudyCard = ({ project }: { project: Project }) => {
       onMouseLeave={() => {
         hoveredRef.current = false;
       }}
-      className="group block overflow-hidden rounded-sm border border-white/15 bg-[#1a1a17] transition-colors duration-300 hover:border-white/30"
+      className="group block overflow-hidden rounded-sm border border-white/15 bg-[#191613] transition-colors duration-300 hover:border-[#c49a52]/45"
     >
       {/* Exact 21:10 aspect ratio matching all 4 screenshots (2.04 - 2.12) with zero edge cropping */}
       <div
         onPointerMove={handleMove}
-        className="relative aspect-[21/10] w-full overflow-hidden bg-[#191916]"
+        className="relative aspect-[21/10] w-full overflow-hidden bg-[#181512]"
       >
         {project.confidential || !project.image ? (
           <ConfidentialPlaceholder
@@ -408,10 +408,10 @@ const HeroShowcaseZone = () => {
   };
 
   const activeProject = projects[activeProjectIdx] ?? projects[0];
-  const surfaceBg = isDarkPhase ? "bg-[#131313]" : "bg-[#e7e6e1]";
-  const textPrimary = isDarkPhase ? "text-[#e7e6e1]" : "text-[#16170f]";
-  const textMuted = isDarkPhase ? "text-white/65" : "text-[#595952]";
-  const borderCol = isDarkPhase ? "border-white/25" : "border-[#16170f]/15";
+  const surfaceBg = isDarkPhase ? "bg-[#12100e]" : "bg-[#efece4]";
+  const textPrimary = isDarkPhase ? "text-[#efece4]" : "text-[#171411]";
+  const textMuted = isDarkPhase ? "text-[#efece4]/65" : "text-[#625b50]";
+  const borderCol = isDarkPhase ? "border-[#c49a52]/25" : "border-[#171411]/15";
 
   return (
     <div id="home" className="relative">
@@ -446,12 +446,12 @@ const HeroShowcaseZone = () => {
             >
               <span
                 className={`absolute h-px w-[22px] transition-colors duration-500 ${
-                  isDarkPhase ? "bg-white/45" : "bg-[#16170f]/55"
+                  isDarkPhase ? "bg-[#c49a52]/70" : "bg-[#8c6626]/70"
                 }`}
               />
               <span
                 className={`absolute h-[22px] w-px transition-colors duration-500 ${
-                  isDarkPhase ? "bg-white/45" : "bg-[#16170f]/55"
+                  isDarkPhase ? "bg-[#c49a52]/70" : "bg-[#8c6626]/70"
                 }`}
               />
             </span>
@@ -468,8 +468,8 @@ const HeroShowcaseZone = () => {
                   onClick={() => playSfx("click")}
                   className={`inline-flex items-center gap-2 whitespace-nowrap rounded-sm px-4 py-2 text-xs font-semibold transition-colors ${
                     isDarkPhase
-                      ? "bg-white text-[#131313] hover:bg-[#e7e6e1]"
-                      : "bg-[#16170f] text-[#e7e6e1] hover:bg-[#2a2b22]"
+                      ? "bg-[#c49a52] text-[#12100e] hover:bg-[#d8b26a]"
+                      : "bg-[#171411] text-[#efece4] hover:bg-[#2c2620]"
                   }`}
                 >
                   {isDarkPhase ? "Start a project" : "Let's build something"}
@@ -485,7 +485,7 @@ const HeroShowcaseZone = () => {
                       playSfx("click");
                       jumpToCaseInZone(0);
                     }}
-                    className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-sm bg-[#d5d4cd] px-4 py-2 text-xs font-medium text-[#16170f] transition-colors hover:bg-[#c9c8c0]"
+                    className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-sm bg-[#e5e0d4] px-4 py-2 text-xs font-medium text-[#171411] transition-colors hover:bg-[#dad3c3]"
                   >
                     Selected work
                     <ArrowUpRight className="h-3.5 w-3.5" />
@@ -496,9 +496,9 @@ const HeroShowcaseZone = () => {
               {!isDarkPhase && (
                 <p
                   ref={introRef}
-                  className="max-w-md text-[0.92rem] leading-relaxed text-[#595952] will-change-[opacity]"
+                  className="max-w-md text-[0.92rem] leading-relaxed text-[#625b50] will-change-[opacity]"
                 >
-                  <strong className="font-medium text-[#16170f]">
+                  <strong className="font-medium text-[#171411]">
                     I&apos;m Gustin Rheza, a software engineer
                   </strong>{" "}
                   building reliable digital products from database schema and
@@ -534,11 +534,13 @@ const HeroShowcaseZone = () => {
                   ref={h1Ref}
                   className="display max-w-[14ch] text-[clamp(2.4rem,4.5vw,4.5rem)] leading-[0.95] will-change-[opacity]"
                 >
-                  <span className="text-[#595952]">Build products</span>
+                  <span className="text-[#625b50]">Build products</span>
                   <br />
-                  <span className="text-[#16170f]">from idea to</span>
+                  <span className="text-[#171411]">from idea to</span>
                   <br />
-                  <span className="text-[#16170f]">production.</span>
+                  <em className="serif-classical font-semibold italic text-[#8c6626]">
+                    production.
+                  </em>
                 </h1>
               )}
             </div>
@@ -648,7 +650,7 @@ const HeroShowcaseZone = () => {
                     <div className="mt-3 h-[2px] w-full bg-white/15">
                       <div
                         ref={progressBarRef}
-                        className="h-full w-full origin-left bg-white"
+                        className="h-full w-full origin-left bg-[#c49a52]"
                         style={{ transform: "scaleX(0)" }}
                       />
                     </div>
@@ -664,23 +666,29 @@ const HeroShowcaseZone = () => {
             className="relative overflow-hidden bg-transparent will-change-[opacity]"
           >
             <div ref={brTrackRef} className="will-change-transform">
-              {/* 1. Opening 3D CNC Mechanical Keyboard Showcase */}
+              {/* 1. Opening 3D Classical Marble Bust Gallery Showcase */}
               <div className="p-4 xl:p-5">
-                <div className="relative flex h-[45vh] min-h-[300px] w-full items-center justify-center overflow-hidden rounded-sm bg-[#f4f3ee]">
+                <div
+                  className="relative flex h-[45vh] min-h-[300px] w-full items-center justify-center overflow-hidden rounded-sm bg-[#161310]"
+                  style={{
+                    backgroundImage:
+                      "radial-gradient(ellipse 75% 70% at 50% 42%, rgba(196,154,82,0.14) 0%, rgba(22,19,16,0.96) 72%)",
+                  }}
+                >
                   <Hero3DSlot pointerRef={pointerRef} />
                   {!scene3DEnabled && (
                     <img
-                      src="/engineer-desk.webp"
-                      alt="Minimalist software engineer workspace"
-                      width={1344}
-                      height={756}
+                      src="/olympus-fresco.webp"
+                      alt="Classical Olympus fresco ceiling"
+                      width={1600}
+                      height={900}
                       fetchPriority="high"
                       decoding="async"
-                      className="h-full w-full object-cover"
+                      className="h-full w-full object-cover opacity-85"
                     />
                   )}
-                  <span className="pointer-events-none absolute bottom-3 left-4 z-[14] text-xs uppercase tracking-[0.16em] text-[#16170f]/60">
-                    RK65 Monochrome · Hover &amp; Scroll
+                  <span className="pointer-events-none absolute bottom-3 left-4 z-[14] text-xs uppercase tracking-[0.16em] text-[#efece4]/70">
+                    Classical Marble Bust · Move Cursor &amp; Scroll
                   </span>
                 </div>
               </div>
@@ -718,13 +726,18 @@ const HeroShowcaseZone = () => {
       </div>
 
       {/* MOBILE / TABLET CLEAN VERTICAL FLOW */}
-      <div className="block bg-[#e7e6e1] pt-14 text-[#16170f] lg:hidden">
+      <div className="block bg-[#efece4] pt-14 text-[#171411] lg:hidden">
         <div className="border-b border-line px-6 py-10">
           <p className="eyebrow text-muted">(End-to-End Product Engineering)</p>
           <h1 className="display mt-4 text-4xl leading-[0.96] sm:text-5xl">
             <span className="text-muted">Build products</span>
             <br />
-            <span>from idea to production.</span>
+            <span>
+              from idea to{" "}
+              <em className="serif-classical font-semibold italic text-[#8c6626]">
+                production.
+              </em>
+            </span>
           </h1>
           <p className="mt-6 text-base leading-relaxed text-ink/75">
             I&apos;m Gustin Rheza, a software engineer building reliable digital
@@ -756,7 +769,7 @@ const HeroShowcaseZone = () => {
           </div>
         </div>
 
-        <div id="work-mobile" className="bg-[#131313] px-6 py-16 text-[#e7e6e1]">
+        <div id="work-mobile" className="bg-[#12100e] px-6 py-16 text-[#efece4]">
           <h2 className="eyebrow text-white/65">Selected Work</h2>
           <div className="mt-8 space-y-10">
             {projects.map((project) => (

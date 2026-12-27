@@ -21,11 +21,12 @@ const GrainOverlay = () => {
       const imageData = ctx.createImageData(size, size);
       const data = imageData.data;
       for (let i = 0; i < data.length; i += 4) {
-        const v = Math.random() > 0.5 ? 255 : 0;
-        data[i] = v;
-        data[i + 1] = v;
-        data[i + 2] = v;
-        data[i + 3] = Math.floor(Math.random() * 22);
+        const bright = Math.random() > 0.5;
+        // Subtle warm parchment / limestone plaster grain
+        data[i] = bright ? 245 : 28;
+        data[i + 1] = bright ? 236 : 22;
+        data[i + 2] = bright ? 218 : 16;
+        data[i + 3] = Math.floor(Math.random() * 20);
       }
       ctx.putImageData(imageData, 0, 0);
       el.style.backgroundImage = `url(${tile.toDataURL("image/png")})`;
