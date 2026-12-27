@@ -97,11 +97,13 @@ export const meta: MetaFunction = ({ params }) => {
   ];
 };
 
+const ROMAN = ["I", "II", "III", "IV", "V", "VI"] as const;
+
 const chapters = [
-  { id: "brief", num: "01", label: "Brief" },
-  { id: "architecture", num: "02", label: "Architecture" },
-  { id: "stack", num: "03", label: "Tech Stack" },
-  { id: "impact", num: "04", label: "Impact" },
+  { id: "brief", num: "I", label: "Brief" },
+  { id: "architecture", num: "II", label: "Architecture" },
+  { id: "stack", num: "III", label: "Tech Stack" },
+  { id: "impact", num: "IV", label: "Impact" },
 ];
 
 const COLLAPSE_THRESHOLD = 8;
@@ -144,8 +146,13 @@ const ProjectDetailBody = ({ project }: { project: (typeof projects)[number] }) 
 
   const { detail } = project;
   const index = projects.findIndex((p) => p.slug === project.slug);
-  const next = projects[(index + 1) % projects.length];
-  const prev = projects[(index - 1 + projects.length) % projects.length];
+  const nextIndex = (index + 1) % projects.length;
+  const prevIndex = (index - 1 + projects.length) % projects.length;
+  const next = projects[nextIndex];
+  const prev = projects[prevIndex];
+  const currentRoman = ROMAN[index] ?? project.id;
+  const prevRoman = ROMAN[prevIndex] ?? prev.id;
+  const nextRoman = ROMAN[nextIndex] ?? next.id;
   const metrics = PROJECT_HIGHLIGHTS[project.id] ?? [
     { value: project.year, label: "Year" },
     { value: detail.role ?? "Engineer", label: "Role" },
@@ -165,7 +172,7 @@ const ProjectDetailBody = ({ project }: { project: (typeof projects)[number] }) 
   return (
     <>
       <main id="main-content" className="relative bg-bg pt-14 text-ink">
-        {/* TOP SWISS NAVIGATION & META BAR */}
+        {/* TOP CLASSICAL EDITORIAL NAVIGATION & META BAR */}
         <div className="flex flex-wrap items-center justify-between gap-4 border-b border-line px-6 py-5 sm:px-12">
           <Link
             to="/#work"
@@ -173,15 +180,15 @@ const ProjectDetailBody = ({ project }: { project: (typeof projects)[number] }) 
             data-cursor="link"
             onMouseEnter={() => playSfx("hover")}
             onClick={() => playSfx("click")}
-            className="eyebrow inline-flex items-center gap-2 text-ink/75 transition-colors hover:text-ink"
+            className="eyebrow inline-flex items-center gap-2 text-ink/75 transition-colors hover:text-[#8c6626]"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
             Back to Work
           </Link>
 
           <div className="flex flex-wrap items-center gap-4 text-[0.68rem] uppercase tracking-[0.2em] text-muted">
-            <span className="font-semibold text-ink tabular-nums">
-              Case {project.id} / 00{projects.length - 1}
+            <span className="serif-classical text-sm font-semibold italic text-[#8c6626]">
+              Plate {currentRoman} / {ROMAN[projects.length - 1] ?? projects.length}
             </span>
             <span>·</span>
             <span>{project.year}</span>
@@ -190,7 +197,7 @@ const ProjectDetailBody = ({ project }: { project: (typeof projects)[number] }) 
           </div>
         </div>
 
-        {/* HERO: Editorial split headline + description + links */}
+        {/* HERO: Classical editorial split headline + description + links */}
         <section className="px-6 pb-12 pt-12 sm:px-12 lg:pt-16">
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-[1.35fr_0.65fr] lg:items-end">
             <div>
@@ -198,32 +205,35 @@ const ProjectDetailBody = ({ project }: { project: (typeof projects)[number] }) 
                 {project.tags.map((tag) => (
                   <span
                     key={tag}
-                    className="rounded-full border border-line px-3 py-1 text-[0.62rem] font-semibold uppercase tracking-[0.15em] text-ink/75"
+                    className="rounded-full border border-line bg-card/60 px-3 py-1 text-[0.62rem] font-semibold uppercase tracking-[0.15em] text-ink/80"
                   >
                     {tag}
                   </span>
                 ))}
                 {project.confidential && (
-                  <span className="inline-flex items-center gap-1.5 rounded-full border border-ink/30 px-3 py-1 text-[0.62rem] font-semibold uppercase tracking-[0.15em] text-ink">
+                  <span className="inline-flex items-center gap-1.5 rounded-full border border-[#8c6626]/45 bg-[#8c6626]/10 px-3 py-1 text-[0.62rem] font-semibold uppercase tracking-[0.15em] text-[#8c6626]">
                     <Lock className="h-3 w-3" />
-                    Confidential
+                    Archivum Privatum · NDA
                   </span>
                 )}
               </div>
 
-              <h1 className="display mt-6 max-w-4xl text-[clamp(2.4rem,5.8vw,5.2rem)] leading-[0.95]">
+              <h1 className="display mt-6 max-w-4xl text-[clamp(2.4rem,5.8vw,5.2rem)] leading-[0.95] text-ink">
                 {project.title}
               </h1>
             </div>
 
-            <div className="flex flex-col gap-6 lg:border-l lg:border-line lg:pl-8">
-              <p className="text-sm leading-relaxed text-ink/70 sm:text-base">
+            <div className="flex flex-col gap-6 lg:border-l lg:border-[#8c6626]/25 lg:pl-8">
+              <p className="text-sm leading-relaxed text-ink/75 sm:text-base">
                 {project.description}
               </p>
 
               {detail.role && (
                 <p className="eyebrow text-muted">
-                  Role: <span className="text-ink">{detail.role}</span>
+                  Role:{" "}
+                  <span className="serif-classical text-base font-semibold italic normal-case tracking-normal text-[#8c6626]">
+                    {detail.role}
+                  </span>
                 </p>
               )}
 
@@ -245,7 +255,7 @@ const ProjectDetailBody = ({ project }: { project: (typeof projects)[number] }) 
                         rel="noreferrer"
                         data-cursor="link"
                         onClick={() => playSfx("click")}
-                        className="inline-flex items-center gap-2 rounded-full bg-ink px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.16em] text-bg transition-colors hover:bg-ink/85"
+                        className="inline-flex items-center gap-2 rounded-full bg-ink px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.16em] text-bg transition-colors hover:bg-[#8c6626]"
                       >
                         View Live
                         <ArrowUpRight className="h-3.5 w-3.5" />
@@ -257,7 +267,7 @@ const ProjectDetailBody = ({ project }: { project: (typeof projects)[number] }) 
                         target="_blank"
                         rel="noreferrer"
                         data-cursor="link"
-                        className="inline-flex items-center gap-2 rounded-full border border-ink/30 px-4 py-2.5 text-xs font-semibold uppercase tracking-[0.16em] text-ink transition-colors hover:bg-ink hover:text-bg"
+                        className="inline-flex items-center gap-2 rounded-full border border-ink/30 px-4 py-2.5 text-xs font-semibold uppercase tracking-[0.16em] text-ink transition-colors hover:border-[#8c6626] hover:bg-ink hover:text-bg"
                       >
                         Repo
                         <ArrowUpRight className="h-3.5 w-3.5" />
@@ -269,7 +279,7 @@ const ProjectDetailBody = ({ project }: { project: (typeof projects)[number] }) 
                         target="_blank"
                         rel="noreferrer"
                         data-cursor="link"
-                        className="inline-flex items-center gap-2 rounded-full border border-ink/30 px-4 py-2.5 text-xs font-semibold uppercase tracking-[0.16em] text-ink transition-colors hover:bg-ink hover:text-bg"
+                        className="inline-flex items-center gap-2 rounded-full border border-ink/30 px-4 py-2.5 text-xs font-semibold uppercase tracking-[0.16em] text-ink transition-colors hover:border-[#8c6626] hover:bg-ink hover:text-bg"
                       >
                         Frontend
                         <ArrowUpRight className="h-3.5 w-3.5" />
@@ -281,7 +291,7 @@ const ProjectDetailBody = ({ project }: { project: (typeof projects)[number] }) 
                         target="_blank"
                         rel="noreferrer"
                         data-cursor="link"
-                        className="inline-flex items-center gap-2 rounded-full border border-ink/30 px-4 py-2.5 text-xs font-semibold uppercase tracking-[0.16em] text-ink transition-colors hover:bg-ink hover:text-bg"
+                        className="inline-flex items-center gap-2 rounded-full border border-ink/30 px-4 py-2.5 text-xs font-semibold uppercase tracking-[0.16em] text-ink transition-colors hover:border-[#8c6626] hover:bg-ink hover:text-bg"
                       >
                         Backend
                         <ArrowUpRight className="h-3.5 w-3.5" />
@@ -293,8 +303,8 @@ const ProjectDetailBody = ({ project }: { project: (typeof projects)[number] }) 
             </div>
           </div>
 
-          {/* FULL-WIDTH HERO STAGE: Exact 21:10 ratio for crisp uncropped screenshots or clean NDA architecture card */}
-          <div className="mt-12 overflow-hidden rounded-sm border border-line bg-card">
+          {/* FULL-WIDTH HERO STAGE: 21:10 ratio for crisp uncropped screenshots or Vitruvian NDA plate */}
+          <div className="mt-12 overflow-hidden rounded-sm border border-[#8c6626]/25 bg-card">
             {project.confidential || !project.image ? (
               <ConfidentialPlaceholder
                 className="min-h-[340px] sm:min-h-[420px]"
@@ -332,7 +342,7 @@ const ProjectDetailBody = ({ project }: { project: (typeof projects)[number] }) 
                   i >= 2 ? "border-t border-line lg:border-t-0" : ""
                 }`}
               >
-                <p className="display tabular-nums text-3xl text-ink sm:text-4xl">
+                <p className="serif-classical text-4xl font-semibold italic text-ink sm:text-5xl">
                   {metric.value}
                 </p>
                 <p className="mt-1.5 text-[0.66rem] uppercase tracking-[0.2em] text-muted">
@@ -359,16 +369,18 @@ const ProjectDetailBody = ({ project }: { project: (typeof projects)[number] }) 
                           href={`#${ch.id}`}
                           className={`flex items-center gap-3 py-1.5 text-xs uppercase tracking-[0.18em] transition-colors ${
                             isAct
-                              ? "font-semibold text-ink"
+                              ? "font-semibold text-[#8c6626]"
                               : "text-muted hover:text-ink"
                           }`}
                         >
                           <span
                             className={`h-[2px] transition-all duration-300 ${
-                              isAct ? "w-5 bg-ink" : "w-2 bg-ink/20"
+                              isAct ? "w-5 bg-[#8c6626]" : "w-2 bg-ink/20"
                             }`}
                           />
-                          <span className="tabular-nums">{ch.num}</span>
+                          <span className="serif-classical text-sm italic">
+                            {ch.num}
+                          </span>
                           <span>{ch.label}</span>
                         </a>
                       </li>
@@ -380,12 +392,14 @@ const ProjectDetailBody = ({ project }: { project: (typeof projects)[number] }) 
 
             {/* Content chapters */}
             <div className="space-y-24">
-              {/* 01 BRIEF: Problem & Solution side-by-side */}
+              {/* I BRIEF: Problem & Solution side-by-side */}
               <div id="brief" className="scroll-mt-24">
-                <p className="eyebrow text-muted">01 · Brief</p>
+                <p className="serif-classical text-base font-semibold italic tracking-[0.16em] text-[#8c6626]">
+                  I · Brief
+                </p>
                 <div className="mt-6 grid grid-cols-1 gap-8 border-t border-line pt-8 md:grid-cols-2">
                   <div>
-                    <h2 className="text-xs font-semibold uppercase tracking-[0.2em] text-muted">
+                    <h2 className="text-xs font-semibold uppercase tracking-[0.2em] text-[#8c6626]">
                       The Problem
                     </h2>
                     <p className="mt-4 text-base leading-relaxed text-ink/80">
@@ -393,7 +407,7 @@ const ProjectDetailBody = ({ project }: { project: (typeof projects)[number] }) 
                     </p>
                   </div>
                   <div className="md:border-l md:border-line md:pl-8">
-                    <h2 className="text-xs font-semibold uppercase tracking-[0.2em] text-muted">
+                    <h2 className="text-xs font-semibold uppercase tracking-[0.2em] text-[#8c6626]">
                       The Solution
                     </h2>
                     <p className="mt-4 text-base leading-relaxed text-ink/80">
@@ -403,14 +417,19 @@ const ProjectDetailBody = ({ project }: { project: (typeof projects)[number] }) 
                 </div>
               </div>
 
-              {/* 02 ARCHITECTURE */}
+              {/* II ARCHITECTURE */}
               {(detail.architecture || archSteps.length > 0) && (
                 <div id="architecture" className="scroll-mt-24">
                   <div className="flex flex-wrap items-end justify-between gap-4">
                     <div>
-                      <p className="eyebrow text-muted">02 · Architecture</p>
+                      <p className="serif-classical text-base font-semibold italic tracking-[0.16em] text-[#8c6626]">
+                        II · Architecture
+                      </p>
                       <h2 className="display mt-3 text-3xl sm:text-4xl">
-                        How it&apos;s engineered
+                        How it&apos;s{" "}
+                        <em className="serif-classical font-semibold italic text-[#8c6626]">
+                          engineered
+                        </em>
                       </h2>
                     </div>
                     {archSteps.length > 0 && (
@@ -421,7 +440,7 @@ const ProjectDetailBody = ({ project }: { project: (typeof projects)[number] }) 
                   </div>
 
                   {detail.architecture && (
-                    <p className="mt-6 max-w-3xl border-l-2 border-ink/40 pl-5 text-base leading-relaxed text-ink/80">
+                    <p className="mt-6 max-w-3xl border-l-2 border-[#8c6626]/65 pl-5 text-base leading-relaxed text-ink/80">
                       {detail.architecture}
                     </p>
                   )}
@@ -431,9 +450,9 @@ const ProjectDetailBody = ({ project }: { project: (typeof projects)[number] }) 
                       {visibleArchSteps.map((step, i) => (
                         <li
                           key={i}
-                          className="flex gap-4 rounded-sm border border-line bg-card/45 p-5 text-sm leading-relaxed text-ink/75"
+                          className="flex gap-4 rounded-sm border border-line bg-card/55 p-5 text-sm leading-relaxed text-ink/80"
                         >
-                          <span className="tabular-nums text-[0.68rem] font-semibold uppercase tracking-[0.18em] text-muted">
+                          <span className="serif-classical text-base font-semibold italic text-[#8c6626]">
                             {String(i + 1).padStart(2, "0")}
                           </span>
                           <span>{step}</span>
@@ -450,7 +469,7 @@ const ProjectDetailBody = ({ project }: { project: (typeof projects)[number] }) 
                         setShowAllArch((prev) => !prev);
                       }}
                       data-cursor="link"
-                      className="mt-6 inline-flex items-center gap-2 rounded-full border border-ink/30 px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.16em] text-ink transition-colors hover:bg-ink hover:text-bg"
+                      className="mt-6 inline-flex items-center gap-2 rounded-full border border-[#8c6626]/45 px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.16em] text-ink transition-colors hover:border-ink hover:bg-ink hover:text-bg"
                     >
                       {showAllArch
                         ? "Show Fewer Steps"
@@ -465,12 +484,17 @@ const ProjectDetailBody = ({ project }: { project: (typeof projects)[number] }) 
                 </div>
               )}
 
-              {/* 03 TECH STACK */}
+              {/* III TECH STACK */}
               {detail.techStack.length > 0 && (
                 <div id="stack" className="scroll-mt-24">
-                  <p className="eyebrow text-muted">03 · Tech Stack</p>
+                  <p className="serif-classical text-base font-semibold italic tracking-[0.16em] text-[#8c6626]">
+                    III · Tech Stack
+                  </p>
                   <h2 className="display mt-3 text-3xl sm:text-4xl">
-                    Tools &amp; layers
+                    Tools &amp;{" "}
+                    <em className="serif-classical font-semibold italic text-[#8c6626]">
+                      layers
+                    </em>
                   </h2>
 
                   <div className="mt-8 grid grid-cols-1 border-t border-line sm:grid-cols-2 lg:grid-cols-3">
@@ -479,12 +503,12 @@ const ProjectDetailBody = ({ project }: { project: (typeof projects)[number] }) 
                         key={group.group}
                         className="border-b border-line py-7 pr-6 sm:odd:pr-8 lg:border-r lg:px-6 lg:[&:nth-child(3n)]:border-r-0 lg:[&:nth-child(3n+1)]:pl-0"
                       >
-                        <p className="eyebrow text-muted">{group.group}</p>
+                        <p className="eyebrow text-[#8c6626]">{group.group}</p>
                         <div className="mt-4 flex flex-wrap gap-2">
                           {group.items.map((item) => (
                             <span
                               key={item}
-                              className="rounded-full border border-line bg-card/60 px-3 py-1 text-[0.65rem] font-semibold uppercase tracking-[0.12em] text-ink"
+                              className="rounded-full border border-line bg-card/75 px-3 py-1 text-[0.65rem] font-semibold uppercase tracking-[0.12em] text-ink"
                             >
                               {item}
                             </span>
@@ -496,14 +520,19 @@ const ProjectDetailBody = ({ project }: { project: (typeof projects)[number] }) 
                 </div>
               )}
 
-              {/* 04 IMPACT */}
+              {/* IV IMPACT */}
               {detail.impact.length > 0 && (
                 <div id="impact" className="scroll-mt-24">
                   <div className="flex flex-wrap items-end justify-between gap-4">
                     <div>
-                      <p className="eyebrow text-muted">04 · Impact</p>
+                      <p className="serif-classical text-base font-semibold italic tracking-[0.16em] text-[#8c6626]">
+                        IV · Impact
+                      </p>
                       <h2 className="display mt-3 text-3xl sm:text-4xl">
-                        What it delivered
+                        What it{" "}
+                        <em className="serif-classical font-semibold italic text-[#8c6626]">
+                          delivered
+                        </em>
                       </h2>
                     </div>
                     <span className="eyebrow tabular-nums text-muted">
@@ -517,7 +546,7 @@ const ProjectDetailBody = ({ project }: { project: (typeof projects)[number] }) 
                         key={i}
                         className="flex gap-5 py-5 text-sm leading-relaxed text-ink/80 sm:text-base"
                       >
-                        <span className="mt-0.5 tabular-nums text-[0.68rem] font-semibold text-muted">
+                        <span className="serif-classical mt-0.5 text-base font-semibold italic text-[#8c6626]">
                           {String(i + 1).padStart(2, "0")}
                         </span>
                         <span>{point}</span>
@@ -533,7 +562,7 @@ const ProjectDetailBody = ({ project }: { project: (typeof projects)[number] }) 
                         setShowAllImpact((prev) => !prev);
                       }}
                       data-cursor="link"
-                      className="mt-6 inline-flex items-center gap-2 rounded-full border border-ink/30 px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.16em] text-ink transition-colors hover:bg-ink hover:text-bg"
+                      className="mt-6 inline-flex items-center gap-2 rounded-full border border-[#8c6626]/45 px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.16em] text-ink transition-colors hover:border-ink hover:bg-ink hover:text-bg"
                     >
                       {showAllImpact
                         ? "Show Fewer Outcomes"
@@ -582,9 +611,9 @@ const ProjectDetailBody = ({ project }: { project: (typeof projects)[number] }) 
             onClick={() => playSfx("click")}
             className="group flex flex-col justify-between border-b border-line px-6 py-12 transition-colors hover:bg-card-hover sm:border-b-0 sm:border-r sm:px-12"
           >
-            <span className="eyebrow inline-flex items-center gap-2 text-muted">
+            <span className="eyebrow inline-flex items-center gap-2 text-[#8c6626]">
               <ArrowLeft className="h-3.5 w-3.5 transition-transform group-hover:-translate-x-1" />
-              Previous · {prev.id}
+              Previous · Plate {prevRoman}
             </span>
             <span className="display mt-4 text-2xl sm:text-3xl">
               {prev.title}
@@ -598,8 +627,8 @@ const ProjectDetailBody = ({ project }: { project: (typeof projects)[number] }) 
             onClick={() => playSfx("click")}
             className="group flex flex-col items-end justify-between px-6 py-12 text-right transition-colors hover:bg-card-hover sm:px-12"
           >
-            <span className="eyebrow inline-flex items-center gap-2 text-muted">
-              Next · {next.id}
+            <span className="eyebrow inline-flex items-center gap-2 text-[#8c6626]">
+              Next · Plate {nextRoman}
               <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
             </span>
             <span className="display mt-4 text-2xl sm:text-3xl">

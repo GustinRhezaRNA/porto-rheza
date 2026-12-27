@@ -5,19 +5,21 @@ import { playSfx } from "@/lib/sfx";
 
 const HERO_SENTENCE = "So let's build something that lasts.";
 
-// Multi-paragraph engineering manifesto tiled across 7 Swiss newspaper columns
+// Classical Greek inscriptions on craft (τέχνη), architecture (ἀρχιτεκτονική),
+// harmony (ἁρμονία), and endurance through time (χρόνος) surrounding the focal line.
 const PARAGRAPHS = [
-  "Every judgement starts before a line of code is read. A layout, a load time, the way an interface answers a click. People decide what to trust from fragments long before they inspect the stack.",
-  "Most software online now looks like each other. The same templates, the same rounded cards, the same three sentences in the same voice. Sameness is the default setting. It is fast, and it quietly teaches people to scroll past.",
-  "This is the part most teams skip, because nothing looks broken. Features ship, the backlog moves, and the gap widens between what was engineered and what people can feel.",
+  "Πᾶσα κρίσις ἄρχεται πρὶν ἀναγνωσθῇ μία γραμμὴ λόγου. Ἡ τάξις, ὁ ῥυθμός, ἡ συμμετρία τῶν μερῶν δεικνύουσι τὴν ἀληθῆ τέχνην καὶ τὴν ἐπιμέλειαν τοῦ δημιουργοῦ.",
+  "Πολλὰ ἔργα σήμερον ὁμοιάζουσιν ἀλλήλοις ἄνευ ψυχῆς καὶ μέτρου. Τὸ εὔκολον παρέρχεται ταχέως, ἡ δὲ ἀκριβὴς ἀρχιτεκτονικὴ μένει ἀκλόνητος ἐν τῷ χρόνῳ.",
+  "Μέτρον ἄριστον καὶ ἁρμονία ἐστὶν ἡ βάσις παντὸς μεγάλου συστήματος. Ὅταν ἡ θεμελίωσις ᾖ στερεά, πᾶν τὸ ἐποικοδομούμενον ἀντέχει καὶ φωτίζει.",
   HERO_SENTENCE,
-  "It is not about being louder. It is not more color or more motion or more words. It is coherence. One system, carried all the way through from database schema to the final pixel on screen.",
-  "A baseline is the line type sits on. Nothing rises until the line is there. Set the architecture once and everything above it has somewhere durable to stand.",
-  "If you can read this, you looked closer than most. Good software rewards the people who notice the craft beneath the surface.",
+  "Οὐκ ἐν τῷ πολλῷ τὸ εὖ, ἀλλὰ ἐν τῷ εὖ τὸ πολύ. Ἕν σύστημα, μία ἀρχή, ἀπὸ τῆς πρώτης δομῆς μέχρι τῆς τελευταίας λεπτομερείας ἐπὶ τῆς ἐπιφανείας.",
+  "Τέχνη μακρά, ὁ δὲ χρόνος δοκιμάζει πάντα. Ὅ τι μετὰ λόγου, ἐπιστήμης καὶ ὑπομονῆς κατεσκευάσθη, διαμένει ὡς μνημεῖον καθαρᾶς μορφῆς.",
+  "Γνῶθι τὴν δομὴν ὑπὸ τὴν ἐπιφάνειαν. Τὸ ἀληθινὸν κάλλος γεννᾶται ἐκ τῆς σαφηνείας, τῆς ἀναλογίας καὶ τῆς ἀδιασπάστου ἑνότητος τοῦ ἔργου.",
 ];
 
-const ASCII_RAMP = "@#%*+=;:~-. ";
-const CORRUPT_CHARS = "@#%*=+;:~-.";
+// Classical Greek glyph ramps for dissolution & engraving halftone reveal
+const ASCII_RAMP = "ΩΦΨΘΔΣΛΞΠΓαβγδεζηθλμπσφψω·. ";
+const CORRUPT_CHARS = "ΩΦΨΘΔΣΛΞΠΓαβγδεζηθλμπσφψω";
 
 type SampledPhoto = {
   cols: number;
@@ -258,13 +260,15 @@ const StandoutStage = () => {
         ctx.translate(width * 0.5, height * 0.5);
         ctx.scale(camScale, camScale);
 
-        ctx.font = `500 ${baseFont}px 'Inter Variable', Inter, system-ui, sans-serif`;
+        ctx.font = `400 ${baseFont}px Georgia, 'Inter Variable', serif`;
         ctx.textBaseline = "middle";
 
-        // Measure hero line so its exact center anchors at (0, 0)
+        // Measure hero line with its classical italic font so its center anchors at (0, 0)
+        ctx.font = `italic 600 ${baseFont * 1.15}px 'Cormorant Garamond Variable', Georgia, serif`;
         const heroWidth = ctx.measureText(HERO_SENTENCE).width;
         const centerColX = -heroWidth * 0.5;
         const heroY = heroLineIdx * lineH;
+        ctx.font = `400 ${baseFont}px Georgia, 'Inter Variable', serif`;
 
         columnsData.forEach((lines, colIdx) => {
           // Surrounding columns fade in progressively as camera pulls back (empty white at start!)
@@ -297,7 +301,7 @@ const StandoutStage = () => {
             if (entry.isHero && colIdx === centerCol) {
               const heroCorrupt = smoothstep(0.46, 0.62, p);
               const goldAmt = smoothstep(0.06, 0.16, p);
-              ctx.font = `italic 600 ${baseFont * 1.12}px 'Cormorant Garamond Variable', Georgia, serif`;
+              ctx.font = `italic 600 ${baseFont * 1.15}px 'Cormorant Garamond Variable', Georgia, serif`;
 
               if (heroCorrupt < 0.05) {
                 if (goldAmt < 0.99) {
@@ -329,7 +333,7 @@ const StandoutStage = () => {
                   cx += ctx.measureText(ch).width;
                 }
               }
-              ctx.font = `500 ${baseFont}px 'Inter Variable', Inter, system-ui, sans-serif`;
+              ctx.font = `400 ${baseFont}px Georgia, 'Inter Variable', serif`;
               return;
             }
 
@@ -387,7 +391,7 @@ const StandoutStage = () => {
         const cellH = height / rows;
         const asciiFont = Math.max(8, Math.min(13, cellH * 0.92));
 
-        ctx.font = `600 ${asciiFont}px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace`;
+        ctx.font = `600 ${asciiFont}px Georgia, 'Inter Variable', serif`;
         ctx.textAlign = "center";
         ctx.textBaseline = "middle";
 

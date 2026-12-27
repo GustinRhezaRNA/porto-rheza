@@ -125,7 +125,6 @@ const Journey = () => {
 
             <div className="flex items-center gap-6 text-[0.68rem] uppercase tracking-[0.22em] text-muted">
               <span className="hidden lg:inline">2024 → Present</span>
-              <span className="hidden lg:inline">Scroll to advance</span>
               <span ref={pctRef} className="hidden font-semibold text-ink tabular-nums lg:inline">
                 00%
               </span>

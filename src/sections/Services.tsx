@@ -163,7 +163,6 @@ const Services = () => {
 
             <div className="pointer-events-none absolute inset-x-4 bottom-3 z-[14] flex items-center justify-between text-[0.62rem] uppercase tracking-[0.18em] text-muted">
               <span>{activeService.title}</span>
-              <span>{scene3DEnabled ? "Classical 3D" : "Architectural Plate"}</span>
             </div>
           </div>
 

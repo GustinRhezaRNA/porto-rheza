@@ -581,8 +581,8 @@ const HeroShowcaseZone = () => {
                     One codebase rhythm from architecture and backend invariants
                     to the surface people interact with every day.
                   </p>
-                  <span className="text-[0.65rem] uppercase tracking-[0.2em] text-white/60">
-                    Keep scrolling to Selected Work ↓
+                  <span className="serif-classical text-sm italic tracking-[0.18em] text-[#c49a52]/80">
+                    MMXXVI
                   </span>
                 </>
               )}
@@ -687,9 +687,6 @@ const HeroShowcaseZone = () => {
                       className="h-full w-full object-cover opacity-85"
                     />
                   )}
-                  <span className="pointer-events-none absolute bottom-3 left-4 z-[14] text-xs uppercase tracking-[0.16em] text-[#efece4]/70">
-                    Classical Marble Bust · Move Cursor &amp; Scroll
-                  </span>
                 </div>
               </div>
 
